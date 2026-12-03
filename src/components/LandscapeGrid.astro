@@ -6,6 +6,7 @@
  * healthier), the way a star atlas maps magnitude to dot size.
  */
 import ProjectLogo from './ProjectLogo.astro';
+import { bandColumns } from '../lib/layout';
 import type { CategoryView, Lang, ProjectView } from '../lib/data';
 import { prefix, t } from '../i18n';
 
@@ -31,15 +32,18 @@ const tileLabel = (p: ProjectView) =>
       .map((sc) => ({ ...sc, items: projects.filter((p) => p.category === c.id && p.subcategory === sc.id) }))
       .filter((g) => g.items.length);
     const n = subs.reduce((k, g) => k + g.items.length, 0);
+    const { cols } = bandColumns(subs.map((g) => g.items.length));
+    // Narrow boxes may need two lines for their title; reserve them band-wide so tiles line up.
+    const tallHeads = cols.some((k) => k <= 2);
     return (
       <section class="band" aria-labelledby={`band-${c.id}`} data-category={c.id}>
         <h2 class="band-name" id={`band-${c.id}`}>
           <a class="label" href={`${prefix(lang)}/c/${c.id}/`}><span class="txt">{labelParts(c.name[lang]).map((x) => (x.latin ? <span class="tcy">{x.t}</span> : x.t))}</span></a>
           <span class="ui n">{n}</span>
         </h2>
-        <div class="boxes">
-          {subs.map((g) => (
-            <section class="box" style={`--n:${g.items.length}`} aria-label={g.name[lang]}>
+        <div class:list={['boxes', { 'tall-heads': tallHeads }]}>
+          {subs.map((g, i) => (
+            <section class="box" style={`--cols:${cols[i]}`} aria-label={g.name[lang]}>
               <h3 class="ui">{g.name[lang]}</h3>
               <ul class="tiles">
                 {g.items.map((p) => (
@@ -161,9 +165,14 @@ const tileLabel = (p: ProjectView) =>
     padding: 0.5rem;
     align-content: stretch;
   }
+  /*
+   * Each box is --cols tiles wide (bandColumns() in src/lib/layout.ts), so the boxes of a band
+   * share one height and the tiles wrap into rows. Spare width is shared out by column count.
+   */
   .box {
-    /* Boxes grow with their member count so the band fills evenly. */
-    flex: var(--n) 1 calc(var(--n) * 4.9rem + 1rem);
+    --tile: 4.75rem;
+    --tile-gap: 0.15rem;
+    flex: var(--cols) 1 calc(var(--cols) * (var(--tile) + var(--tile-gap)) + 0.6rem);
     max-width: 100%;
     border: 1px solid var(--grid);
     border-radius: 3px;
@@ -175,15 +184,21 @@ const tileLabel = (p: ProjectView) =>
     font-size: var(--step--1);
     font-weight: 500;
     color: var(--ink-2);
+    line-height: 1.3;
     border-bottom: 1px solid var(--grid);
-    white-space: nowrap;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
     overflow: hidden;
-    text-overflow: ellipsis;
+  }
+  .tall-heads h3 {
+    min-height: calc(2lh + 0.5rem);
   }
   .tiles {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.15rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(var(--tile), 1fr));
+    align-content: start;
+    gap: var(--tile-gap);
     margin: 0;
     padding: 0.35rem;
     list-style: none;
@@ -193,7 +208,6 @@ const tileLabel = (p: ProjectView) =>
     display: grid;
     justify-items: center;
     gap: 0.3rem;
-    width: 4.75rem;
     padding: 0.45rem 0.2rem 0.4rem;
     border: 1px solid transparent;
     border-radius: 4px;
@@ -253,6 +267,9 @@ const tileLabel = (p: ProjectView) =>
       align-items: baseline;
       justify-content: space-between;
       padding: 0.45rem 0.7rem;
+    }
+    .tall-heads h3 {
+      min-height: 0;
     }
     .label,
     :global(:lang(zh)) .label {
