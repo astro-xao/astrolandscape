@@ -1,0 +1,14 @@
+name: TreeCorr
+category: simulation
+subcategory: n-body-cosmology
+source: open
+repo: https://github.com/rmjarvis/TreeCorr
+homepage: http://rmjarvis.github.io/TreeCorr/
+license: BSD-2-Clause
+languages: [Python, C++]
+ascl: "1508.007"
+tags:
+  audience: [research]
+description:
+  en: Fast tree-based two- and three-point correlation functions of positions, shears and scalar fields, used for weak lensing and clustering.
+  zh: 基于树算法快速计算位置、剪切和标量场的两点与三点相关函数，用于弱引力透镜和星系成团分析。

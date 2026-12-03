@@ -1,0 +1,15 @@
+name: PICASO
+category: simulation
+subcategory: radiative-transfer
+source: open
+repo: https://github.com/natashabatalha/picaso
+homepage: https://natashabatalha.github.io/picaso
+license: GPL-3.0-only
+languages: [Python]
+ascl: "1905.019"
+tags:
+  audience: [research]
+  wavelength: [optical, infrared]
+description:
+  en: "Radiative transfer for exoplanet and brown-dwarf atmospheres: reflected, thermal and transmission spectra plus climate models."
+  zh: 系外行星与褐矮星大气的辐射转移代码，计算反射、热辐射和透射光谱，并提供气候模型。

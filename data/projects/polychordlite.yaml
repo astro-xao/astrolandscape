@@ -1,0 +1,14 @@
+name: PolyChordLite
+category: inference
+subcategory: sampling
+source: available
+repo: https://github.com/PolyChord/PolyChordLite
+homepage: https://polychord.io/
+license: LicenseRef-PolyChord
+languages: [Fortran, C++, Python]
+ascl: "1502.011"
+tags:
+  audience: [research]
+description:
+  en: Nested sampling with slice sampling for high-dimensional Bayesian evidence and posteriors, widely used in cosmology; free for academic use.
+  zh: 基于切片采样的嵌套采样器，计算高维贝叶斯证据与后验，在宇宙学中广泛使用；学术用途免费。

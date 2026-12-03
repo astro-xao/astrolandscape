@@ -29,6 +29,9 @@ The helper `npm run curate -- <cmd>` handles the mechanical parts, and you make 
    - Radio interferometric imaging and calibration (CASA, WSClean, casacore) → `reduction/interferometry`.
    - Event-list based X-ray/γ-ray analysis (event filtering, responses/IRFs, forward-folded spectral fitting: HEASoft, CIAO, gammapy, Fermitools, Sherpa) → `reduction/high-energy`.
    - Gravitational-wave software (searches, data handling, and GW-specific parameter estimation such as Bilby; also PyCBC, GWpy, LALSuite) → `reduction/gravitational-waves`. General samplers stay in `inference/sampling`.
+   - Pulsar searching, folding and timing (PRESTO, PINT, TEMPO2, PSRCHIVE) → `reduction/pulsars`. General light-curve tools stay in `inference/time-series`.
+   - HEALPix, MOC, sky regions/polygons and spherical-harmonic transforms on the sky → `core/wcs` ("WCS & Sky Geometry").
+   - Exposure-time and observation-feasibility calculators (PandExo) → `observatory/planning`, not image simulation.
    - Synthetic photometry (synphot) counts as `reduction/photometry`.
    - N-body: cosmological and large-scale-structure codes → `simulation/n-body-cosmology` ("N-body & Large-scale Structure"). That includes LSS statistics and galaxy–halo modeling (Corrfunc, halotools).
    - Synthetic images and instrument simulation (PSFs, detectors, survey images: GalSim, WebbPSF, ImSim, SkyMaker) → `simulation/image-simulation`.

@@ -1,0 +1,14 @@
+name: XEphem
+category: visualization
+subcategory: planetarium
+source: open
+repo: https://github.com/XEphem/XEphem
+license: MIT
+languages: [C]
+platforms: [linux, macos]
+ascl: "1112.013"
+tags:
+  audience: [amateur, observatory]
+description:
+  en: "Interactive ephemeris and sky-chart program for X11: positions of solar system bodies, satellites and stars, with telescope control."
+  zh: X11 下的交互式星历与星图程序，计算太阳系天体、人造卫星和恒星的位置，并可控制望远镜。

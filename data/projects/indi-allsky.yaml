@@ -1,0 +1,15 @@
+name: indi-allsky
+category: observatory
+subcategory: acquisition-suites
+source: open
+repo: https://github.com/aaronwmorris/indi-allsky
+license: GPL-3.0-only
+languages: [Python]
+platforms: [linux]
+standards: [INDI]
+tags:
+  audience: [amateur, observatory]
+  wavelength: [optical]
+description:
+  en: "Runs a Linux all-sky camera through INDI: automatic exposure, timelapses, keograms, star trails and meteor detection with a web interface."
+  zh: 通过 INDI 运行 Linux 全天相机：自动曝光，生成延时视频、keogram 与星轨，检测流星，并提供网页界面。

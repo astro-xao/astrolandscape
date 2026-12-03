@@ -1,0 +1,14 @@
+name: PINT
+category: reduction
+subcategory: pulsars
+source: open
+repo: https://github.com/nanograv/PINT
+license: BSD-3-Clause
+languages: [Python]
+ascl: "1902.007"
+tags:
+  audience: [research]
+  wavelength: [radio]
+description:
+  en: "High-precision pulsar timing in Python: fits timing models to pulse arrival times, as used by NANOGrav for pulsar-timing-array work."
+  zh: 用 Python 做高精度脉冲星计时：用计时模型拟合脉冲到达时间，NANOGrav 等脉冲星计时阵列在用。

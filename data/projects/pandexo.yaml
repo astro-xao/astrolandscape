@@ -1,0 +1,15 @@
+name: PandExo
+category: observatory
+subcategory: planning
+source: open
+repo: https://github.com/natashabatalha/PandExo
+homepage: https://natashabatalha.github.io/PandExo
+license: GPL-3.0-only
+languages: [Python]
+ascl: "1906.016"
+tags:
+  audience: [research]
+  wavelength: [infrared]
+description:
+  en: Simulates JWST and HST observations of transiting exoplanets to predict spectral precision and plan atmospheric characterization programs.
+  zh: 模拟 JWST 与 HST 对凌星系外行星的观测，预估光谱精度，用于规划大气表征观测。

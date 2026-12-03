@@ -1,0 +1,14 @@
+name: S2FFT
+category: core
+subcategory: wcs
+source: open
+repo: https://github.com/astro-informatics/s2fft
+homepage: https://astro-informatics.github.io/s2fft
+license: MIT
+languages: [Python]
+ascl: "2404.027"
+tags:
+  audience: [research]
+description:
+  en: Differentiable, GPU-accelerated spherical harmonic and Wigner transforms in JAX and PyTorch, built for CMB and other full-sky analyses.
+  zh: 基于 JAX 和 PyTorch 的可微分球谐与 Wigner 变换，支持 GPU 加速，面向 CMB 等全天数据分析。

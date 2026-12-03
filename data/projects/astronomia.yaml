@@ -1,0 +1,12 @@
+name: astronomia
+category: ephemeris
+subcategory: ephemerides
+source: open
+repo: https://github.com/commenthol/astronomia
+license: MIT
+languages: [JavaScript]
+tags:
+  audience: [amateur]
+description:
+  en: "JavaScript port of Meeus’ Astronomical Algorithms for the browser and Node: positions of the Sun, Moon and planets, rise/set, phases and eclipses."
+  zh: Meeus《天文算法》的 JavaScript 移植，可在浏览器和 Node 中计算日月行星位置、出没、月相与交食。

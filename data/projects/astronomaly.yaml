@@ -1,0 +1,13 @@
+name: Astronomaly
+category: ai-ml
+subcategory: classification-detection
+source: open
+repo: https://github.com/MichelleLochner/astronomaly
+license: BSD-3-Clause
+languages: [Python]
+ascl: "2010.012"
+tags:
+  audience: [research]
+description:
+  en: Active-learning framework for anomaly detection in astronomical images, light curves and spectra, with a web interface for human feedback.
+  zh: 用于天文图像、光变曲线与光谱异常检测的主动学习框架，通过网页界面收集人工反馈。

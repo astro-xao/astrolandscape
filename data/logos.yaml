@@ -66,3 +66,10 @@ regions: https://docs.astropy.org/projects/regions/en/stable/_static/regions_fav
 sherpa: https://sherpa.readthedocs.io/en/4.19.0/_images/sherpa_logo.png
 vplanet: https://github.com/VirtualPlanetaryLaboratory/vplanet/raw/HEAD/docs/VPLanetLogo.png
 yt: https://raw.githubusercontent.com/yt-project/yt/main/doc/source/_static/yt_logo.png
+pint: https://github.com/nanograv/PINT/raw/master/docs/logo/PINT_LOGO_128trans.png
+astronomaly: https://github.com/MichelleLochner/astronomaly/raw/HEAD/Astronomaly_logo.png
+pandexo: https://raw.githubusercontent.com/natashabatalha/PandExo/master/docs/logo.png
+astrophot: https://astrophot.readthedocs.io/en/latest/_static/AP_logo.png
+s2fft: https://raw.githubusercontent.com/astro-informatics/s2fft/main/docs/assets/sax_logo.png
+ginga: https://github.com/ejeschke/ginga/raw/HEAD/doc/_static/ginga-128x128.png
+picaso: https://github.com/natashabatalha/picaso/raw/HEAD/docs/logo.png

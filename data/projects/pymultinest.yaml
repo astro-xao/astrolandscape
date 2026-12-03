@@ -1,0 +1,14 @@
+name: PyMultiNest
+category: inference
+subcategory: sampling
+source: open
+repo: https://github.com/JohannesBuchner/PyMultiNest
+homepage: https://johannesbuchner.github.io/PyMultiNest/
+license: GPL-3.0-or-later
+languages: [Python]
+ascl: "1606.005"
+tags:
+  audience: [research]
+description:
+  en: Python interface to the MultiNest nested sampler for Bayesian evidence and posteriors, with analysis and plotting helpers.
+  zh: MultiNest 嵌套采样器的 Python 接口，用于计算贝叶斯证据和后验，附带分析与绘图工具。

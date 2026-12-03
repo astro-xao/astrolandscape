@@ -1,0 +1,14 @@
+name: GWCS
+category: core
+subcategory: wcs
+source: open
+repo: https://github.com/spacetelescope/gwcs
+homepage: https://gwcs.readthedocs.io
+license: BSD-3-Clause
+languages: [Python]
+standards: [WCS]
+tags:
+  audience: [research]
+description:
+  en: Generalized WCS built from composable transforms, used for JWST and Roman data where FITS WCS cannot describe the distortions.
+  zh: 由可组合变换构建的广义 WCS，用于 FITS WCS 无法描述畸变的 JWST 与 Roman 数据。

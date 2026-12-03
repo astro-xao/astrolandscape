@@ -1,0 +1,21 @@
+{
+  "slug": "pint",
+  "repo": "nanograv/pint",
+  "fetchedAt": "2026-12-03T08:08:51.597Z",
+  "stars": 150,
+  "forks": 120,
+  "archived": false,
+  "pushedAt": "2026-11-27T16:57:59Z",
+  "createdAt": "2013-12-04T22:21:19Z",
+  "ownerType": "Organization",
+  "commits90": 51,
+  "commits365": 431,
+  "lastReleaseAt": "2026-10-08T17:25:07Z",
+  "issuesSampled": 24,
+  "issueResponseDays": 7.58,
+  "prsSampled": 30,
+  "prMergeRate": 0.533,
+  "prMedianMergeDays": 3.77,
+  "contributors": 54,
+  "topContributorShare": 0.248
+}

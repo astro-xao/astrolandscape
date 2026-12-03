@@ -50,6 +50,7 @@
     - { id: interferometry, name: { en: "Interferometry & Radio Imaging", zh: "干涉与射电成像" } }
     - { id: high-energy, name: { en: "X-ray & Gamma-ray Analysis", zh: "X 射线与 γ 射线分析" } }
     - { id: gravitational-waves, name: { en: "Gravitational-wave Analysis", zh: "引力波数据分析" } }
+    - { id: pulsars, name: { en: "Pulsar Searching & Timing", zh: "脉冲星搜寻与计时" } }
     - { id: survey-pipelines, name: { en: "Survey & Instrument Pipelines", zh: "巡天与仪器管线" } }
 - id: inference
   name: { en: "Statistics & Inference", zh: "统计与推断" }

@@ -1,0 +1,13 @@
+name: astropy-healpix
+category: core
+subcategory: wcs
+source: open
+repo: https://github.com/astropy/astropy-healpix
+homepage: https://astropy-healpix.readthedocs.io/
+license: BSD-3-Clause
+languages: [C, Python]
+tags:
+  audience: [research]
+description:
+  en: "BSD-licensed HEALPix pixelization for Astropy: converting between sky coordinates and pixels, neighbours, cone searches and interpolation."
+  zh: 以 BSD 许可实现 HEALPix 像素化，供 Astropy 使用：天球坐标与像素互换、邻域查找、锥形检索与插值。

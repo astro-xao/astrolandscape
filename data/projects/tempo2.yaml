@@ -1,0 +1,15 @@
+name: TEMPO2
+category: reduction
+subcategory: pulsars
+source: open
+repo: https://bitbucket.org/psrsoft/tempo2
+license: GPL-3.0-or-later
+languages: [C++, C]
+platforms: [linux, macos]
+tags:
+  audience: [research]
+  wavelength: [radio]
+description:
+  en: Pulsar timing package that fits timing models to arrival times at nanosecond precision, with plugins for simulation and gravitational-wave analysis.
+  zh: 脉冲星计时软件，以纳秒级精度拟合到达时间的计时模型，带有模拟与引力波分析等插件。
+homepage: https://www.atnf.csiro.au/research/pulsar/tempo2/

@@ -1,0 +1,21 @@
+{
+  "slug": "astronomia",
+  "repo": "commenthol/astronomia",
+  "fetchedAt": "2026-12-03T08:08:51.597Z",
+  "stars": 183,
+  "forks": 33,
+  "archived": false,
+  "pushedAt": "2026-11-29T20:27:11Z",
+  "createdAt": "2016-06-17T17:51:37Z",
+  "ownerType": "User",
+  "commits90": 11,
+  "commits365": 11,
+  "lastReleaseAt": "2026-11-29T20:27:02Z",
+  "issuesSampled": 24,
+  "issueResponseDays": 60,
+  "prsSampled": 21,
+  "prMergeRate": 0.81,
+  "prMedianMergeDays": 2.89,
+  "contributors": 4,
+  "topContributorShare": 0.898
+}

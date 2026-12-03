@@ -1,0 +1,15 @@
+name: AstroPhot
+category: reduction
+subcategory: photometry
+source: open
+repo: https://github.com/Autostronomy/AstroPhot
+homepage: https://astrophot.readthedocs.io
+license: GPL-3.0-only
+languages: [Python]
+ascl: "2308.004"
+tags:
+  audience: [research]
+  wavelength: [optical, infrared]
+description:
+  en: Differentiable 2D forward modeling of astronomical images, fitting galaxy and PSF models jointly across many images on CPU or GPU.
+  zh: 可微分的天文图像二维前向建模，在 CPU 或 GPU 上跨多幅图像联合拟合星系与 PSF 模型。

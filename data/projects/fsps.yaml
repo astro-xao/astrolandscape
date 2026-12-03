@@ -1,0 +1,14 @@
+name: FSPS
+category: simulation
+subcategory: stellar-evolution
+source: open
+repo: https://github.com/cconroy20/fsps
+license: MIT
+languages: [Fortran, Python]
+ascl: "1010.043"
+tags:
+  audience: [research]
+  wavelength: [optical, infrared]
+description:
+  en: "Flexible stellar population synthesis: spectra and magnitudes of stellar populations for any star-formation history, IMF, dust and metallicity."
+  zh: 灵活的恒星族群合成：按任意恒星形成历史、IMF、尘埃与金属丰度计算星族光谱和星等。

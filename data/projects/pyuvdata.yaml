@@ -1,0 +1,16 @@
+name: pyuvdata
+category: reduction
+subcategory: interferometry
+source: open
+repo: https://github.com/RadioAstronomySoftwareGroup/pyuvdata
+homepage: https://pyuvdata.readthedocs.io/en/latest/index.html
+license: BSD-2-Clause
+languages: [Python]
+standards: [FITS]
+ascl: "1907.003"
+tags:
+  audience: [research]
+  wavelength: [radio]
+description:
+  en: Reads, writes and converts radio interferometer visibility data between uvfits, Measurement Sets, MIRIAD and UVH5, with calibration and beam objects.
+  zh: 读写射电干涉可见度数据，并在 uvfits、Measurement Set、MIRIAD 与 UVH5 之间转换，附带定标与波束对象。

@@ -1,0 +1,21 @@
+{
+  "slug": "nyx",
+  "repo": "amrex-astro/nyx",
+  "fetchedAt": "2026-12-03T08:08:51.597Z",
+  "stars": 107,
+  "forks": 37,
+  "archived": false,
+  "pushedAt": "2026-11-20T17:16:53Z",
+  "createdAt": "2016-08-02T19:03:48Z",
+  "ownerType": "Organization",
+  "commits90": 19,
+  "commits365": 76,
+  "lastReleaseAt": "2026-09-01T22:10:36Z",
+  "issuesSampled": 18,
+  "issueResponseDays": 0.53,
+  "prsSampled": 30,
+  "prMergeRate": 0.867,
+  "prMedianMergeDays": 1.09,
+  "contributors": 23,
+  "topContributorShare": 0.46
+}

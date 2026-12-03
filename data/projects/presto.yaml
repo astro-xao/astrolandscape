@@ -1,6 +1,6 @@
 name: PRESTO
-category: inference
-subcategory: time-series
+category: reduction
+subcategory: pulsars
 source: open
 repo: https://github.com/scottransom/presto
 homepage: http://www.cv.nrao.edu/~sransom/presto/

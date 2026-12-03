@@ -1,0 +1,21 @@
+{
+  "slug": "xephem",
+  "repo": "xephem/xephem",
+  "fetchedAt": "2026-12-03T08:08:51.597Z",
+  "stars": 254,
+  "forks": 38,
+  "archived": false,
+  "pushedAt": "2026-10-02T15:49:55Z",
+  "createdAt": "2021-02-08T20:03:49Z",
+  "ownerType": "Organization",
+  "commits90": 2,
+  "commits365": 27,
+  "lastReleaseAt": "2026-03-06T18:07:37Z",
+  "issuesSampled": 30,
+  "issueResponseDays": 14.49,
+  "prsSampled": 30,
+  "prMergeRate": 0.467,
+  "prMedianMergeDays": 27.72,
+  "contributors": 18,
+  "topContributorShare": 0.733
+}

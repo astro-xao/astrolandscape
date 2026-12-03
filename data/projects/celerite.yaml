@@ -1,0 +1,13 @@
+name: celerite
+category: inference
+subcategory: time-series
+source: open
+repo: https://github.com/dfm/celerite
+homepage: http://celerite.rtfd.io
+license: MIT
+languages: [C++, Python]
+tags:
+  audience: [research]
+description:
+  en: Scalable 1D Gaussian processes that model stellar variability and noise in light curves and radial velocities in linear time.
+  zh: 可扩展的一维高斯过程，以线性时间对光变曲线和视向速度中的恒星变化与噪声建模。

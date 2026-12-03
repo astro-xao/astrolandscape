@@ -238,3 +238,39 @@
   note: renamed STPSF (github.com/spacetelescope/stpsf); add that repo via
     manual.yaml
   date: 2026-12-03
+- key: github:spacepy/spacepy
+  reason: not-astronomy
+  note: magnetospheric/space-physics library (drift shells, radiation belts)
+  date: 2026-12-03
+- key: github:danielward27/flowjax
+  reason: not-astronomy
+  note: general normalizing-flow library in JAX
+  date: 2026-12-03
+- key: github:kiyo-masui/bitshuffle
+  reason: not-astronomy
+  note: general binary compression filter
+  date: 2026-12-03
+- key: github:e3nn/e3nn-jax
+  reason: not-astronomy
+  note: general equivariant neural networks
+  date: 2026-12-03
+- key: github:mitgcm/mitgcm
+  reason: not-astronomy
+  note: ocean/atmosphere general circulation model
+  date: 2026-12-03
+- key: github:biapyx/biapy
+  reason: not-astronomy
+  note: bioimage analysis
+  date: 2026-12-03
+- key: github:astrorigin/pyswisseph
+  reason: not-astronomy
+  note: Swiss Ephemeris wrapper aimed at astrology
+  date: 2026-12-03
+- key: github:openastrotech/openastrotracker
+  reason: other
+  note: 3D-printed mount hardware design (OpenSCAD); the firmware is a separate repo
+  date: 2026-12-03
+- key: github:avril-exoplanet/avril
+  reason: other
+  note: created 2026-11; revisit once it has users beyond its authors
+  date: 2026-12-03

@@ -1,0 +1,14 @@
+name: Nyx
+category: simulation
+subcategory: n-body-cosmology
+source: open
+repo: https://github.com/AMReX-Astro/Nyx
+homepage: https://amrex-astro.github.io/Nyx/
+license: BSD-3-Clause-LBNL
+languages: [C++]
+ascl: "1712.006"
+tags:
+  audience: [research]
+description:
+  en: Adaptive-mesh N-body plus hydrodynamics code for cosmological simulations on GPUs, especially of the intergalactic medium and Lyman-alpha forest.
+  zh: 可在 GPU 上运行的自适应网格 N 体加流体宇宙学模拟代码，尤其用于星系际介质与莱曼 α 森林。

@@ -1,0 +1,14 @@
+name: Quokka
+category: simulation
+subcategory: hydro-mhd
+source: open
+repo: https://github.com/quokka-astro/quokka
+homepage: https://quokka-astro.github.io/quokka/
+license: MIT
+languages: [C++]
+ascl: "2110.009"
+tags:
+  audience: [research]
+description:
+  en: GPU-native AMR radiation hydrodynamics code with self-gravity, particles, chemistry and MHD for star formation and the interstellar medium.
+  zh: 原生面向 GPU 的 AMR 辐射流体代码，含自引力、粒子、化学与磁流体，用于恒星形成与星际介质模拟。

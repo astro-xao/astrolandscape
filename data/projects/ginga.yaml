@@ -1,0 +1,15 @@
+name: Ginga
+category: visualization
+subcategory: image-viewers
+source: open
+repo: https://github.com/ejeschke/ginga
+homepage: https://ejeschke.github.io/ginga
+license: BSD-3-Clause
+languages: [Python]
+platforms: [linux, macos, windows]
+standards: [FITS, WCS, SAMP]
+tags:
+  audience: [research, observatory]
+description:
+  en: Extensible FITS image viewer and Python toolkit with WCS, plugins for photometry and cuts, used in observatory control rooms.
+  zh: 可扩展的 FITS 图像查看器与 Python 工具包，支持 WCS 与测光、剖面等插件，常见于天文台控制室。
