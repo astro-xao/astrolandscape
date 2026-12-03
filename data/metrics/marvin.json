@@ -1,0 +1,21 @@
+{
+  "slug": "marvin",
+  "repo": "sdss/marvin",
+  "fetchedAt": "2026-12-03T09:06:58.200Z",
+  "stars": 63,
+  "forks": 35,
+  "archived": false,
+  "pushedAt": "2026-05-12T14:48:51Z",
+  "createdAt": "2016-10-20T20:30:15Z",
+  "ownerType": "Organization",
+  "commits90": 0,
+  "commits365": 4,
+  "lastReleaseAt": "2025-02-05T17:51:44Z",
+  "issuesSampled": 27,
+  "issueResponseDays": 3.96,
+  "prsSampled": 30,
+  "prMergeRate": 0.733,
+  "prMedianMergeDays": 0.02,
+  "contributors": 16,
+  "topContributorShare": 0.445
+}

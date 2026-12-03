@@ -1,0 +1,21 @@
+{
+  "slug": "octotiger",
+  "repo": "stellar-group/octotiger",
+  "fetchedAt": "2026-12-03T09:06:58.200Z",
+  "stars": 56,
+  "forks": 23,
+  "archived": false,
+  "pushedAt": "2026-12-02T11:56:31Z",
+  "createdAt": "2016-11-12T02:30:19Z",
+  "ownerType": "Organization",
+  "commits90": 42,
+  "commits365": 42,
+  "lastReleaseAt": "2023-08-31T03:39:55Z",
+  "issuesSampled": 8,
+  "issueResponseDays": 9.97,
+  "prsSampled": 30,
+  "prMergeRate": 0.833,
+  "prMedianMergeDays": 7.26,
+  "contributors": 16,
+  "topContributorShare": 0.441
+}

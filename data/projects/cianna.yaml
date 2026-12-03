@@ -1,0 +1,13 @@
+name: CIANNA
+category: ai-ml
+subcategory: toolkits
+source: open
+repo: https://github.com/Deyht/CIANNA
+license: Apache-2.0
+languages: [C, CUDA, Python]
+ascl: "2501.005"
+tags:
+  audience: [research]
+description:
+  en: GPU deep-learning framework written for astrophysical problems, used for source detection in radio surveys and other astronomy tasks.
+  zh: 为天体物理问题编写的 GPU 深度学习框架，用于射电巡天源检测等天文任务。

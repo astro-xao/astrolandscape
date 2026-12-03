@@ -1,0 +1,13 @@
+name: AGAMA
+category: simulation
+subcategory: orbital-dynamics
+source: open
+repo: https://github.com/GalacticDynamics-Oxford/Agama
+license: GPL-3.0-or-later
+languages: [C++, Python]
+ascl: "1805.008"
+tags:
+  audience: [research]
+description:
+  en: "Galaxy dynamics framework: potentials, orbit integration, action-angle variables, distribution functions and self-consistent models."
+  zh: 星系动力学框架：引力势、轨道积分、作用量-角变量、分布函数与自洽模型构建。

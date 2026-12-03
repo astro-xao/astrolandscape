@@ -1,0 +1,14 @@
+name: pixell
+category: core
+subcategory: wcs
+source: open
+repo: https://github.com/simonsobs/pixell
+license: BSD-3-Clause
+languages: [Python, C]
+ascl: "2102.003"
+tags:
+  audience: [research]
+  wavelength: [radio]
+description:
+  en: Rectangular-pixel sky maps with WCS, spherical-harmonic transforms and map operations, used for CMB analysis by ACT and Simons Observatory.
+  zh: 带 WCS 的矩形像素天图处理与球谐变换，ACT 和 Simons Observatory 用于 CMB 分析。

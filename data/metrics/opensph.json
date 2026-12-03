@@ -1,0 +1,21 @@
+{
+  "slug": "opensph",
+  "repo": "pavelsevecek/opensph",
+  "fetchedAt": "2026-12-03T09:06:58.200Z",
+  "stars": 258,
+  "forks": 21,
+  "archived": false,
+  "pushedAt": "2026-10-09T17:48:52Z",
+  "createdAt": "2020-06-15T13:11:01Z",
+  "ownerType": "User",
+  "commits90": 4,
+  "commits365": 4,
+  "lastReleaseAt": "2022-11-16T12:31:25Z",
+  "issuesSampled": 3,
+  "issueResponseDays": 0.87,
+  "prsSampled": 4,
+  "prMergeRate": 0.75,
+  "prMedianMergeDays": 0.84,
+  "contributors": 6,
+  "topContributorShare": 0.945
+}

@@ -1,0 +1,14 @@
+name: astromodels
+category: reduction
+subcategory: high-energy
+source: open
+repo: https://github.com/threeML/astromodels
+license: BSD-3-Clause
+languages: [Python]
+ascl: "2506.019"
+tags:
+  audience: [research]
+  wavelength: [high-energy]
+description:
+  en: Spatial and spectral source models with parameter linking and priors, used by threeML for multi-instrument gamma-ray and X-ray fits.
+  zh: 提供空间与能谱源模型，支持参数关联与先验，供 threeML 做多仪器伽马射线与 X 射线联合拟合。

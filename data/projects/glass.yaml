@@ -1,0 +1,14 @@
+name: GLASS
+category: simulation
+subcategory: n-body-cosmology
+source: open
+repo: https://github.com/glass-dev/glass
+homepage: https://glass.readthedocs.io
+license: MIT
+languages: [Python]
+ascl: "2305.023"
+tags:
+  audience: [research]
+description:
+  en: Generates simulated galaxy surveys on the sphere with matter fields, weak lensing and galaxy catalogues for cosmology forecasts and tests.
+  zh: 在球面上生成模拟星系巡天，含物质场、弱引力透镜与星系星表，用于宇宙学预测与检验。

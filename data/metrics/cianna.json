@@ -1,0 +1,21 @@
+{
+  "slug": "cianna",
+  "repo": "deyht/cianna",
+  "fetchedAt": "2026-12-03T09:06:58.200Z",
+  "stars": 57,
+  "forks": 4,
+  "archived": false,
+  "pushedAt": "2026-11-24T19:50:13Z",
+  "createdAt": "2019-08-24T10:21:21Z",
+  "ownerType": "User",
+  "commits90": 2,
+  "commits365": 27,
+  "lastReleaseAt": "2024-07-24T13:18:40Z",
+  "issuesSampled": 2,
+  "issueResponseDays": 7.32,
+  "prsSampled": 3,
+  "prMergeRate": 0.333,
+  "prMedianMergeDays": 0.04,
+  "contributors": 3,
+  "topContributorShare": 0.991
+}

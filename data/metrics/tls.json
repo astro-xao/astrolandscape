@@ -1,0 +1,21 @@
+{
+  "slug": "tls",
+  "repo": "hippke/tls",
+  "fetchedAt": "2026-12-03T09:06:58.200Z",
+  "stars": 66,
+  "forks": 30,
+  "archived": false,
+  "pushedAt": "2026-11-13T06:33:50Z",
+  "createdAt": "2018-09-11T18:09:09Z",
+  "ownerType": "User",
+  "commits90": 130,
+  "commits365": 131,
+  "lastReleaseAt": "2026-11-12T21:39:05Z",
+  "issuesSampled": 26,
+  "issueResponseDays": 0.84,
+  "prsSampled": 11,
+  "prMergeRate": 0.909,
+  "prMedianMergeDays": 0.01,
+  "contributors": 8,
+  "topContributorShare": 0.978
+}

@@ -1,0 +1,13 @@
+name: CAMB
+category: simulation
+subcategory: n-body-cosmology
+source: available
+repo: https://github.com/cmbant/CAMB
+homepage: https://camb.info/
+license: LicenseRef-CAMB
+languages: [Fortran, Python]
+tags:
+  audience: [research]
+description:
+  en: Boltzmann code computing CMB anisotropy, lensing and matter power spectra for cosmological parameter inference, with a Python interface.
+  zh: 计算 CMB 各向异性、引力透镜与物质功率谱的玻尔兹曼代码，用于宇宙学参数推断，带 Python 接口。

@@ -1,0 +1,21 @@
+{
+  "slug": "pyfstat",
+  "repo": "pyfstat/pyfstat",
+  "fetchedAt": "2026-12-03T09:06:58.200Z",
+  "stars": 54,
+  "forks": 33,
+  "archived": false,
+  "pushedAt": "2026-11-18T15:50:43Z",
+  "createdAt": "2020-01-28T08:33:58Z",
+  "ownerType": "Organization",
+  "commits90": 15,
+  "commits365": 113,
+  "lastReleaseAt": "2026-08-19T19:20:30Z",
+  "issuesSampled": 4,
+  "issueResponseDays": 3.01,
+  "prsSampled": 30,
+  "prMergeRate": 0.9,
+  "prMedianMergeDays": 0.27,
+  "contributors": 11,
+  "topContributorShare": 0.649
+}

@@ -1,0 +1,14 @@
+name: CompactObject
+category: simulation
+subcategory: microphysics
+source: open
+repo: https://github.com/ChunHuangPhy/CompactObject
+homepage: https://chunhuangphy.github.io/CompactObject/
+license: GPL-3.0-or-later
+languages: [Python]
+ascl: "2511.030"
+tags:
+  audience: [research]
+description:
+  en: Constrains the neutron-star equation of state by Bayesian inference from mass, radius and tidal measurements, with TOV and EOS models.
+  zh: 结合 TOV 求解与状态方程模型，用质量、半径和潮汐形变观测对中子星状态方程做贝叶斯约束。

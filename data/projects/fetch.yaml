@@ -1,0 +1,14 @@
+name: FETCH
+category: ai-ml
+subcategory: classification-detection
+source: open
+repo: https://github.com/devanshkv/fetch
+license: GPL-3.0-only
+languages: [Python]
+ascl: "2005.014"
+tags:
+  audience: [research]
+  wavelength: [radio]
+description:
+  en: Deep-learning classifiers that separate fast radio burst candidates from RFI in radio search pipelines.
+  zh: 用深度学习在射电搜寻管线中区分快速射电暴候选与射频干扰。

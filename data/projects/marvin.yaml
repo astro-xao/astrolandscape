@@ -1,0 +1,14 @@
+name: Marvin
+category: data-access
+subcategory: archive-clients
+source: open
+repo: https://github.com/sdss/marvin
+license: BSD-3-Clause
+languages: [Python]
+ascl: "2106.005"
+tags:
+  audience: [research]
+  wavelength: [optical]
+description:
+  en: Accesses, queries and visualizes SDSS MaNGA integral-field data cubes, maps and model fits from Python or the web.
+  zh: 通过 Python 或网页访问、查询并可视化 SDSS MaNGA 积分视场数据立方、二维分布图和模型拟合结果。

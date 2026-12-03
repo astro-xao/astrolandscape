@@ -1,0 +1,21 @@
+{
+  "slug": "ramsesgpu",
+  "repo": "pkestene/ramsesgpu",
+  "fetchedAt": "2026-12-03T09:06:58.200Z",
+  "stars": 65,
+  "forks": 11,
+  "archived": false,
+  "pushedAt": "2026-11-08T10:50:23Z",
+  "createdAt": "2015-09-14T08:21:34Z",
+  "ownerType": "User",
+  "commits90": 32,
+  "commits365": 32,
+  "lastReleaseAt": "2019-04-29T09:59:51Z",
+  "issuesSampled": 0,
+  "issueResponseDays": null,
+  "prsSampled": 8,
+  "prMergeRate": 1,
+  "prMedianMergeDays": 0,
+  "contributors": 1,
+  "topContributorShare": 1
+}

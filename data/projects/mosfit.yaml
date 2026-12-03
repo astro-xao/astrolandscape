@@ -1,0 +1,15 @@
+name: MOSFiT
+category: inference
+subcategory: fitting
+source: open
+repo: https://github.com/guillochon/MOSFiT
+homepage: http://mosfit.readthedocs.io/
+license: MIT
+languages: [Python]
+ascl: "1710.006"
+tags:
+  audience: [research]
+  wavelength: [optical]
+description:
+  en: Fits semi-analytic models to multi-band light curves of supernovae, tidal disruption events and other transients with Bayesian sampling.
+  zh: 用贝叶斯采样把半解析模型拟合到超新星、潮汐瓦解事件等暂现源的多波段光变曲线。

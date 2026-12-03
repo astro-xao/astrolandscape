@@ -1,0 +1,14 @@
+name: Transit Least Squares
+category: inference
+subcategory: time-series
+source: open
+repo: https://github.com/hippke/tls
+license: MIT
+languages: [Python]
+ascl: "1910.007"
+tags:
+  audience: [research]
+  wavelength: [optical]
+description:
+  en: Searches light curves for periodic transits with a realistic limb-darkened transit template, more sensitive to small planets than box least squares.
+  zh: 用带临边昏暗的真实凌星模板在光变曲线中搜寻周期性凌星，对小行星信号比 BLS 更灵敏。

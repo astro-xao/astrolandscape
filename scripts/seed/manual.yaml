@@ -25,6 +25,7 @@
 - { name: PINT, source: open, url: "https://github.com/nanograv/PINT" }
 - { name: TEMPO2, source: open, url: "https://bitbucket.org/psrsoft/tempo2" }
 - { name: sofars, source: available, url: "https://github.com/astro-xao/sofars" }  # crates.io
+- { name: seiza, source: open, url: "https://github.com/theatrus/seiza" }  # crates.io, young (2026-07) but released and used
 
 # --- closed source (listed, never scored) ---
 - { name: PixInsight, source: closed, url: "https://pixinsight.com" }

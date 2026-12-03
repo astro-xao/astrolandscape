@@ -1,0 +1,14 @@
+name: RamsesGPU
+category: simulation
+subcategory: hydro-mhd
+source: open
+repo: https://github.com/pkestene/ramsesGPU
+homepage: http://www.maisondelasimulation.fr/projects/RAMSES-GPU/html/index.html
+license: CECILL-2.0
+languages: [C++, CUDA]
+ascl: "1710.013"
+tags:
+  audience: [research]
+description:
+  en: GPU-accelerated hydrodynamics and MHD code on regular grids for large clusters, used for astrophysical turbulence and magneto-rotational instability.
+  zh: 面向大型 GPU 集群的规则网格流体与磁流体代码，用于天体物理湍流和磁旋转不稳定性研究。

@@ -1,0 +1,15 @@
+name: Synthesizer
+category: simulation
+subcategory: stellar-evolution
+source: open
+repo: https://github.com/synthesizer-project/synthesizer
+homepage: https://synthesizer-project.github.io
+license: GPL-3.0-only
+languages: [Python, C]
+ascl: "2603.008"
+tags:
+  audience: [research]
+  wavelength: [multi]
+description:
+  en: Forward-models galaxy spectra, photometry and images from simulations or parametric models with stellar population synthesis and dust.
+  zh: 结合恒星族群合成与尘埃，从模拟或参数化模型前向生成星系光谱、测光与图像。

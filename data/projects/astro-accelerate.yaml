@@ -1,0 +1,15 @@
+name: AstroAccelerate
+category: reduction
+subcategory: pulsars
+source: open
+repo: https://github.com/AstroAccelerateOrg/astro-accelerate
+homepage: https://www.oerc.ox.ac.uk/research-groups/astroaccelerate/
+license: GPL-3.0-only
+languages: [C++, CUDA]
+ascl: "1912.010"
+tags:
+  audience: [research]
+  wavelength: [radio]
+description:
+  en: "GPU pipeline for time-domain radio data: dedispersion, single-pulse and FRB search, and Fourier-domain periodicity search."
+  zh: 射电时域数据的 GPU 处理管线：消色散、单脉冲与快速射电暴搜寻，以及傅里叶域周期搜寻。

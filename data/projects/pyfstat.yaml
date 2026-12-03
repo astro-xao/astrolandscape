@@ -1,0 +1,15 @@
+name: PyFstat
+category: reduction
+subcategory: gravitational-waves
+source: open
+repo: https://github.com/PyFstat/PyFstat
+homepage: https://pyfstat.readthedocs.io
+license: MIT
+languages: [Python]
+ascl: "2102.027"
+tags:
+  audience: [research]
+  wavelength: [gw]
+description:
+  en: Searches for continuous gravitational waves with the F-statistic, including MCMC follow-up and glitch-robust searches.
+  zh: 用 F 统计量搜寻连续引力波，支持 MCMC 跟进分析和对自转突变稳健的搜寻。

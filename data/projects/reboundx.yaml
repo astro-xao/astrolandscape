@@ -1,0 +1,13 @@
+name: REBOUNDx
+category: simulation
+subcategory: orbital-dynamics
+source: open
+repo: https://github.com/dtamayo/reboundx
+license: GPL-3.0-or-later
+languages: [C, Python]
+ascl: "2011.020"
+tags:
+  audience: [research]
+description:
+  en: "Adds extra physics to REBOUND N-body integrations: general relativity, tides, radiation forces, migration and mass loss."
+  zh: 为 REBOUND N 体积分加入额外物理：广义相对论修正、潮汐、辐射力、迁移和质量损失。

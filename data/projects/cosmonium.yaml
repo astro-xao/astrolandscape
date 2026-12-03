@@ -1,0 +1,14 @@
+name: Cosmonium
+category: visualization
+subcategory: planetarium
+source: open
+repo: https://github.com/cosmonium/cosmonium
+homepage: https://github.com/cosmonium/cosmonium/wiki
+license: GPL-3.0-or-later
+languages: [Python]
+platforms: [linux, macos, windows]
+tags:
+  audience: [amateur, education]
+description:
+  en: 3D space simulator for exploring the solar system, stars and galaxies with procedural planet surfaces, compatible with Celestia add-ons.
+  zh: 三维宇宙漫游软件，可浏览太阳系、恒星与星系，行星表面程序化生成，兼容 Celestia 扩展。

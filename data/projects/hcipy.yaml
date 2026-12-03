@@ -1,0 +1,15 @@
+name: HCIPy
+category: simulation
+subcategory: image-simulation
+source: open
+repo: https://github.com/ehpor/hcipy
+homepage: https://hcipy.org
+license: MIT
+languages: [Python]
+ascl: "2602.012"
+tags:
+  audience: [research]
+  wavelength: [optical, infrared]
+description:
+  en: "Simulates optical propagation for high-contrast imaging: coronagraphs, wavefront sensors, adaptive optics and atmospheric turbulence."
+  zh: 高对比度成像的光学传播模拟：日冕仪、波前传感、自适应光学与大气湍流。

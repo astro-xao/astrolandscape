@@ -1,0 +1,13 @@
+name: Astro-SCRAPPY
+category: reduction
+subcategory: calibration-stacking
+source: open
+repo: https://github.com/astropy/astroscrappy
+license: BSD-3-Clause
+languages: [Python, Cython]
+tags:
+  audience: [research, observatory]
+  wavelength: [optical]
+description:
+  en: Fast cosmic-ray detection and removal in single CCD images using the L.A.Cosmic algorithm.
+  zh: 用 L.A.Cosmic 算法快速检测并去除单幅 CCD 图像中的宇宙线。

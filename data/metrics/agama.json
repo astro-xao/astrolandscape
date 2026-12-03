@@ -1,0 +1,21 @@
+{
+  "slug": "agama",
+  "repo": "galacticdynamics-oxford/agama",
+  "fetchedAt": "2026-12-03T09:06:58.200Z",
+  "stars": 138,
+  "forks": 51,
+  "archived": false,
+  "pushedAt": "2026-08-25T15:34:53Z",
+  "createdAt": "2015-09-01T13:04:03Z",
+  "ownerType": "Organization",
+  "commits90": 0,
+  "commits365": 5,
+  "lastReleaseAt": null,
+  "issuesSampled": 30,
+  "issueResponseDays": 0.31,
+  "prsSampled": 4,
+  "prMergeRate": 0,
+  "prMedianMergeDays": null,
+  "contributors": 1,
+  "topContributorShare": 1
+}

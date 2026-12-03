@@ -1,0 +1,13 @@
+name: PyDL
+category: core
+subcategory: frameworks
+source: open
+repo: https://github.com/weaverba137/pydl
+homepage: https://pydl.readthedocs.io
+license: BSD-3-Clause
+languages: [Python]
+tags:
+  audience: [research]
+description:
+  en: Python ports of IDL astronomy routines from idlutils and the SDSS pipelines, for translating legacy IDL code.
+  zh: 把 idlutils 和 SDSS 管线中的 IDL 天文例程移植到 Python，方便迁移旧 IDL 代码。

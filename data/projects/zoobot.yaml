@@ -1,0 +1,14 @@
+name: Zoobot
+category: ai-ml
+subcategory: classification-detection
+source: open
+repo: https://github.com/mwalmsley/zoobot
+license: GPL-3.0-only
+languages: [Python]
+ascl: "2203.027"
+tags:
+  audience: [research]
+  wavelength: [optical]
+description:
+  en: Pretrained deep-learning models for galaxy morphology trained on Galaxy Zoo labels, easy to fine-tune for new surveys and tasks.
+  zh: 在 Galaxy Zoo 标注上训练的星系形态深度学习模型，便于针对新巡天和新任务微调。

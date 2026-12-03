@@ -1,0 +1,21 @@
+{
+  "slug": "compactobject",
+  "repo": "chunhuangphy/compactobject",
+  "fetchedAt": "2026-12-03T09:06:58.200Z",
+  "stars": 54,
+  "forks": 27,
+  "archived": false,
+  "pushedAt": "2026-12-03T03:41:21Z",
+  "createdAt": "2023-04-21T22:30:09Z",
+  "ownerType": "User",
+  "commits90": 13,
+  "commits365": 32,
+  "lastReleaseAt": "2026-10-22T17:36:44Z",
+  "issuesSampled": 24,
+  "issueResponseDays": 21.96,
+  "prsSampled": 30,
+  "prMergeRate": 0.8,
+  "prMedianMergeDays": 0.04,
+  "contributors": 16,
+  "topContributorShare": 0.787
+}

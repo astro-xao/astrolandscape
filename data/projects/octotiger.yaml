@@ -1,0 +1,14 @@
+name: Octo-Tiger
+category: simulation
+subcategory: hydro-mhd
+source: open
+repo: https://github.com/STEllAR-GROUP/octotiger
+homepage: http://octotiger.stellar-group.org/
+license: BSL-1.0
+languages: [C++]
+ascl: "2101.012"
+tags:
+  audience: [research]
+description:
+  en: AMR hydrodynamics code with fast-multipole self-gravity on HPX, for simulating interacting binary stars and stellar mergers.
+  zh: 基于 HPX、以快速多极方法处理自引力的 AMR 流体代码，用于模拟相互作用双星与恒星并合。

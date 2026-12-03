@@ -1,0 +1,12 @@
+name: OpenSPH
+category: simulation
+subcategory: hydro-mhd
+source: open
+repo: https://github.com/pavelsevecek/OpenSPH
+license: MIT
+languages: [C++]
+tags:
+  audience: [research]
+description:
+  en: SPH and N-body library with a GUI for simulating asteroid collisions, impacts and gravitational reaccumulation.
+  zh: 带图形界面的 SPH 与 N 体库，模拟小行星碰撞、撞击与引力再聚集。

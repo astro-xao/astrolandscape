@@ -329,3 +329,41 @@
   note: unofficial repackaging of Chambers' MERCURY6; GPL licence added by the
     repackager, no upstream repository
   date: 2026-12-03
+- key: github:astrofrog/fast-histogram
+  reason: not-astronomy
+  note: general fast 1D/2D histograms
+  date: 2026-12-03
+- key: github:jagi/meteor-astronomy
+  reason: not-astronomy
+  note: Meteor.js model layer
+  date: 2026-12-03
+- key: github:sj001/ai-feynman
+  reason: not-astronomy
+  note: general symbolic regression
+  date: 2026-12-03
+- key: github:mivion/swisseph
+  reason: not-astronomy
+  note: Swiss Ephemeris node binding, astrology-oriented (same as pyswisseph)
+  date: 2026-12-03
+- key: github:princetonuniversity/stellopt
+  reason: not-astronomy
+  note: fusion stellarator optimization
+  date: 2026-12-03
+- key: github:attron/astroz
+  reason: not-astronomy
+  note: spacecraft astrodynamics (SGP4, CCSDS), consistent with termtrack
+  date: 2026-12-03
+- key: github:pyautolabs/pyautofit
+  reason: not-astronomy
+  note: general probabilistic programming; the lensing use is PyAutoLens, already
+    listed
+  date: 2026-12-03
+- key: github:ethankruse/kepler_orrery
+  reason: other
+  note: one-off script that renders a Kepler orrery animation
+  date: 2026-12-03
+- key: github:bluescarni/heyoka
+  reason: not-astronomy
+  note: general Taylor-method ODE integrator; celestial-mechanics examples, but
+    not astronomy-specific
+  date: 2026-12-03

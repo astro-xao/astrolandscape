@@ -1,0 +1,16 @@
+name: seiza
+category: ephemeris
+subcategory: plate-solving
+source: open
+repo: https://github.com/theatrus/seiza
+homepage: https://seiza.fyi
+license: Apache-2.0
+languages: [Rust, Python]
+platforms: [linux, macos, windows, web]
+standards: [FITS, WCS]
+tags:
+  audience: [amateur]
+  wavelength: [optical]
+description:
+  en: Hinted and blind plate solving with SIP distortion, plus star measurement and live stacking for astrophotography, as a CLI, apps and Rust/Python libraries.
+  zh: 面向天文摄影的有提示与盲解星图解析（含 SIP 畸变），并提供星点测量和实时叠加，形式有命令行、桌面应用及 Rust/Python 库。
