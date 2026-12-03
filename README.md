@@ -13,7 +13,7 @@ data/categories.yaml          two-level taxonomy: 9 categories → subcategories
 data/projects/<slug>.yaml     one bilingual file per project
 src/content.config.ts         schema — `npm run check` fails on invalid data
 src/lib/data.ts               cross-entry validation + grouping
-packages/search/              npm: astrolandscape-search (AI search skill, placeholder)
+packages/search/              npm: astrolandscape-search (CLI, MCP server, agent skill)
 ```
 
 ## Develop

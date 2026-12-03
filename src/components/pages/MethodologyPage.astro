@@ -1,0 +1,109 @@
+---
+import Layout from '../Layout.astro';
+import { WEIGHTS, type Dimension } from '../../lib/score';
+import { REPO_URL, t } from '../../i18n';
+import type { Lang } from '../../lib/data';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const s = t(lang);
+const m = s.methodologyPage;
+// Weights come straight from the scoring code, so this page can't drift from the formula.
+const dims = (Object.keys(WEIGHTS) as Dimension[]).sort((a, b) => WEIGHTS[b] - WEIGHTS[a]);
+---
+<Layout lang={lang} title={m.title} description={m.lede}>
+  <article class="wrap prose">
+    <h1>{m.title}</h1>
+    <p class="lede">{m.lede}</p>
+
+    <h2>{m.dimensionsTitle}</h2>
+    <dl class="dims">
+      {dims.map((d) => (
+        <div class="dim">
+          <dt>
+            <span>{s.dimension[d]}</span>
+            <span class="w ui" aria-label={`${m.weight} ${Math.round(WEIGHTS[d] * 100)}%`}>
+              <span class="bar" style={`--w:${WEIGHTS[d] * 100 / 0.3}%`} aria-hidden="true"></span>
+              {Math.round(WEIGHTS[d] * 100)}%
+            </span>
+          </dt>
+          <dd>{s.dimensionHelp[d]}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <h2>{m.rulesTitle}</h2>
+    <ul>{m.rules.map((r) => <li>{r}</li>)}</ul>
+
+    <h2>{m.pipelineTitle}</h2>
+    <ol>{m.pipeline.map((r) => <li>{r}</li>)}</ol>
+
+    <p class="note ui"><a href={`${REPO_URL}/blob/main/src/lib/score.ts`}>{m.sourceNote}</a></p>
+  </article>
+</Layout>
+
+<style>
+  .prose {
+    max-width: calc(var(--measure) + 2 * var(--gutter));
+    padding-top: clamp(1.5rem, 4vw, 2.75rem);
+  }
+  h1 {
+    font-size: clamp(1.9rem, 4vw, var(--step-3));
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+  .lede {
+    font-size: var(--step-1);
+    color: var(--ink-2);
+    margin: 0.8rem 0 0;
+  }
+  h2 {
+    font-size: var(--step-1);
+    margin: 2.4rem 0 0.8rem;
+  }
+  .dims {
+    margin: 0;
+    border-top: 1px solid var(--grid);
+  }
+  .dim {
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--grid);
+  }
+  dt {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    font-weight: 600;
+  }
+  .w {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 500;
+    color: var(--ink-2);
+  }
+  .bar {
+    display: inline-block;
+    width: 8rem;
+    height: 3px;
+    background: linear-gradient(to right, var(--ink) var(--w), var(--grid) var(--w));
+  }
+  dd {
+    margin: 0.25rem 0 0;
+    color: var(--ink-2);
+  }
+  ul,
+  ol {
+    padding-left: 1.2rem;
+  }
+  li + li {
+    margin-top: 0.5rem;
+  }
+  .note {
+    margin-top: 2rem;
+    font-size: var(--step--1);
+  }
+</style>

@@ -6,7 +6,8 @@ import '@fontsource/barlow-semi-condensed/400.css';
 import '@fontsource/barlow-semi-condensed/500.css';
 import '@fontsource/barlow-semi-condensed/600.css';
 import '../styles/global.css';
-import { prefix, switchPath, otherLang, t } from '../i18n';
+import SearchDialog from './SearchDialog.astro';
+import { prefix, switchPath, otherLang, t, REPO_URL } from '../i18n';
 import type { Lang } from '../lib/data';
 
 interface Props {
@@ -22,6 +23,18 @@ const s = t(lang);
 const fullTitle = title ? `${title} — ${s.siteTitle}` : `${s.siteTitle} — ${s.tagline}`;
 const path = Astro.url.pathname;
 const alt = otherLang(lang);
+const home = `${prefix(lang)}/`;
+const nav = [
+  { href: home, label: s.nav.map },
+  { href: `${prefix(lang)}/methodology/`, label: s.nav.methodology },
+  { href: `${prefix(lang)}/about/`, label: s.nav.about },
+];
+const current = (href: string) => (path === href || path === href.replace(/\/$/, '') ? 'page' : undefined);
+const langs = [
+  { lang: 'en', label: 'English', short: 'EN', href: switchPath(path, 'en') },
+  { lang: 'zh', label: '中文', short: '中', href: switchPath(path, 'zh') },
+] as const;
+const themes = ['auto', 'day', 'night'] as const;
 ---
 <!doctype html>
 <html lang={lang === 'zh' ? 'zh-CN' : 'en'}>
@@ -37,24 +50,94 @@ const alt = otherLang(lang);
     <meta property="og:type" content="website" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script is:inline>
-      // Apply the saved (or system) theme before first paint to avoid a flash.
+      // Apply the theme before first paint to avoid a flash. localStorage.theme: auto | day | night.
       (() => {
         const saved = localStorage.getItem('theme');
-        const night = saved ? saved === 'night' : matchMedia('(prefers-color-scheme: dark)').matches;
-        if (night) document.documentElement.dataset.theme = 'night';
+        const mode = saved === 'day' || saved === 'night' ? saved : 'auto';
+        const night = mode === 'night' || (mode === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+        const root = document.documentElement;
+        root.dataset.themeMode = mode;
+        if (night) root.dataset.theme = 'night';
       })();
     </script>
   </head>
   <body class:list={{ wide }}>
     <header class="site-header">
-      <div class="wrap bar">
-        <a class="brand" href={`${prefix(lang)}/`}>{s.siteTitle}</a>
-        <nav class="ui tools">
-          <button type="button" class="night" title={s.nightTitle} aria-pressed="false" data-on={s.nightOn} data-off={s.nightOff}>
-            {s.nightOn}
+      <div class="wrap bar ui">
+        <a class="brand" href={home}>
+          <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+            <line x1="7" y1="23" x2="15" y2="11" /><line x1="15" y1="11" x2="25" y2="17" />
+            <circle cx="7" cy="23" r="2.6" /><circle cx="15" cy="11" r="4.2" /><circle cx="25" cy="17" r="3" />
+          </svg>
+          <span>{s.siteTitle}</span>
+        </a>
+
+        <nav class="primary" aria-label={s.menu}>
+          {nav.slice(0, 1).map((n) => <a href={n.href} aria-current={current(n.href)}>{n.label}</a>)}
+          <button type="button" class="search-btn" data-open-search>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" /><line x1="10.4" y1="10.4" x2="14" y2="14" /></svg>
+            {s.nav.search}
+            <kbd data-kbd>Ctrl K</kbd>
           </button>
-          <a href={switchPath(path, alt)} hreflang={alt === 'zh' ? 'zh-CN' : 'en'} lang={alt === 'zh' ? 'zh-CN' : 'en'}>{s.language}</a>
+          {nav.slice(1).map((n) => <a href={n.href} aria-current={current(n.href)}>{n.label}</a>)}
         </nav>
+
+        <div class="tools">
+          <button type="button" class="icon-btn search-icon" data-open-search aria-label={s.nav.search}>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" /><line x1="10.4" y1="10.4" x2="14" y2="14" /></svg>
+          </button>
+
+          <details class="menu">
+            <summary class="pill" aria-label={s.languageMenu}>
+              <span class="long">{lang === 'zh' ? '中文' : 'English'}</span><span class="short">{lang === 'zh' ? '中' : 'EN'}</span>
+              <svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 4 L5 7 L8 4" /></svg>
+            </summary>
+            <ul class="pop" role="list">
+              {langs.map((l) => (
+                <li>
+                  <a href={l.href} hreflang={l.lang === 'zh' ? 'zh-CN' : 'en'} lang={l.lang === 'zh' ? 'zh-CN' : 'en'} aria-current={l.lang === lang ? 'true' : undefined}>
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </details>
+
+          <details class="menu theme-menu">
+            <summary class="pill" aria-label={s.theme.label} title={s.theme.label}>
+              <svg class="ti ti-auto" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5" /><path d="M8 2.5 A5.5 5.5 0 0 1 8 13.5 Z" /></svg>
+              <svg class="ti ti-day" viewBox="0 0 16 16" aria-hidden="true">
+                <circle cx="8" cy="8" r="3" /><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6L13 13M3 13l1.4-1.4M11.6 4.4L13 3" />
+              </svg>
+              <svg class="ti ti-night" viewBox="0 0 16 16" aria-hidden="true"><path d="M12.5 10.5A5.5 5.5 0 0 1 5.5 3.5a5.5 5.5 0 1 0 7 7Z" /></svg>
+              <svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 4 L5 7 L8 4" /></svg>
+            </summary>
+            <div class="pop" role="group" aria-label={s.theme.label}>
+              {themes.map((m) => (
+                <button type="button" data-theme-choice={m} aria-pressed="false">
+                  {s.theme[m]}
+                  {m === 'night' && <small>{s.theme.nightHelp}</small>}
+                </button>
+              ))}
+            </div>
+          </details>
+
+          <a class="pill gh" href={REPO_URL} title={s.githubTitle}>
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z" />
+            </svg>
+            <span class="long">{s.github}</span>
+          </a>
+
+          <details class="menu burger">
+            <summary class="pill" aria-label={s.menu}>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" /></svg>
+            </summary>
+            <ul class="pop" role="list">
+              {nav.map((n) => <li><a href={n.href} aria-current={current(n.href)}>{n.label}</a></li>)}
+            </ul>
+          </details>
+        </div>
       </div>
     </header>
     <main>
@@ -62,7 +145,7 @@ const alt = otherLang(lang);
     </main>
     <footer class="site-footer">
       <div class="wrap ui">
-        <p>{s.footer}</p>
+        <p>{s.footer} <a href={`${prefix(lang)}/methodology/`}>{s.nav.methodology}</a> <a href={`${prefix(lang)}/about/`}>{s.nav.about}</a></p>
         <p>
           {s.dataLinks}
           <a href="/api/projects.json">projects.json</a>
@@ -71,64 +154,309 @@ const alt = otherLang(lang);
         </p>
       </div>
     </footer>
+    <SearchDialog lang={lang} />
     <script>
       const root = document.documentElement;
-      const btn = document.querySelector<HTMLButtonElement>('.night')!;
-      const sync = () => {
-        const night = root.dataset.theme === 'night';
-        btn.setAttribute('aria-pressed', String(night));
-        // Label names the mode the button switches to.
-        btn.textContent = night ? btn.dataset.off! : btn.dataset.on!;
-      };
-      btn.addEventListener('click', () => {
-        const night = root.dataset.theme !== 'night';
+      const dark = matchMedia('(prefers-color-scheme: dark)');
+      type Mode = 'auto' | 'day' | 'night';
+
+      function apply(mode: Mode) {
+        root.dataset.themeMode = mode;
+        const night = mode === 'night' || (mode === 'auto' && dark.matches);
         if (night) root.dataset.theme = 'night';
         else delete root.dataset.theme;
-        localStorage.setItem('theme', night ? 'night' : 'day');
-        sync();
+        for (const b of document.querySelectorAll<HTMLButtonElement>('[data-theme-choice]')) {
+          b.setAttribute('aria-pressed', String(b.dataset.themeChoice === mode));
+        }
+      }
+      apply((root.dataset.themeMode as Mode) ?? 'auto');
+      dark.addEventListener('change', () => {
+        if (root.dataset.themeMode === 'auto') apply('auto');
       });
-      sync();
+      for (const b of document.querySelectorAll<HTMLButtonElement>('[data-theme-choice]')) {
+        b.addEventListener('click', () => {
+          const mode = b.dataset.themeChoice as Mode;
+          localStorage.setItem('theme', mode);
+          apply(mode);
+          b.closest('details')!.open = false;
+        });
+      }
+
+      // Menus: one open at a time; close on Esc or a click elsewhere.
+      const menus = [...document.querySelectorAll<HTMLDetailsElement>('.site-header details.menu')];
+      for (const m of menus) {
+        m.addEventListener('toggle', () => {
+          if (m.open) for (const o of menus) if (o !== m) o.open = false;
+        });
+      }
+      document.addEventListener('click', (e) => {
+        for (const m of menus) if (m.open && !m.contains(e.target as Node)) m.open = false;
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        const open = menus.find((m) => m.open);
+        if (open) {
+          open.open = false;
+          open.querySelector('summary')!.focus();
+        }
+      });
+
+      // Shortcut hint: ⌘K on Apple platforms, Ctrl K elsewhere.
+      if (/Mac|iPhone|iPad/.test(navigator.platform)) {
+        for (const k of document.querySelectorAll('[data-kbd]')) k.textContent = '⌘K';
+      }
     </script>
   </body>
 </html>
 
 <style>
   .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: color-mix(in srgb, var(--paper) 92%, transparent);
+    backdrop-filter: blur(6px);
     border-bottom: 1px solid var(--grid);
   }
   .bar {
     display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 1rem;
-    padding-top: 0.9rem;
-    padding-bottom: 0.9rem;
-  }
-  .brand {
-    font-size: var(--step-1);
-    font-weight: 600;
-    color: var(--ink);
-    text-decoration: none;
-    letter-spacing: 0.01em;
-  }
-  .tools {
-    display: flex;
-    align-items: baseline;
-    gap: 1.25rem;
+    align-items: center;
+    gap: 1.5rem;
+    min-height: 3.5rem;
     font-size: var(--step--1);
   }
-  .night {
-    font: inherit;
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
     color: var(--ink);
+    text-decoration: none;
+    font-family: var(--serif);
+    font-size: var(--step-1);
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+  .mark {
+    width: 1.6rem;
+    height: 1.6rem;
+    color: var(--ink);
+  }
+  .mark circle {
+    fill: currentColor;
+  }
+  .mark line {
+    stroke: currentColor;
+    stroke-width: 1.2;
+  }
+
+  .primary {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-left: auto;
+  }
+  .primary a,
+  .search-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.65rem;
+    color: var(--ink-2);
+    text-decoration: none;
+    font: inherit;
+    font-size: var(--step-0);
+    font-weight: 500;
     background: none;
-    border: 1px solid var(--grid);
-    border-radius: 999px;
-    padding: 0.1rem 0.75rem;
+    border: 0;
+    border-radius: 4px;
     cursor: pointer;
   }
-  .night[aria-pressed='true'] {
-    border-color: var(--ink);
+  .primary a:hover,
+  .search-btn:hover {
+    color: var(--ink);
   }
+  .primary a[aria-current='page'] {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--mark);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.45em;
+  }
+  .search-btn svg,
+  .icon-btn svg {
+    width: 0.95rem;
+    height: 0.95rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+  }
+  kbd {
+    font: inherit;
+    font-size: 0.78em;
+    color: var(--ink-2);
+    border: 1px solid var(--grid);
+    border-radius: 3px;
+    padding: 0 0.3rem;
+    line-height: 1.5;
+  }
+
+  .tools {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .pill,
+  .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    height: 2rem;
+    padding: 0 0.65rem;
+    color: var(--ink);
+    font: inherit;
+    font-size: var(--step--1);
+    text-decoration: none;
+    background: none;
+    border: 1px solid var(--grid);
+    border-radius: 4px;
+    cursor: pointer;
+    list-style: none;
+    white-space: nowrap;
+  }
+  .pill::-webkit-details-marker {
+    display: none;
+  }
+  .pill:hover,
+  .icon-btn:hover,
+  details[open] > .pill {
+    border-color: var(--ink-2);
+  }
+  .pill svg {
+    width: 0.95rem;
+    height: 0.95rem;
+  }
+  .gh svg {
+    fill: currentColor;
+  }
+  .caret {
+    width: 0.6rem !important;
+    height: 0.6rem !important;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+  }
+  .ti {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+  }
+  .ti-auto path {
+    fill: currentColor;
+    stroke: none;
+  }
+  .ti {
+    display: none;
+  }
+  :global([data-theme-mode='auto']) .ti-auto,
+  :global([data-theme-mode='day']) .ti-day,
+  :global([data-theme-mode='night']) .ti-night {
+    display: block;
+  }
+  .short,
+  .icon-btn,
+  .burger {
+    display: none;
+  }
+
+  .menu {
+    position: relative;
+  }
+  .pop {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.35rem);
+    min-width: 11rem;
+    margin: 0;
+    padding: 0.3rem;
+    list-style: none;
+    background: var(--paper);
+    border: 1px solid var(--ink-2);
+    border-radius: 6px;
+    box-shadow: 0 6px 18px color-mix(in srgb, var(--ink) 18%, transparent);
+  }
+  .pop a,
+  .pop button {
+    display: block;
+    width: 100%;
+    padding: 0.4rem 0.6rem;
+    color: var(--ink);
+    font: inherit;
+    font-size: var(--step-0);
+    text-align: left;
+    text-decoration: none;
+    background: none;
+    border: 0;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  .pop a:hover,
+  .pop button:hover {
+    background: var(--paper-2);
+  }
+  .pop [aria-current='true'],
+  .pop [aria-current='page'],
+  .pop [aria-pressed='true'] {
+    font-weight: 600;
+    border-left: 2px solid var(--mark);
+    border-radius: 0 4px 4px 0;
+  }
+  .pop small {
+    display: block;
+    font-size: var(--step--1);
+    color: var(--ink-2);
+    font-weight: 400;
+  }
+
+  @media (max-width: 760px) {
+    .bar {
+      gap: 0.5rem;
+    }
+    .brand {
+      font-size: var(--step-0);
+      gap: 0.4rem;
+    }
+    .mark {
+      width: 1.3rem;
+      height: 1.3rem;
+    }
+    .primary,
+    .long,
+    .caret {
+      display: none;
+    }
+    .tools {
+      margin-left: auto;
+      gap: 0.3rem;
+    }
+    .pill,
+    .icon-btn {
+      padding: 0 0.5rem;
+    }
+    .short {
+      display: inline;
+    }
+    .icon-btn,
+    .burger {
+      display: inline-flex;
+    }
+    .burger svg {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.5;
+    }
+  }
+
   .site-footer {
     margin-top: 5rem;
     border-top: 1px solid var(--grid);

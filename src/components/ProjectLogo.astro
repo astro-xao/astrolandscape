@@ -1,9 +1,6 @@
 ---
-/**
- * Official logo on a small plate, or a generated tile: a tint derived from the project name,
- * the same celestial-sphere engraving on every tile, and the project's monogram on top.
- */
-import { monogram, tileHue } from '../lib/monogram';
+/** Official logo on a small plate, or a generated tile. Markup: src/lib/plate.ts; styles: global.css (.plate). */
+import { plateHtml } from '../lib/plate';
 
 interface Props {
   name: string;
@@ -12,82 +9,5 @@ interface Props {
   size?: number;
 }
 const { name, logo, size = 48 } = Astro.props;
-const mono = monogram(name);
-const fs = mono.length <= 2 ? 0.42 : mono.length <= 3 ? 0.34 : 0.26;
 ---
-{
-  logo ? (
-    <span class="plate" style={`--s:${size}px`} aria-hidden="true">
-      <img src={logo} alt="" loading="lazy" decoding="async" width={size} height={size} />
-    </span>
-  ) : (
-    <span class="plate gen" style={`--s:${size}px;--fs:${(size * fs).toFixed(1)}px;--h:${tileHue(name)}`} aria-hidden="true">
-      <svg viewBox="0 0 48 48" aria-hidden="true">
-        {/* sphere limb, equator and one meridian, seen from the lower-right corner */}
-        <circle cx="48" cy="48" r="19" />
-        <ellipse cx="48" cy="48" rx="19" ry="6" />
-        <ellipse cx="48" cy="48" rx="7.5" ry="19" />
-        <circle cx="48" cy="48" r="27" class="orbit" />
-        {/* a four-point star in the open sky */}
-        <path class="star" d="M8.5 4 L9.4 7.6 L13 8.5 L9.4 9.4 L8.5 13 L7.6 9.4 L4 8.5 L7.6 7.6 Z" />
-      </svg>
-      <span class="mono">{mono}</span>
-    </span>
-  )
-}
-
-<style>
-  .plate {
-    position: relative;
-    display: grid;
-    place-items: center;
-    width: var(--s);
-    height: var(--s);
-    flex: none;
-    border-radius: 4px;
-    background: var(--plate);
-    border: 1px solid var(--grid);
-    overflow: hidden;
-  }
-  img {
-    width: 84%;
-    height: 84%;
-    object-fit: contain;
-  }
-  .gen {
-    --hue: var(--tile-hue, var(--h));
-    background: hsl(var(--hue) var(--tile-sat) var(--tile-bg-l));
-    border-color: hsl(var(--hue) var(--tile-sat) calc(var(--tile-line-l) + 12%));
-  }
-  .gen svg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    fill: none;
-    stroke: hsl(var(--hue) var(--tile-sat) var(--tile-line-l));
-    stroke-width: 1;
-    vector-effect: non-scaling-stroke;
-  }
-  .gen .orbit {
-    stroke-dasharray: 2 3;
-  }
-  .gen .star {
-    stroke: none;
-    fill: hsl(var(--hue) var(--tile-sat) var(--tile-line-l));
-  }
-  .mono {
-    position: relative;
-    font-family: var(--ui);
-    font-weight: 600;
-    font-size: var(--fs);
-    line-height: 1;
-    letter-spacing: 0.01em;
-    color: hsl(var(--hue) var(--tile-sat) var(--tile-ink-l));
-  }
-  /* Night vision: render logos as red monochrome so nothing on screen is white or blue. */
-  :global([data-theme='night']) img {
-    filter: grayscale(1) contrast(1.15);
-    mix-blend-mode: multiply;
-  }
-</style>
+<Fragment set:html={plateHtml(name, logo, size)} />

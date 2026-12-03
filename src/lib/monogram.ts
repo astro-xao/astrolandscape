@@ -17,7 +17,10 @@ export function tileHue(name: string): number {
 }
 
 export function monogram(name: string): string {
-  const head = name.split('/')[0].trim();
+  // Drop parenthesized asides ("寿星天文历（sxwnl）") and anything after a slash.
+  const head = name.split('/')[0].replace(/[(（][^)）]*[)）]/g, '').trim() || name.trim();
+  // Han names: the first two characters ("寿星").
+  if (/^\p{Script=Han}/u.test(head)) return [...head].slice(0, 2).join('');
   const words = head
     .replace(/([a-z])([A-Z])/g, '$1 $2')
     .split(/[\s._-]+/)

@@ -19,4 +19,6 @@ test('monogram: initials, short words, two-letter fallback', () => {
   assert.equal(monogram('emcee'), 'emcee');
   assert.equal(monogram('CFITSIO'), 'CF');
   assert.equal(monogram('lightkurve'), 'Li');
+  assert.equal(monogram('寿星天文历（sxwnl）'), '寿星');
+  assert.equal(monogram('Foo (beta)'), 'Foo');
 });

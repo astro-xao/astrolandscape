@@ -1,0 +1,131 @@
+---
+import Layout from '../Layout.astro';
+import { REPO_URL, t } from '../../i18n';
+import type { Lang } from '../../lib/data';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const s = t(lang);
+const a = s.aboutPage;
+const sources = ['open', 'available', 'closed'] as const;
+const cli = `npx astrolandscape-search "plate solving" --language Python
+npx astrolandscape-search ${lang === 'zh' ? '导星 --lang zh' : 'autoguiding'}
+npx astrolandscape-search get astropy`;
+const mcp = `{
+  "mcpServers": {
+    "astrolandscape": { "command": "npx", "args": ["-y", "astrolandscape-search", "mcp"] }
+  }
+}`;
+const skill = 'npx astrolandscape-search install';
+---
+<Layout lang={lang} title={a.title} description={a.lede}>
+  <article class="wrap prose">
+    <h1>{a.title}</h1>
+    <p class="lede">{a.lede}</p>
+
+    <h2>{a.scopeTitle}</h2>
+    <ul>{a.scope.map((x) => <li>{x}</li>)}</ul>
+
+    <h2>{a.sourceTitle}</h2>
+    <dl class="defs">
+      {sources.map((k) => (
+        <div>
+          <dt>{s.sourceLabel[k]}</dt>
+          <dd>{a.sources[k]}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <h2>{a.dataTitle}</h2>
+    <p>{a.data}</p>
+    <ul class="ui api">
+      <li><a href="/api/projects.json">/api/projects.json</a></li>
+      <li><a href="/api/projects.csv">/api/projects.csv</a></li>
+      <li><a href="/api/categories.json">/api/categories.json</a></li>
+    </ul>
+
+    <h2>{a.aiTitle}</h2>
+    <p>{a.ai}</p>
+    <h3>{a.cli}</h3>
+    <pre><code>{cli}</code></pre>
+    <h3>{a.mcp}</h3>
+    <pre><code>{mcp}</code></pre>
+    <h3>{a.skill}</h3>
+    <pre><code>{skill}</code></pre>
+
+    <h2>{a.contributeTitle}</h2>
+    <p>{a.contribute} <a href={REPO_URL}>{REPO_URL.replace('https://', '')}</a></p>
+  </article>
+</Layout>
+
+<style>
+  .prose {
+    max-width: calc(var(--measure) + 2 * var(--gutter));
+    padding-top: clamp(1.5rem, 4vw, 2.75rem);
+  }
+  h1 {
+    font-size: clamp(1.9rem, 4vw, var(--step-3));
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+  .lede {
+    font-size: var(--step-1);
+    color: var(--ink-2);
+    margin: 0.8rem 0 0;
+  }
+  h2 {
+    font-size: var(--step-1);
+    margin: 2.4rem 0 0.8rem;
+  }
+  h3 {
+    font-family: var(--ui);
+    font-size: var(--step-0);
+    font-weight: 600;
+    margin: 1.2rem 0 0.4rem;
+  }
+  ul {
+    padding-left: 1.2rem;
+  }
+  li + li {
+    margin-top: 0.5rem;
+  }
+  .api li + li {
+    margin-top: 0.2rem;
+  }
+  .defs {
+    margin: 0;
+    border-top: 1px solid var(--grid);
+  }
+  .defs div {
+    display: grid;
+    grid-template-columns: 9rem 1fr;
+    gap: 1rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--grid);
+  }
+  dt {
+    font-weight: 600;
+  }
+  dd {
+    margin: 0;
+    color: var(--ink-2);
+  }
+  pre {
+    margin: 0;
+    padding: 0.8rem 1rem;
+    overflow-x: auto;
+    font-size: var(--step--1);
+    line-height: 1.5;
+    background: var(--paper-2);
+    border: 1px solid var(--grid);
+    border-radius: 4px;
+  }
+  @media (max-width: 560px) {
+    .defs div {
+      grid-template-columns: 1fr;
+      gap: 0.2rem;
+    }
+  }
+</style>
