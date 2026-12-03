@@ -1,0 +1,21 @@
+{
+  "slug": "sofars",
+  "repo": "astro-xao/sofars",
+  "fetchedAt": "2026-12-03T08:32:40.325Z",
+  "stars": 12,
+  "forks": 1,
+  "archived": false,
+  "pushedAt": "2026-11-07T09:41:43Z",
+  "createdAt": "2025-03-19T10:42:20Z",
+  "ownerType": "Organization",
+  "commits90": 5,
+  "commits365": 117,
+  "lastReleaseAt": "2026-11-07T09:41:44Z",
+  "issuesSampled": 0,
+  "issueResponseDays": null,
+  "prsSampled": 18,
+  "prMergeRate": 0.778,
+  "prMedianMergeDays": 0,
+  "contributors": 3,
+  "topContributorShare": 0.944
+}

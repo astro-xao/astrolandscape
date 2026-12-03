@@ -1,0 +1,13 @@
+name: sofars
+category: ephemeris
+subcategory: reference-systems
+source: available
+repo: https://github.com/astro-xao/sofars
+homepage: https://docs.rs/sofars
+license: MIT AND LicenseRef-SOFA
+languages: [Rust]
+tags:
+  audience: [research, observatory]
+description:
+  en: Pure-Rust port of the IAU SOFA library for time-scale conversions, precession-nutation, Earth rotation and astrometric transformations, without a C toolchain.
+  zh: IAU SOFA 库的纯 Rust 实现，提供时间尺度转换、岁差章动、地球自转与天体测量坐标变换，无需 C 编译环境。
