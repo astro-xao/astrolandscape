@@ -3,6 +3,19 @@
  * Multi-word or camel-case names give initials ("Find_Orb" → "FO", "PyTransit" → "PT");
  * short single words stay whole ("ERFA", "emcee"); longer ones give two letters ("CFITSIO" → "CF").
  */
+/**
+ * Stable hue (0–359) for a generated tile, from the project name (FNV-1a hash), so a
+ * project keeps its color across builds and pages.
+ */
+export function tileHue(name: string): number {
+  let h = 0x811c9dc5;
+  for (const ch of name.toLowerCase()) {
+    h ^= ch.codePointAt(0)!;
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return h % 360;
+}
+
 export function monogram(name: string): string {
   const head = name.split('/')[0].trim();
   const words = head

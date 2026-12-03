@@ -1,0 +1,21 @@
+{
+  "slug": "piff",
+  "repo": "rmjarvis/piff",
+  "fetchedAt": "2026-12-03T08:39:11.507Z",
+  "stars": 69,
+  "forks": 15,
+  "archived": false,
+  "pushedAt": "2026-11-17T08:36:56Z",
+  "createdAt": "2016-02-25T16:24:08Z",
+  "ownerType": "User",
+  "commits90": 35,
+  "commits365": 149,
+  "lastReleaseAt": "2026-10-25T03:25:41Z",
+  "issuesSampled": 10,
+  "issueResponseDays": 0.52,
+  "prsSampled": 30,
+  "prMergeRate": 0.9,
+  "prMedianMergeDays": 2.58,
+  "contributors": 17,
+  "topContributorShare": 0.689
+}

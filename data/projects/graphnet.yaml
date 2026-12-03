@@ -1,0 +1,13 @@
+name: GraphNeT
+category: ai-ml
+subcategory: toolkits
+source: open
+repo: https://github.com/graphnet-team/graphnet
+homepage: https://graphnet-team.github.io/graphnet/
+license: Apache-2.0
+languages: [Python]
+tags:
+  audience: [research]
+description:
+  en: Graph neural network library for event reconstruction and classification in neutrino telescopes such as IceCube and KM3NeT.
+  zh: 用图神经网络为 IceCube、KM3NeT 等中微子望远镜做事例重建与分类的库。

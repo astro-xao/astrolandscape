@@ -1,0 +1,21 @@
+{
+  "slug": "pyraf",
+  "repo": "iraf-community/pyraf",
+  "fetchedAt": "2026-12-03T08:39:11.507Z",
+  "stars": 72,
+  "forks": 19,
+  "archived": false,
+  "pushedAt": "2026-10-06T06:23:15Z",
+  "createdAt": "2016-02-18T23:18:44Z",
+  "ownerType": "Organization",
+  "commits90": 19,
+  "commits365": 66,
+  "lastReleaseAt": "2026-03-14T07:39:59Z",
+  "issuesSampled": 17,
+  "issueResponseDays": 4.5,
+  "prsSampled": 30,
+  "prMergeRate": 1,
+  "prMedianMergeDays": 2.77,
+  "contributors": 19,
+  "topContributorShare": 0.382
+}

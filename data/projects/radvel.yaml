@@ -1,0 +1,15 @@
+name: RadVel
+category: inference
+subcategory: fitting
+source: open
+repo: https://github.com/California-Planet-Search/radvel
+homepage: http://radvel.readthedocs.io
+license: MIT
+languages: [Python]
+ascl: "1801.012"
+tags:
+  audience: [research]
+  wavelength: [optical]
+description:
+  en: Fits Keplerian orbits to radial-velocity data with MCMC, handling multiple planets, instruments and trends.
+  zh: 用 MCMC 对视向速度数据拟合开普勒轨道，支持多行星、多仪器和长期趋势。

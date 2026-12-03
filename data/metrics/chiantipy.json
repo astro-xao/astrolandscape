@@ -1,0 +1,21 @@
+{
+  "slug": "chiantipy",
+  "repo": "chianti-atomic/chiantipy",
+  "fetchedAt": "2026-12-03T08:49:03.634Z",
+  "stars": 76,
+  "forks": 35,
+  "archived": false,
+  "pushedAt": "2026-12-01T15:53:26Z",
+  "createdAt": "2016-02-17T15:27:03Z",
+  "ownerType": "Organization",
+  "commits90": 28,
+  "commits365": 51,
+  "lastReleaseAt": "2026-09-29T16:53:51Z",
+  "issuesSampled": 29,
+  "issueResponseDays": 0.4,
+  "prsSampled": 30,
+  "prMergeRate": 0.9,
+  "prMedianMergeDays": 0,
+  "contributors": 12,
+  "topContributorShare": 0.876
+}

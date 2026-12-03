@@ -1,0 +1,13 @@
+name: ExoMiner
+category: ai-ml
+subcategory: classification-detection
+source: available
+repo: https://github.com/nasa/ExoMiner
+license: LicenseRef-ExoMiner
+languages: [Python]
+tags:
+  audience: [research]
+  wavelength: [optical]
+description:
+  en: Deep-learning vetting of Kepler and TESS transit signals, scoring threshold-crossing events to validate new exoplanets; runnable as a container pipeline.
+  zh: 用深度学习审查 Kepler 与 TESS 的凌星信号，为阈值触发事件打分并验证新系外行星，可作为容器化管线运行。

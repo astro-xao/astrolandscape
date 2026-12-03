@@ -10,6 +10,11 @@
   --link: #245e9e; /* deep-sky-object blue */
   --mark: #b0153e; /* H-alpha crimson: focus, active filters */
   --plate: #fbfcfd; /* backing for logos */
+  /* Generated tiles (no logo): hue comes from the name, these set saturation/lightness. */
+  --tile-sat: 36%;
+  --tile-bg-l: 87%;
+  --tile-line-l: 66%;
+  --tile-ink-l: 27%;
 
   --serif: 'Spectral', 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'SimSun', Georgia, serif;
   --ui: 'Barlow Semi Condensed', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
@@ -36,6 +41,11 @@
   --link: #ff6a4a;
   --mark: #ff8a5c;
   --plate: #9c2f1c; /* logos are multiplied onto this, giving red monochrome */
+  --tile-hue: 8; /* every generated tile goes red */
+  --tile-sat: 80%;
+  --tile-bg-l: 8%;
+  --tile-line-l: 24%;
+  --tile-ink-l: 52%;
   color-scheme: dark;
 }
 

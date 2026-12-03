@@ -1,0 +1,14 @@
+name: ANISE
+category: ephemeris
+subcategory: ephemerides
+source: open
+repo: https://github.com/nyx-space/anise
+homepage: https://nyxspace.com/anise
+license: MPL-2.0
+languages: [Rust, Python]
+standards: [SPICE]
+tags:
+  audience: [research]
+description:
+  en: Thread-safe alternative to the SPICE toolkit that reads SPK/PCK kernels to compute planetary and spacecraft positions, frames and time conversions.
+  zh: 可替代 SPICE 工具包的线程安全实现，读取 SPK/PCK 内核计算行星与航天器位置、参考架和时间转换。

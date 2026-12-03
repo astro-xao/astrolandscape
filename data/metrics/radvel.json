@@ -1,0 +1,21 @@
+{
+  "slug": "radvel",
+  "repo": "california-planet-search/radvel",
+  "fetchedAt": "2026-12-03T08:39:11.507Z",
+  "stars": 67,
+  "forks": 59,
+  "archived": false,
+  "pushedAt": "2026-11-22T17:08:46Z",
+  "createdAt": "2015-12-21T23:20:27Z",
+  "ownerType": "Organization",
+  "commits90": 35,
+  "commits365": 122,
+  "lastReleaseAt": "2026-10-18T20:14:38Z",
+  "issuesSampled": 30,
+  "issueResponseDays": 66.3,
+  "prsSampled": 30,
+  "prMergeRate": 1,
+  "prMedianMergeDays": 0.44,
+  "contributors": 24,
+  "topContributorShare": 0.602
+}

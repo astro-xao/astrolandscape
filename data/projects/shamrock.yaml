@@ -1,0 +1,14 @@
+name: Shamrock
+category: simulation
+subcategory: hydro-mhd
+source: open
+repo: https://github.com/Shamrock-code/Shamrock
+homepage: https://shamrock-code.github.io
+license: CECILL-2.1
+languages: [C++]
+ascl: "2511.023"
+tags:
+  audience: [research]
+description:
+  en: Multi-GPU hydrodynamics framework for astrophysics using SPH and finite-volume (Godunov) schemes, designed for exascale machines.
+  zh: 面向天体物理的多 GPU 流体框架，提供 SPH 与有限体积（Godunov）格式，针对百亿亿次级计算机设计。

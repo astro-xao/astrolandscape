@@ -1,0 +1,21 @@
+{
+  "slug": "bifrost",
+  "repo": "lwa-project/bifrost",
+  "fetchedAt": "2026-12-03T08:39:11.507Z",
+  "stars": 74,
+  "forks": 31,
+  "archived": false,
+  "pushedAt": "2026-11-18T22:14:19Z",
+  "createdAt": "2016-05-25T17:02:16Z",
+  "ownerType": "Organization",
+  "commits90": 0,
+  "commits365": 16,
+  "lastReleaseAt": "2024-09-06T01:54:35Z",
+  "issuesSampled": 7,
+  "issueResponseDays": 0.21,
+  "prsSampled": 30,
+  "prMergeRate": 0.733,
+  "prMedianMergeDays": 31.07,
+  "contributors": 12,
+  "topContributorShare": 0.54
+}

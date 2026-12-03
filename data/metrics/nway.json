@@ -1,0 +1,21 @@
+{
+  "slug": "nway",
+  "repo": "johannesbuchner/nway",
+  "fetchedAt": "2026-12-03T08:39:11.507Z",
+  "stars": 79,
+  "forks": 21,
+  "archived": false,
+  "pushedAt": "2026-11-02T08:18:34Z",
+  "createdAt": "2017-05-17T17:58:51Z",
+  "ownerType": "User",
+  "commits90": 27,
+  "commits365": 35,
+  "lastReleaseAt": "2026-10-12T09:02:55Z",
+  "issuesSampled": 19,
+  "issueResponseDays": 0.21,
+  "prsSampled": 7,
+  "prMergeRate": 1,
+  "prMedianMergeDays": 0.01,
+  "contributors": 6,
+  "topContributorShare": 0.957
+}

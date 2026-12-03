@@ -1,0 +1,13 @@
+name: CCL
+category: simulation
+subcategory: n-body-cosmology
+source: open
+repo: https://github.com/LSSTDESC/CCL
+license: BSD-3-Clause
+languages: [C, Python]
+ascl: "1901.003"
+tags:
+  audience: [research]
+description:
+  en: "Validated cosmology routines from LSST DESC: distances, growth, matter power spectra, halo models and angular power spectra."
+  zh: LSST DESC 的宇宙学计算库，提供经过精度验证的距离、增长因子、物质功率谱、晕模型和角功率谱。

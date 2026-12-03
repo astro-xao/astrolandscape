@@ -1,0 +1,21 @@
+{
+  "slug": "exominer",
+  "repo": "nasa/exominer",
+  "fetchedAt": "2026-12-03T08:39:11.507Z",
+  "stars": 137,
+  "forks": 33,
+  "archived": false,
+  "pushedAt": "2026-10-13T16:47:59Z",
+  "createdAt": "2024-07-10T17:45:30Z",
+  "ownerType": "Organization",
+  "commits90": 3,
+  "commits365": 21,
+  "lastReleaseAt": "2026-01-23T20:15:09Z",
+  "issuesSampled": 3,
+  "issueResponseDays": 4.58,
+  "prsSampled": 8,
+  "prMergeRate": 0.375,
+  "prMedianMergeDays": 1.91,
+  "contributors": 3,
+  "topContributorShare": 0.984
+}

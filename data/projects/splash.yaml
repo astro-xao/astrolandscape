@@ -1,0 +1,15 @@
+name: SPLASH
+category: visualization
+subcategory: data-viz
+source: open
+repo: https://github.com/danieljprice/splash
+homepage: https://splash-viz.readthedocs.io
+license: GPL-2.0-or-later
+languages: [Fortran]
+platforms: [linux, macos]
+ascl: "1103.004"
+tags:
+  audience: [research]
+description:
+  en: Interactive visualisation of smoothed particle hydrodynamics and other particle data via kernel interpolation to grids, slices and projections.
+  zh: 通过核插值把 SPH 等粒子模拟数据渲染为网格、切片和投影的交互式可视化工具。

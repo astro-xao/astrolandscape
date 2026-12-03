@@ -1,0 +1,14 @@
+name: AOtools
+category: simulation
+subcategory: image-simulation
+source: open
+repo: https://github.com/AOtools/aotools
+license: LGPL-3.0-only
+languages: [Python]
+ascl: "1910.021"
+tags:
+  audience: [research, observatory]
+  wavelength: [optical, infrared]
+description:
+  en: "Adaptive-optics utilities: atmospheric turbulence phase screens, Zernike modes, wavefront-sensor processing and PSF analysis."
+  zh: 自适应光学工具集：大气湍流相位屏、Zernike 模式、波前传感器处理与 PSF 分析。

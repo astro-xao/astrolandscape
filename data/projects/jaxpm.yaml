@@ -1,0 +1,13 @@
+name: JaxPM
+category: simulation
+subcategory: n-body-cosmology
+source: open
+repo: https://github.com/DifferentiableUniverseInitiative/JaxPM
+license: MIT
+languages: [Python]
+ascl: "2607.025"
+tags:
+  audience: [research]
+description:
+  en: Differentiable cosmological particle-mesh N-body solver in JAX, for simulation-based and field-level inference on GPUs.
+  zh: 基于 JAX 的可微分宇宙学粒子网格 N 体求解器，可在 GPU 上用于基于模拟和场层面的推断。

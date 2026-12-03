@@ -78,6 +78,7 @@
     - { id: orbital-dynamics, name: { en: "Orbital & Galactic Dynamics", zh: "轨道与星系动力学" } }
     - { id: relativity, name: { en: "Relativity & Ray Tracing", zh: "相对论与光线追踪" } }
     - { id: image-simulation, name: { en: "Synthetic Images & Instrument Simulation", zh: "合成图像与仪器模拟" } }
+    - { id: microphysics, name: { en: "Microphysics & Atomic Data", zh: "微观物理与原子数据" } }
 - id: data-access
   name: { en: "Data Access & Virtual Observatory", zh: "数据访问与虚拟天文台" }
   short: { en: "Data access", zh: "数据访问" }

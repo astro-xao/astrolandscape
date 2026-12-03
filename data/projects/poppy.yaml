@@ -1,0 +1,14 @@
+name: poppy
+category: simulation
+subcategory: image-simulation
+source: open
+repo: https://github.com/spacetelescope/poppy
+homepage: https://poppy-optics.readthedocs.io
+license: BSD-3-Clause
+languages: [Python]
+tags:
+  audience: [research, observatory]
+  wavelength: [optical, infrared]
+description:
+  en: Physical optics propagation for telescope and coronagraph PSF modeling, the engine underneath STPSF.
+  zh: 用物理光学传播为望远镜与日冕仪建模 PSF，是 STPSF 的底层引擎。

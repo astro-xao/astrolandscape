@@ -1,0 +1,14 @@
+name: Cobaya
+category: inference
+subcategory: sampling
+source: available
+repo: https://github.com/CobayaSampler/cobaya
+homepage: http://cobaya.readthedocs.io/en/latest/
+license: LicenseRef-Cobaya
+languages: [Python]
+ascl: "1910.019"
+tags:
+  audience: [research]
+description:
+  en: "Bayesian analysis framework for cosmology: MCMC and nested sampling with built-in interfaces to CAMB, CLASS and CMB/LSS likelihoods."
+  zh: 面向宇宙学的贝叶斯分析框架，提供 MCMC 与嵌套采样，内置 CAMB、CLASS 及 CMB/大尺度结构似然接口。

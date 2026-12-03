@@ -1,6 +1,13 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { monogram } from './monogram.ts';
+import { monogram, tileHue } from './monogram.ts';
+
+test('tileHue: stable, in range, case-insensitive, spreads names apart', () => {
+  assert.equal(tileHue('GalSim'), tileHue('galsim'));
+  const hues = ['GalSim', 'healpy', 'PRESTO', 'Starfish', 'AMUSE', 'pyuvdata', 'Nyx', 'Quokka'].map(tileHue);
+  for (const h of hues) assert.ok(Number.isInteger(h) && h >= 0 && h < 360);
+  assert.ok(new Set(hues).size >= 6);
+});
 
 test('monogram: initials, short words, two-letter fallback', () => {
   assert.equal(monogram('Find_Orb'), 'FO');

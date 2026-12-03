@@ -1,0 +1,21 @@
+{
+  "slug": "spectres",
+  "repo": "accarnall/spectres",
+  "fetchedAt": "2026-12-03T08:39:11.507Z",
+  "stars": 75,
+  "forks": 17,
+  "archived": false,
+  "pushedAt": "2026-11-19T09:13:01Z",
+  "createdAt": "2017-05-08T17:23:53Z",
+  "ownerType": "User",
+  "commits90": 3,
+  "commits365": 3,
+  "lastReleaseAt": null,
+  "issuesSampled": 7,
+  "issueResponseDays": 60,
+  "prsSampled": 6,
+  "prMergeRate": 0.667,
+  "prMedianMergeDays": 14.74,
+  "contributors": 4,
+  "topContributorShare": 0.889
+}

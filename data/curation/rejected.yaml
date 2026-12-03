@@ -291,3 +291,41 @@
   note: interactive particle/gravity sandbox made for learning and play (Steam
     app), not an astronomy tool
   date: 2026-12-03
+- key: github:cruiserone/astrolog
+  reason: not-astronomy
+  note: astrology software
+  date: 2026-12-03
+- key: github:matplotlib/viscm
+  reason: not-astronomy
+  note: general colormap design tool
+  date: 2026-12-03
+- key: github:parthenon-hpc-lab/parthenon
+  reason: not-astronomy
+  note: general performance-portable AMR infrastructure (as AMReX); the
+    astrophysics codes built on it are separate
+  date: 2026-12-03
+- key: github:astropy/pyregion
+  reason: superseded
+  note: DS9 region parsing now in astropy regions (already listed)
+  date: 2026-12-03
+- key: github:pysat/pysat
+  reason: not-astronomy
+  note: space-physics satellite data (ionosphere/magnetosphere), as SpacePy/pySPEDAS
+  date: 2026-12-03
+- key: github:kirklong/threebodybot
+  reason: other
+  note: social-media bot posting three-body plots; not a tool
+  date: 2026-12-03
+- key: github:execlim/isca
+  reason: not-astronomy
+  note: idealized atmospheric GCM, climate-model family (as MITgcm)
+  date: 2026-12-03
+- key: github:gnudatalanguage/gdl
+  reason: not-astronomy
+  note: general-purpose IDL-compatible language interpreter
+  date: 2026-12-03
+- key: github:smirik/mercury
+  reason: other
+  note: unofficial repackaging of Chambers' MERCURY6; GPL licence added by the
+    repackager, no upstream repository
+  date: 2026-12-03

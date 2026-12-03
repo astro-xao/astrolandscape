@@ -1,0 +1,15 @@
+name: Prospector
+category: inference
+subcategory: fitting
+source: open
+repo: https://github.com/bd-j/prospector
+homepage: http://prospect.readthedocs.io
+license: MIT
+languages: [Python]
+ascl: "1905.025"
+tags:
+  audience: [research]
+  wavelength: [optical, infrared]
+description:
+  en: Infers stellar population properties (mass, star-formation history, dust, metallicity) from galaxy spectra and photometric SEDs with Bayesian sampling.
+  zh: 用贝叶斯采样从星系光谱和测光 SED 推断恒星族群性质，包括质量、恒星形成历史、尘埃与金属丰度。

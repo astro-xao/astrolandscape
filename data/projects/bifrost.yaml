@@ -1,0 +1,14 @@
+name: Bifrost
+category: reduction
+subcategory: survey-pipelines
+source: open
+repo: https://github.com/lwa-project/bifrost
+license: BSD-3-Clause
+languages: [Python, C++, CUDA]
+ascl: "1711.021"
+tags:
+  audience: [research, observatory]
+  wavelength: [radio]
+description:
+  en: GPU stream-processing framework for real-time radio telescope pipelines such as beamforming, correlation and dedispersion, used at LWA.
+  zh: 用于射电望远镜实时管线的 GPU 流处理框架，可做波束合成、相关与消色散，已在 LWA 使用。

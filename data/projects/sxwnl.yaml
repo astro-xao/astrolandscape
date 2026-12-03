@@ -1,0 +1,14 @@
+name: 寿星天文历 (sxwnl)
+category: ephemeris
+subcategory: ephemerides
+source: available
+repo: https://github.com/sxwnl/sxwnl
+homepage: https://sxwnl.github.io
+license: LicenseRef-sxwnl
+languages: [JavaScript, HTML]
+platforms: [web, windows]
+tags:
+  audience: [amateur, education]
+description:
+  en: "Long-span astronomical calendar by Xu Jianwei: precise Sun/Moon positions, eclipses, rise/set and Gregorian–Chinese–Islamic calendar conversion."
+  zh: 许剑伟编写的长时间跨度天文历法程序：精确计算日月位置、日月食与升落，并在公历、农历、回历之间转换。

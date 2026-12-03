@@ -1,0 +1,15 @@
+name: ChiantiPy
+category: simulation
+subcategory: microphysics
+source: open
+repo: https://github.com/chianti-atomic/ChiantiPy
+homepage: https://chiantipy.readthedocs.io
+license: ISC
+languages: [Python]
+ascl: "1308.017"
+tags:
+  audience: [research]
+  wavelength: [high-energy, optical]
+description:
+  en: Python interface to the CHIANTI atomic database for computing line and continuum emission, level populations and ionization balance of optically thin plasmas.
+  zh: CHIANTI 原子数据库的 Python 接口，计算光学薄等离子体的谱线与连续谱辐射、能级布居和电离平衡。

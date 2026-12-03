@@ -1,0 +1,14 @@
+name: pynucastro
+category: simulation
+subcategory: microphysics
+source: open
+repo: https://github.com/pynucastro/pynucastro
+homepage: https://pynucastro.github.io/
+license: BSD-3-Clause
+languages: [Python]
+ascl: "2207.002"
+tags:
+  audience: [research]
+description:
+  en: Builds nuclear reaction networks from JINA REACLIB and weak rates, and exports them as Python or C++ code for stellar and explosive nucleosynthesis simulations.
+  zh: 基于 JINA REACLIB 与弱相互作用率构建核反应网络，并导出为 Python 或 C++ 代码，供恒星与爆发性核合成模拟使用。

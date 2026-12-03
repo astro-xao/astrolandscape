@@ -1,0 +1,16 @@
+name: Jdaviz
+category: visualization
+subcategory: data-viz
+source: open
+repo: https://github.com/spacetelescope/jdaviz
+homepage: https://jdaviz.readthedocs.io/
+license: BSD-3-Clause
+languages: [Python]
+standards: [FITS, WCS]
+ascl: "2307.001"
+tags:
+  audience: [research]
+  wavelength: [infrared, optical]
+description:
+  en: Interactive Jupyter-based viewers for images, 1D spectra and spectral cubes (Imviz, Specviz, Cubeviz), built for JWST data.
+  zh: 基于 Jupyter 的交互式查看工具，覆盖图像、一维光谱和光谱立方（Imviz、Specviz、Cubeviz），面向 JWST 数据。

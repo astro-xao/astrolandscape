@@ -1,0 +1,15 @@
+name: MulensModel
+category: inference
+subcategory: fitting
+source: open
+repo: https://github.com/rpoleski/MulensModel
+homepage: https://rpoleski.github.io/MulensModel/
+license: MIT AND LGPL-3.0-only
+languages: [Python, C++]
+ascl: "1803.006"
+tags:
+  audience: [research]
+  wavelength: [optical]
+description:
+  en: Models gravitational microlensing light curves (point/binary lenses, parallax, finite source) for fitting events.
+  zh: 计算引力微透镜光变曲线（单/双透镜、视差、有限源效应），用于拟合微透镜事件。

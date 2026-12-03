@@ -1,0 +1,15 @@
+name: Piff
+category: reduction
+subcategory: photometry
+source: open
+repo: https://github.com/rmjarvis/Piff
+homepage: http://rmjarvis.github.io/Piff/
+license: BSD-2-Clause
+languages: [Python]
+ascl: "2102.024"
+tags:
+  audience: [research]
+  wavelength: [optical]
+description:
+  en: Models the point-spread function across the full field of view from star images, for weak-lensing surveys such as DES and LSST.
+  zh: 利用恒星图像对整个视场的点扩散函数建模，服务于 DES、LSST 等弱引力透镜巡天。

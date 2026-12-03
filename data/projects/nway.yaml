@@ -1,0 +1,15 @@
+name: nway
+category: data-access
+subcategory: catalogs-crossmatch
+source: open
+repo: https://github.com/JohannesBuchner/nway
+homepage: https://johannesbuchner.github.io/nway/
+license: AGPL-3.0-only
+languages: [Python]
+ascl: "2102.014"
+tags:
+  audience: [research]
+  wavelength: [multi]
+description:
+  en: Bayesian cross-matching of several catalogues at once, combining positional errors with magnitude and other priors, e.g. X-ray to optical/IR counterparts.
+  zh: 同时对多个星表做贝叶斯交叉证认，结合位置误差与星等等先验，常用于为 X 射线源寻找光学/红外对应体。

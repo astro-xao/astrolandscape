@@ -1,0 +1,21 @@
+{
+  "slug": "shamrock",
+  "repo": "shamrock-code/shamrock",
+  "fetchedAt": "2026-12-03T08:39:11.507Z",
+  "stars": 69,
+  "forks": 39,
+  "archived": false,
+  "pushedAt": "2026-12-01T12:23:51Z",
+  "createdAt": "2022-04-05T15:36:05Z",
+  "ownerType": "Organization",
+  "commits90": 327,
+  "commits365": 945,
+  "lastReleaseAt": "2025-10-28T09:14:53Z",
+  "issuesSampled": 7,
+  "issueResponseDays": 60,
+  "prsSampled": 30,
+  "prMergeRate": 0.867,
+  "prMedianMergeDays": 0.37,
+  "contributors": 13,
+  "topContributorShare": 0.933
+}

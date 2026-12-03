@@ -55,3 +55,10 @@
     subcategory for astrophysical microphysics (nuclear networks, opacities,
     EOS)
   date: 2026-12-03
+  resolved: "taxonomy v2.6 (2026-12-03): added simulation/microphysics"
+- key: github:chianti-atomic/chiantipy
+  note: CHIANTI atomic database interface for optically thin plasma emission; no
+    subcategory for astrophysical microphysics / atomic data (same gap as
+    pynucastro)
+  date: 2026-12-03
+  resolved: "taxonomy v2.6 (2026-12-03): added simulation/microphysics"

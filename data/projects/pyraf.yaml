@@ -1,0 +1,15 @@
+name: PyRAF
+category: reduction
+subcategory: calibration-stacking
+source: open
+repo: https://github.com/iraf-community/pyraf
+homepage: https://iraf-community.github.io/pyraf.html
+license: BSD-3-Clause
+languages: [Python]
+ascl: "1207.011"
+tags:
+  audience: [research]
+  wavelength: [optical]
+description:
+  en: Python-based command language and scripting interface for running IRAF tasks, with CL script compatibility.
+  zh: 基于 Python 的 IRAF 命令语言与脚本接口，可运行 IRAF 任务并兼容 CL 脚本。

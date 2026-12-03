@@ -1,0 +1,14 @@
+name: SpectRes
+category: reduction
+subcategory: spectroscopy
+source: open
+repo: https://github.com/ACCarnall/SpectRes
+homepage: https://spectres.readthedocs.io
+license: GPL-3.0-only
+languages: [Python]
+ascl: "2104.019"
+tags:
+  audience: [research]
+description:
+  en: Fast flux-conserving resampling of spectra and their uncertainties onto a new wavelength grid.
+  zh: 把光谱及其误差快速重采样到新的波长网格上，并保持流量守恒。
