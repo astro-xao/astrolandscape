@@ -1,0 +1,240 @@
+- key: url:bitbucket.org/isbeorn/nina
+  reason: duplicate
+  note: N.I.N.A. moved to github.com/isbeorn/nina; included as nina.yaml
+  date: 2026-12-02
+- key: github:astroautomata/pysr
+  reason: not-astronomy
+  note: General-purpose symbolic regression (Python/Julia); astronomer-founded but
+    docs, topics and user base are general ML/data science, not astronomy-first
+  date: 2026-12-02
+- key: github:gnuradio/gnuradio
+  reason: not-astronomy
+  note: General SDR/DSP framework; radio astronomy is one of many application domains
+  date: 2026-12-02
+- key: github:sbi-dev/sbi
+  reason: not-astronomy
+  note: General simulation-based inference library (PyTorch); docs and examples
+    are domain-agnostic
+  date: 2026-12-02
+- key: github:reference-lapack/lapack
+  reason: not-astronomy
+  note: General dense linear algebra library
+  date: 2026-12-02
+- key: github:arviz-devs/arviz
+  reason: not-astronomy
+  note: General Bayesian model diagnostics/visualization (PyMC ecosystem); not
+    astronomy-specific
+  date: 2026-12-02
+- key: url:imcce.fr/inpop/calceph
+  reason: duplicate
+  note: Already listed as calceph.yaml (repo
+    gitlab.obspm.fr/imcce_calceph/calceph, homepage calceph.imcce.fr); old
+    imcce.fr/inpop URL
+  date: 2026-12-02
+- key: github:dealii/dealii
+  reason: not-astronomy
+  note: General finite-element PDE library (C++); astronomy is one of many
+    application domains
+  date: 2026-12-02
+- key: github:kylecorry31/trail-sense
+  reason: not-astronomy
+  note: Offline hiking/survival multi-tool Android app; sun/moon times are a minor
+    feature
+  date: 2026-12-02
+- key: github:plasmapy/plasmapy
+  reason: not-astronomy
+  note: General plasma-physics package (fusion, HEDP, space plasma); docs and
+    community are plasma-science-first, not astronomy
+  date: 2026-12-02
+- key: github:nasa/apod-api
+  reason: other
+  note: Web proxy microservice for the APOD outreach image feed, archived Dec 2026
+    in favour of NASA's WordPress endpoint; not an astronomy tool
+  date: 2026-12-02
+- key: github:enthought/mayavi
+  reason: not-astronomy
+  note: General VTK-based 3D scientific visualization (Enthought Tool Suite)
+  date: 2026-12-02
+- key: github:lmfit/lmfit-py
+  reason: not-astronomy
+  note: General non-linear least-squares curve fitting on scipy.optimize; not
+    astronomy-first
+  date: 2026-12-02
+- key: github:blackjax-devs/blackjax
+  reason: not-astronomy
+  note: General JAX MCMC/HMC sampler library; docs and examples are domain-agnostic
+  date: 2026-12-02
+- key: github:veusz/veusz
+  reason: not-astronomy
+  note: General scientific plotting application; SAMP/FITS support aside, docs and
+    users are not astronomy-first
+  date: 2026-12-02
+- key: github:cvxopt/cvxopt
+  reason: not-astronomy
+  note: General convex optimization library
+  date: 2026-12-02
+- key: github:k3d-tools/k3d-jupyter
+  reason: not-astronomy
+  note: General WebGL 3D plotting widget for Jupyter
+  date: 2026-12-02
+- key: github:juliadiff/forwarddiff.jl
+  reason: not-astronomy
+  note: General forward-mode automatic differentiation for Julia
+  date: 2026-12-02
+- key: github:thkruz/keeptrack.space
+  reason: not-astronomy
+  note: Browser-based artificial-satellite / space-debris tracking and
+    space-surveillance visualization (astrodynamics/SSA, not astronomy)
+  date: 2026-12-02
+- key: github:qef/q-e
+  reason: not-astronomy
+  note: "Quantum ESPRESSO: electronic-structure / materials DFT code; ASCL-listed
+    but not astronomy"
+  date: 2026-12-02
+- key: github:ad-si/woxi
+  reason: not-astronomy
+  note: Wolfram Language reimplementation in Rust; general CAS, astronomy only one
+    of many topic tags
+  date: 2026-12-02
+- key: github:nasa/cfe
+  reason: not-astronomy
+  note: "NASA Core Flight System executive: general spacecraft flight software
+    framework"
+  date: 2026-12-02
+- key: github:blast-warpx/warpx
+  reason: not-astronomy
+  note: Particle-in-cell code for laser-plasma / accelerator physics; general
+    plasma simulation
+  date: 2026-12-02
+- key: github:amrex-codes/amrex
+  reason: not-astronomy
+  note: General block-structured AMR framework (ECP/HPSF); astrophysics codes like
+    Castro build on it but it is not astronomy software
+  date: 2026-12-02
+- key: github:dedalusproject/dedalus
+  reason: not-astronomy
+  note: General spectral PDE framework for astrophysical, geophysical and
+    biological fluid dynamics; docs and examples are domain-neutral
+  date: 2026-12-02
+- key: github:neogeographytoolkit/stereopipeline
+  reason: not-astronomy
+  note: Planetary/Earth geodesy and stereogrammetry (DTMs from orbital and rover
+    imagery); remote sensing, not astronomy
+  date: 2026-12-02
+- key: github:1313e/cmasher
+  reason: not-astronomy
+  note: General perceptually uniform scientific colormaps for matplotlib;
+    astronomer author but docs and users are field-neutral
+  date: 2026-12-02
+- key: github:radis/radis
+  reason: not-astronomy
+  note: Line-by-line IR molecular spectra code (HITRAN/HITEMP/ExoMol) from the
+    plasma/combustion spectroscopy community; docs are lab-spectroscopy-first,
+    astrophysics is a secondary use
+  date: 2026-12-02
+- key: github:vedika-io/xalen-ephemeris
+  reason: not-astronomy
+  note: astrology ephemeris
+  date: 2026-12-03
+- key: github:g-battaglia/kerykeion
+  reason: not-astronomy
+  note: astrology charts
+  date: 2026-12-03
+- key: github:flatironinstitute/finufft
+  reason: not-astronomy
+  note: general NUFFT library
+  date: 2026-12-03
+- key: github:pyfftw/pyfftw
+  reason: not-astronomy
+  note: general FFTW wrapper
+  date: 2026-12-03
+- key: github:iamtelescope/telescope
+  reason: not-astronomy
+  note: log viewer
+  date: 2026-12-03
+- key: github:juliadiff/reversediff.jl
+  reason: not-astronomy
+  note: general autodiff
+  date: 2026-12-03
+- key: github:turinglang/advancedhmc.jl
+  reason: not-astronomy
+  note: general HMC library
+  date: 2026-12-03
+- key: github:opencollab/arpack-ng
+  reason: not-astronomy
+  note: general eigensolver
+  date: 2026-12-03
+- key: github:wesbos/advanced-react
+  reason: not-astronomy
+  note: web course
+  date: 2026-12-03
+- key: github:yu-yang-li/starwhisper
+  reason: paper-code
+  note: collection of research code, models and agent skills from several papers;
+    no single reusable tool
+  date: 2026-12-03
+- key: github:dokester/bayesicfitting
+  reason: not-astronomy
+  note: general Bayesian fitting toolkit; docs and examples are not astronomy-first
+  date: 2026-12-03
+- key: github:ashuttl/linecast
+  reason: not-astronomy
+  note: terminal almanac (weather, tides, maps); the sky view is one of seven apps
+  date: 2026-12-03
+- key: github:shtools/shtools
+  reason: not-astronomy
+  note: spherical-harmonic library for geodesy and planetary geophysics
+  date: 2026-12-03
+- key: github:qhull/qhull
+  reason: not-astronomy
+  note: general convex hull / Delaunay library
+  date: 2026-12-03
+- key: github:jiffyclub/palettable
+  reason: not-astronomy
+  note: general color palettes
+  date: 2026-12-03
+- key: github:ceek/solar
+  reason: not-astronomy
+  note: app helper for sunrise/sunset times
+  date: 2026-12-03
+- key: github:jakeret/tf_unet
+  reason: not-astronomy
+  note: generic U-Net segmentation; unmaintained since 2020
+  date: 2026-12-03
+- key: github:pymvpa/pymvpa
+  reason: not-astronomy
+  note: neuroimaging pattern analysis
+  date: 2026-12-03
+- key: github:scikit-hep/iminuit
+  reason: not-astronomy
+  note: general minimizer from particle physics (MINUIT)
+  date: 2026-12-03
+- key: github:cdslaborg/paramonte
+  reason: not-astronomy
+  note: general parallel Monte Carlo / ML library
+  date: 2026-12-03
+- key: github:planetarium/libplanet
+  reason: not-astronomy
+  note: blockchain game library
+  date: 2026-12-03
+- key: github:aewallin/allantools
+  reason: not-astronomy
+  note: time & frequency metrology statistics
+  date: 2026-12-03
+- key: github:eleanorlutz/asteroids_atlas_of_space
+  reason: tutorial
+  note: data-art project and notebooks for one map, no reusable tool
+  date: 2026-12-03
+- key: github:denario-ai/denario
+  reason: not-astronomy
+  note: general multi-agent scientific research assistant
+  date: 2026-12-03
+- key: github:trehn/termtrack
+  reason: not-astronomy
+  note: terminal tracker for artificial Earth satellites
+  date: 2026-12-03
+- key: github:spacetelescope/webbpsf
+  reason: superseded
+  note: renamed STPSF (github.com/spacetelescope/stpsf); add that repo via
+    manual.yaml
+  date: 2026-12-03

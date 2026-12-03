@@ -1,0 +1,14 @@
+name: astroplan
+category: observatory
+subcategory: planning
+source: open
+repo: https://github.com/astropy/astroplan
+homepage: https://astroplan.readthedocs.io/
+license: BSD-3-Clause
+languages: [Python]
+ascl: "1802.009"
+tags:
+  audience: [research, observatory]
+description:
+  en: Observation planning for astronomers — target visibility, airmass and observing constraints, sky charts and simple scheduling, built on Astropy.
+  zh: 基于 Astropy 的观测规划工具，计算目标可见性、大气质量与观测约束，绘制天空图并支持简单的观测排程。

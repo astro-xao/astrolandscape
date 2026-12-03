@@ -1,0 +1,16 @@
+name: Gammapy
+category: reduction
+subcategory: high-energy
+source: open
+repo: https://github.com/gammapy/gammapy
+homepage: https://gammapy.org
+license: BSD-3-Clause
+languages: [Python]
+ascl: "1711.014"
+standards: [FITS]
+tags:
+  audience: [research]
+  wavelength: [high-energy]
+description:
+  en: Gamma-ray data analysis from event lists and IRFs to likelihood fitting; core library of the CTAO science tools, also used for H.E.S.S., MAGIC, VERITAS and HAWC.
+  zh: γ 射线数据分析库，覆盖从事件列表、仪器响应函数到似然拟合的完整流程；是 CTAO 科学分析工具的核心，亦用于 H.E.S.S.、MAGIC、VERITAS 和 HAWC。

@@ -1,0 +1,13 @@
+name: TheSky
+category: visualization
+subcategory: planetarium
+source: closed
+homepage: https://www.bisque.com
+license: Proprietary
+platforms: [windows, macos, linux]
+tags:
+  audience: [amateur, observatory]
+  wavelength: [optical]
+description:
+  en: Commercial planetarium and sky-chart software from Software Bisque that controls telescope mounts, with add-on modules for cameras, domes and TPoint pointing models.
+  zh: Software Bisque 出品的商业天象仪与星图软件，可控制望远镜赤道仪，并可通过附加模块控制相机、圆顶及建立 TPoint 指向模型。

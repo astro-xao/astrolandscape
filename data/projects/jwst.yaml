@@ -1,0 +1,15 @@
+name: JWST Calibration Pipeline
+category: reduction
+subcategory: survey-pipelines
+source: open
+repo: https://github.com/spacetelescope/jwst
+homepage: https://jwst-pipeline.readthedocs.io
+license: BSD-3-Clause
+languages: [Python]
+standards: [FITS, WCS]
+tags:
+  audience: [research, observatory]
+  wavelength: [infrared]
+description:
+  en: Official STScI pipeline that calibrates JWST imaging and spectroscopy from raw ramps to science-ready products for all four instruments.
+  zh: STScI 官方的 JWST 数据校准管线，将四台仪器的成像与光谱数据从原始积分斜坡处理为科学级产品。

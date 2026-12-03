@@ -1,0 +1,15 @@
+name: Starfish
+category: inference
+subcategory: fitting
+source: open
+repo: https://github.com/Starfish-develop/Starfish
+homepage: https://starfish.readthedocs.io/en/latest/
+license: BSD-3-Clause
+languages: [Python]
+ascl: "1505.007"
+tags:
+  audience: [research]
+  wavelength: [optical, infrared]
+description:
+  en: Infers stellar parameters from high-resolution spectra by fitting emulated model grids with a covariance model for systematic residuals.
+  zh: 用模型谱插值与残差协方差建模拟合高分辨率光谱，推断恒星参数。

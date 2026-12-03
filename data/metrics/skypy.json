@@ -1,0 +1,21 @@
+{
+  "slug": "skypy",
+  "repo": "skypyproject/skypy",
+  "fetchedAt": "2026-12-03T04:00:42.762Z",
+  "stars": 127,
+  "forks": 40,
+  "archived": false,
+  "pushedAt": "2026-06-22T19:20:21Z",
+  "createdAt": "2019-11-13T10:24:06Z",
+  "ownerType": "Organization",
+  "commits90": 0,
+  "commits365": 12,
+  "lastReleaseAt": "2025-02-09T09:38:22Z",
+  "issuesSampled": 20,
+  "issueResponseDays": 60,
+  "prsSampled": 30,
+  "prMergeRate": 1,
+  "prMedianMergeDays": 0,
+  "contributors": 20,
+  "topContributorShare": 0.492
+}

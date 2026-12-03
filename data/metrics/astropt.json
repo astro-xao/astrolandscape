@@ -1,0 +1,21 @@
+{
+  "slug": "astropt",
+  "repo": "smith42/astropt",
+  "fetchedAt": "2026-12-03T04:00:42.762Z",
+  "stars": 52,
+  "forks": 13,
+  "archived": false,
+  "pushedAt": "2026-09-29T17:27:49Z",
+  "createdAt": "2024-01-30T15:36:37Z",
+  "ownerType": "User",
+  "commits90": 1,
+  "commits365": 14,
+  "lastReleaseAt": "2025-09-09T15:57:23Z",
+  "issuesSampled": 2,
+  "issueResponseDays": 0.4,
+  "prsSampled": 30,
+  "prMergeRate": 0.633,
+  "prMedianMergeDays": 0.03,
+  "contributors": 7,
+  "topContributorShare": 0.918
+}

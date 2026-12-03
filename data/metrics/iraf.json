@@ -1,0 +1,21 @@
+{
+  "slug": "iraf",
+  "repo": "iraf-community/iraf",
+  "fetchedAt": "2026-12-03T03:52:37.055Z",
+  "stars": 182,
+  "forks": 54,
+  "archived": false,
+  "pushedAt": "2026-09-25T07:35:46Z",
+  "createdAt": "2017-04-26T09:46:06Z",
+  "ownerType": "Organization",
+  "commits90": 14,
+  "commits365": 57,
+  "lastReleaseAt": "2026-09-09T09:25:58Z",
+  "issuesSampled": 25,
+  "issueResponseDays": 0.13,
+  "prsSampled": 30,
+  "prMergeRate": 0.833,
+  "prMedianMergeDays": 11.96,
+  "contributors": 12,
+  "topContributorShare": 0.853
+}

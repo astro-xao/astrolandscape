@@ -1,0 +1,16 @@
+name: ASTAP
+category: ephemeris
+subcategory: plate-solving
+source: open
+repo: https://sourceforge.net/projects/astap-program/
+homepage: https://www.hnsky.org/astap.htm
+license: MPL-2.0
+languages: [Pascal]
+platforms: [windows, linux, macos, android]
+standards: [FITS]
+tags:
+  audience: [amateur]
+  wavelength: [optical]
+description:
+  en: Fast astrometric plate solver and stacking program, used as the solver backend by N.I.N.A., APT, SGP and others; also does photometry.
+  zh: 快速星图解析与图像叠加程序，被 N.I.N.A.、APT、SGP 等采集软件用作解析后端，并支持测光。

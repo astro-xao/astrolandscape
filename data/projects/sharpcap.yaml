@@ -1,0 +1,13 @@
+name: SharpCap
+category: observatory
+subcategory: acquisition-suites
+source: closed
+homepage: https://www.sharpcap.co.uk
+license: Proprietary
+platforms: [windows]
+tags:
+  audience: [amateur]
+  wavelength: [optical]
+description:
+  en: Astronomy camera capture tool for planetary, lunar, solar and deep-sky imaging, with live stacking and (Pro) polar alignment and automation.
+  zh: 天文相机采集软件，适用于行星、月面、太阳与深空拍摄，支持实时叠加，Pro 版提供极轴校准与自动化功能。

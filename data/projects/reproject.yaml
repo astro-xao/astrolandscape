@@ -1,0 +1,15 @@
+name: reproject
+category: core
+subcategory: wcs
+source: open
+repo: https://github.com/astropy/reproject
+homepage: https://reproject.readthedocs.io
+license: BSD-3-Clause
+languages: [Python, Cython, C]
+ascl: "2011.023"
+standards: [FITS, WCS, HEALPix]
+tags:
+  audience: [research]
+description:
+  en: Regrids astronomical images and cubes between world coordinate systems — interpolation, adaptive and flux-conserving exact methods, HEALPix and mosaicking.
+  zh: 在不同世界坐标系之间对天文图像与数据立方体进行重投影，支持插值、自适应和保流量精确算法，以及 HEALPix 与拼接。

@@ -1,0 +1,21 @@
+{
+  "slug": "agnpy",
+  "repo": "cosimonigro/agnpy",
+  "fetchedAt": "2026-12-02T11:00:31.482Z",
+  "stars": 57,
+  "forks": 37,
+  "archived": false,
+  "pushedAt": "2026-11-04T14:47:25Z",
+  "createdAt": "2019-12-17T09:59:17Z",
+  "ownerType": "User",
+  "commits90": 7,
+  "commits365": 39,
+  "lastReleaseAt": "2026-06-13T12:46:16Z",
+  "issuesSampled": 16,
+  "issueResponseDays": 7.49,
+  "prsSampled": 30,
+  "prMergeRate": 0.733,
+  "prMedianMergeDays": 11.78,
+  "contributors": 12,
+  "topContributorShare": 0.813
+}

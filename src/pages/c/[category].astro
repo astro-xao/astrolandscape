@@ -1,0 +1,10 @@
+---
+import CategoryPage from '../../components/pages/CategoryPage.astro';
+import { loadLandscape } from '../../lib/data';
+
+export async function getStaticPaths() {
+  const { categories } = await loadLandscape();
+  return categories.map((cat) => ({ params: { category: cat.id }, props: { cat } }));
+}
+---
+<CategoryPage lang="en" cat={Astro.props.cat} />

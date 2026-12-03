@@ -1,0 +1,134 @@
+/* AstroLandscape — printed star-atlas look by day, red night-vision palette by night.
+   Tokens are the only place colors live; components use the variables. */
+
+:root {
+  --paper: #e8edf1; /* cool atlas paper */
+  --paper-2: #dde4ea; /* plate bands, inputs */
+  --ink: #15233a; /* chart ink */
+  --ink-2: #4a5b73; /* secondary text */
+  --grid: #a9bacb; /* coordinate grid, rules */
+  --link: #245e9e; /* deep-sky-object blue */
+  --mark: #b0153e; /* H-alpha crimson: focus, active filters */
+  --plate: #fbfcfd; /* backing for logos */
+
+  --serif: 'Spectral', 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'SimSun', Georgia, serif;
+  --ui: 'Barlow Semi Condensed', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+
+  /* Type scale: 1.25 ratio on a 17px body */
+  --step--1: 0.84rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.33rem;
+  --step-2: 1.66rem;
+  --step-3: 2.6rem;
+
+  --measure: 68ch;
+  --gutter: clamp(1rem, 3vw, 2.25rem);
+  color-scheme: light;
+}
+
+/* Night vision: astronomers dim everything to red to keep their dark adaptation. */
+:root[data-theme='night'] {
+  --paper: #000;
+  --paper-2: #190302;
+  --ink: #e0412f;
+  --ink-2: #a8301f;
+  --grid: #4d1309;
+  --link: #ff6a4a;
+  --mark: #ff8a5c;
+  --plate: #9c2f1c; /* logos are multiplied onto this, giving red monochrome */
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-size: var(--step-0);
+  line-height: 1.55;
+  font-variant-numeric: oldstyle-nums proportional-nums;
+}
+
+:lang(zh) body {
+  line-height: 1.75;
+}
+
+a {
+  color: var(--link);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--mark);
+  outline-offset: 2px;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  line-height: 1.15;
+  margin: 0;
+}
+
+.wrap {
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+body.wide .wrap {
+  max-width: 112rem;
+}
+
+.ui {
+  font-family: var(--ui);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Tags: small lowercase-friendly chips, never all caps. */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--ui);
+  font-size: var(--step--1);
+  color: var(--ink-2);
+}
+.tags li {
+  border: 1px solid var(--grid);
+  border-radius: 3px;
+  padding: 0 0.4rem;
+  line-height: 1.6;
+}
+.tags li.is-source-closed,
+.tags li.is-source-available {
+  border-style: dashed;
+}

@@ -1,0 +1,14 @@
+name: PyEphem
+category: ephemeris
+subcategory: ephemerides
+source: open
+repo: https://github.com/brandon-rhodes/pyephem
+homepage: https://rhodesmill.org/pyephem/
+license: MIT
+languages: [C, Python]
+ascl: "1112.014"
+tags:
+  audience: [research, amateur, education]
+description:
+  en: Positions, rise/set times and other astronomical computations for planets, comets, asteroids and satellites, using the C routines of XEphem.
+  zh: 计算行星、彗星、小行星和人造卫星的位置、出没时间等天文量，底层采用 XEphem 的 C 语言例程。

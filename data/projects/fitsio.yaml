@@ -1,0 +1,13 @@
+name: fitsio
+category: core
+subcategory: fits-io
+source: open
+repo: https://github.com/esheldon/fitsio
+license: GPL-2.0-or-later
+languages: [Python, C]
+standards: [FITS]
+tags:
+  audience: [research]
+description:
+  en: Python reading and writing of FITS images and tables through bundled CFITSIO, with row/column subsets and tile compression support.
+  zh: 基于内置 CFITSIO 的 Python FITS 读写库，支持按行列子集读取表格与图像以及分块压缩。

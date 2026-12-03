@@ -1,0 +1,21 @@
+{
+  "slug": "astronn",
+  "repo": "henrysky/astronn",
+  "fetchedAt": "2026-12-02T11:00:31.482Z",
+  "stars": 211,
+  "forks": 51,
+  "archived": false,
+  "pushedAt": "2026-07-21T15:23:30Z",
+  "createdAt": "2017-10-14T01:40:28Z",
+  "ownerType": "User",
+  "commits90": 0,
+  "commits365": 12,
+  "lastReleaseAt": "2023-04-26T18:34:26Z",
+  "issuesSampled": 15,
+  "issueResponseDays": 0.48,
+  "prsSampled": 22,
+  "prMergeRate": 0.955,
+  "prMedianMergeDays": 1.16,
+  "contributors": 5,
+  "topContributorShare": 0.992
+}

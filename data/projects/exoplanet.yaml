@@ -1,0 +1,14 @@
+name: exoplanet
+category: inference
+subcategory: fitting
+source: open
+repo: https://github.com/exoplanet-dev/exoplanet
+homepage: https://docs.exoplanet.codes
+license: MIT
+languages: [Python]
+ascl: "1910.005"
+tags:
+  audience: [research]
+description:
+  en: Probabilistic modeling of exoplanet time series with PyMC — transit, radial-velocity and astrometric orbit models plus Gaussian processes, fit by gradient-based MCMC.
+  zh: 基于 PyMC 的系外行星时间序列概率建模，提供凌星、视向速度与天体测量轨道模型及高斯过程，用基于梯度的 MCMC 拟合。

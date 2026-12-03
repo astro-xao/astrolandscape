@@ -1,0 +1,14 @@
+name: PHANTOM
+category: simulation
+subcategory: hydro-mhd
+source: open
+repo: https://github.com/danieljprice/phantom
+homepage: https://phantomsph.github.io
+license: GPL-3.0-or-later
+languages: [Fortran]
+ascl: "1709.002"
+tags:
+  audience: [research]
+description:
+  en: Smoothed particle hydrodynamics and MHD code for star formation, protoplanetary discs, stellar mergers and accretion, with dust and sink particles.
+  zh: 光滑粒子流体与磁流体代码，含尘埃与汇粒子，用于恒星形成、原行星盘、恒星并合与吸积模拟。

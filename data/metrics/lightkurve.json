@@ -1,0 +1,21 @@
+{
+  "slug": "lightkurve",
+  "repo": "lightkurve/lightkurve",
+  "fetchedAt": "2026-12-02T11:00:31.482Z",
+  "stars": 550,
+  "forks": 210,
+  "archived": false,
+  "pushedAt": "2026-11-06T19:36:25Z",
+  "createdAt": "2018-01-22T00:49:59Z",
+  "ownerType": "Organization",
+  "commits90": 3,
+  "commits365": 50,
+  "lastReleaseAt": "2026-04-16T18:20:04Z",
+  "issuesSampled": 17,
+  "issueResponseDays": 0,
+  "prsSampled": 30,
+  "prMergeRate": 0.333,
+  "prMedianMergeDays": 5.4,
+  "contributors": 56,
+  "topContributorShare": 0.526
+}

@@ -1,0 +1,13 @@
+name: Enzo
+category: simulation
+subcategory: hydro-mhd
+source: open
+repo: https://github.com/enzo-project/enzo-dev
+homepage: https://enzo-project.org
+license: NCSA AND BSD-3-Clause
+languages: [C, C++, Fortran]
+tags:
+  audience: [research]
+description:
+  en: Adaptive mesh refinement code for multi-physics hydrodynamic astrophysical simulations, scaling from laptops to supercomputers.
+  zh: 自适应网格加密（AMR）多物理流体天体物理模拟代码，可从笔记本扩展到超级计算机运行。

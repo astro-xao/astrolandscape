@@ -1,0 +1,13 @@
+name: spherical_geometry
+category: core
+subcategory: wcs
+source: open
+repo: https://github.com/spacetelescope/spherical_geometry
+homepage: https://spherical-geometry.readthedocs.io
+license: BSD-3-Clause
+languages: [Python, C]
+tags:
+  audience: [research]
+description:
+  en: "Handles polygons on the celestial sphere: area, containment, unions and intersections of sky footprints, as used by STScI mosaic and archive tools."
+  zh: 处理天球上的多边形：计算天区覆盖的面积、包含关系、并集与交集，STScI 的拼接与档案工具都依赖它。

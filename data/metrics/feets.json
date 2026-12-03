@@ -1,0 +1,21 @@
+{
+  "slug": "feets",
+  "repo": "quatrope/feets",
+  "fetchedAt": "2026-12-03T03:52:37.055Z",
+  "stars": 59,
+  "forks": 13,
+  "archived": false,
+  "pushedAt": "2025-09-08T20:57:23Z",
+  "createdAt": "2017-03-29T03:58:58Z",
+  "ownerType": "Organization",
+  "commits90": 0,
+  "commits365": 0,
+  "lastReleaseAt": "2025-09-08T21:00:24Z",
+  "issuesSampled": 28,
+  "issueResponseDays": 60,
+  "prsSampled": 2,
+  "prMergeRate": 0,
+  "prMedianMergeDays": null,
+  "contributors": 5,
+  "topContributorShare": 0.633
+}

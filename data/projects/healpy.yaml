@@ -1,0 +1,16 @@
+name: healpy
+category: core
+subcategory: wcs
+source: open
+repo: https://github.com/healpy/healpy
+homepage: https://healpy.readthedocs.io
+license: GPL-2.0-or-later
+languages: [Python, C++]
+standards: [FITS]
+ascl: "2008.022"
+tags:
+  audience: [research]
+  wavelength: [multi]
+description:
+  en: "Python interface to HEALPix: equal-area sky pixelization, map I/O, spherical-harmonic transforms and power spectra for full-sky maps such as the CMB."
+  zh: HEALPix 的 Python 接口：等面积天球像素化、全天图读写、球谐变换与功率谱，常用于 CMB 等全天数据。

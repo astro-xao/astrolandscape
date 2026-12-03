@@ -1,0 +1,14 @@
+name: Halotools
+category: simulation
+subcategory: n-body-cosmology
+source: open
+repo: https://github.com/astropy/halotools
+homepage: https://halotools.readthedocs.io
+license: BSD-3-Clause
+languages: [Python, Cython]
+ascl: "1604.005"
+tags:
+  audience: [research]
+description:
+  en: Builds mock galaxy catalogs on dark-matter halo catalogs from cosmological simulations (HOD, abundance matching) and computes clustering and lensing statistics.
+  zh: 基于宇宙学模拟的暗物质晕星表构建模拟星系样本（HOD、丰度匹配等），并计算成团性、弱引力透镜等统计量。

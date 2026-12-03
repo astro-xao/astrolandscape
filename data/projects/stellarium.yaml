@@ -1,0 +1,16 @@
+name: Stellarium
+category: visualization
+subcategory: planetarium
+source: open
+repo: https://github.com/Stellarium/stellarium
+homepage: https://stellarium.org
+license: GPL-2.0-or-later
+languages: [C++, C]
+platforms: [linux, windows, macos]
+ascl: "2603.001"
+tags:
+  audience: [amateur, education]
+  wavelength: [optical]
+description:
+  en: Desktop planetarium that renders a realistic 3D sky in real time as seen by eye, binoculars or a telescope, widely used for observing and outreach.
+  zh: 桌面天象仪，实时渲染肉眼、双筒或望远镜中所见的逼真星空，广泛用于观测规划与科普。

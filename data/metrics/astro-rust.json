@@ -1,0 +1,21 @@
+{
+  "slug": "astro-rust",
+  "repo": "sauravsc/astro-rust",
+  "fetchedAt": "2026-12-03T03:52:37.055Z",
+  "stars": 315,
+  "forks": 45,
+  "archived": false,
+  "pushedAt": "2026-11-27T23:04:56Z",
+  "createdAt": "2015-11-06T17:59:11Z",
+  "ownerType": "User",
+  "commits90": 121,
+  "commits365": 121,
+  "lastReleaseAt": "2016-05-22T16:32:28Z",
+  "issuesSampled": 12,
+  "issueResponseDays": 993.32,
+  "prsSampled": 8,
+  "prMergeRate": 0.75,
+  "prMedianMergeDays": 2.77,
+  "contributors": 5,
+  "topContributorShare": 0.97
+}

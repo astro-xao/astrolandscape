@@ -1,0 +1,21 @@
+{
+  "slug": "dynesty",
+  "repo": "joshspeagle/dynesty",
+  "fetchedAt": "2026-12-03T03:52:37.055Z",
+  "stars": 428,
+  "forks": 93,
+  "archived": false,
+  "pushedAt": "2026-11-14T21:09:46Z",
+  "createdAt": "2017-05-02T02:03:54Z",
+  "ownerType": "User",
+  "commits90": 85,
+  "commits365": 125,
+  "lastReleaseAt": "2026-11-10T23:23:10Z",
+  "issuesSampled": 28,
+  "issueResponseDays": 0.26,
+  "prsSampled": 30,
+  "prMergeRate": 0.667,
+  "prMedianMergeDays": 2.04,
+  "contributors": 38,
+  "topContributorShare": 0.736
+}

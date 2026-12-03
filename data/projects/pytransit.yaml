@@ -1,0 +1,15 @@
+name: PyTransit
+category: inference
+subcategory: fitting
+source: open
+repo: https://github.com/hpparvi/PyTransit
+homepage: https://pytransit.readthedocs.io/
+license: GPL-3.0-or-later
+languages: [Python]
+ascl: "1505.024"
+tags:
+  audience: [research]
+  wavelength: [optical, infrared]
+description:
+  en: Fast Numba-optimized exoplanet transit light-curve models with a unified API for fitting heterogeneous multi-passband photometry.
+  zh: 经 Numba 优化的快速系外行星凌星光变模型，以统一接口拟合多波段、多来源的测光数据。

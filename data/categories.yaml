@@ -1,0 +1,111 @@
+# Taxonomy v2: two levels (category → subcategory), ordered along the astronomy
+# software stack. Wavelength / audience / language are orthogonal tags on each
+# project, NOT branches of this tree.
+- id: core
+  name: { en: "Core Libraries & Formats", zh: "基础库与数据格式" }
+  short: { en: "Core", zh: "基础库" }
+  description:
+    en: "Foundational libraries: FITS and other data formats, WCS, units, and general or discipline-level frameworks (Astropy, SunPy, sbpy)."
+    zh: "基础库：FITS 等数据格式、WCS、单位与常量，以及通用与学科级框架（Astropy、SunPy、sbpy）。"
+  subcategories:
+    - { id: fits-io, name: { en: "FITS & Data Formats", zh: "FITS 与数据格式" } }
+    - { id: wcs, name: { en: "WCS & Sky Geometry", zh: "WCS 与天球几何" } }
+    - { id: units-constants, name: { en: "Units & Constants", zh: "单位与常量" } }
+    # Cross-domain (Astropy) and discipline core frameworks (sunpy, sbpy) alike.
+    - { id: frameworks, name: { en: "General & Domain Frameworks", zh: "通用与学科框架" } }
+- id: ephemeris
+  name: { en: "Ephemeris & Astrometry", zh: "星历与天体测量" }
+  short: { en: "Ephemeris", zh: "星历" }
+  description:
+    en: "Ephemerides, time scales and reference frames, plate solving, and orbit determination."
+    zh: "星历、时间尺度与参考架、星图解析与定轨。"
+  subcategories:
+    - { id: ephemerides, name: { en: "Ephemerides", zh: "星历" } }
+    - { id: reference-systems, name: { en: "Time & Reference Systems", zh: "时间与参考系统" } }
+    - { id: plate-solving, name: { en: "Plate Solving", zh: "星图解析" } }
+    - { id: orbit-determination, name: { en: "Orbit Determination", zh: "定轨" } }
+- id: observatory
+  name: { en: "Observatory & Instrument Control", zh: "观测控制与仪器" }
+  short: { en: "Observatory", zh: "观测控制" }
+  description:
+    en: "Device protocols, drivers, acquisition suites, guiding, observation planning, and observatory scheduling and automation."
+    zh: "设备协议、驱动、采集软件、导星、观测规划，以及台站调度与自动化。"
+  subcategories:
+    - { id: device-protocols, name: { en: "Device Protocols", zh: "设备协议" } }
+    - { id: drivers, name: { en: "Device Drivers", zh: "设备驱动" } }
+    - { id: acquisition-suites, name: { en: "Acquisition Suites", zh: "采集软件" } }
+    - { id: guiding, name: { en: "Guiding", zh: "导星" } }
+    - { id: planning, name: { en: "Observation Planning", zh: "观测规划" } }
+    - { id: scheduling-automation, name: { en: "Scheduling & Automation", zh: "调度与自动化" } }
+- id: reduction
+  name: { en: "Data Reduction & Pipelines", zh: "数据处理与管线" }
+  short: { en: "Reduction", zh: "数据处理" }
+  description:
+    en: "Calibration and stacking, photometry, spectroscopy, interferometric imaging, X-ray / gamma-ray and gravitational-wave analysis, and survey pipelines."
+    zh: "校准与叠加、测光、光谱、干涉成像、X/γ 射线与引力波数据分析，以及巡天管线。"
+  subcategories:
+    - { id: calibration-stacking, name: { en: "Calibration & Stacking", zh: "校准与叠加" } }
+    - { id: photometry, name: { en: "Photometry & Source Extraction", zh: "测光与源提取" } }
+    - { id: spectroscopy, name: { en: "Spectroscopy", zh: "光谱" } }
+    - { id: interferometry, name: { en: "Interferometry & Radio Imaging", zh: "干涉与射电成像" } }
+    - { id: high-energy, name: { en: "X-ray & Gamma-ray Analysis", zh: "X 射线与 γ 射线分析" } }
+    - { id: gravitational-waves, name: { en: "Gravitational-wave Analysis", zh: "引力波数据分析" } }
+    - { id: survey-pipelines, name: { en: "Survey & Instrument Pipelines", zh: "巡天与仪器管线" } }
+- id: inference
+  name: { en: "Statistics & Inference", zh: "统计与推断" }
+  short: { en: "Inference", zh: "统计推断" }
+  description:
+    en: "Bayesian sampling, model fitting, and time-series analysis."
+    zh: "贝叶斯采样、模型拟合与时间序列分析。"
+  subcategories:
+    - { id: sampling, name: { en: "Sampling (MCMC / Nested)", zh: "采样（MCMC / 嵌套采样）" } }
+    - { id: fitting, name: { en: "Model Fitting", zh: "模型拟合" } }
+    - { id: time-series, name: { en: "Time Series", zh: "时间序列" } }
+- id: simulation
+  name: { en: "Simulation & Modeling", zh: "模拟与建模" }
+  short: { en: "Simulation", zh: "模拟" }
+  description:
+    en: "N-body and large-scale structure, hydrodynamics and MHD, radiative transfer, stellar evolution, orbital and galactic dynamics, relativity, and synthetic images."
+    zh: "N 体与大尺度结构、流体与磁流体、辐射转移、恒星演化、轨道与星系动力学、相对论，以及合成图像。"
+  subcategories:
+    # id kept for data stability; scope is large-scale structure simulation and statistics.
+    - { id: n-body-cosmology, name: { en: "N-body & Large-scale Structure", zh: "N 体与大尺度结构" } }
+    - { id: hydro-mhd, name: { en: "Hydro & MHD", zh: "流体与磁流体" } }
+    - { id: radiative-transfer, name: { en: "Radiative Transfer", zh: "辐射转移" } }
+    - { id: stellar-evolution, name: { en: "Stellar Evolution", zh: "恒星演化" } }
+    # id kept for data stability; the scope now includes galactic dynamics.
+    - { id: orbital-dynamics, name: { en: "Orbital & Galactic Dynamics", zh: "轨道与星系动力学" } }
+    - { id: relativity, name: { en: "Relativity & Ray Tracing", zh: "相对论与光线追踪" } }
+    - { id: image-simulation, name: { en: "Synthetic Images & Instrument Simulation", zh: "合成图像与仪器模拟" } }
+- id: data-access
+  name: { en: "Data Access & Virtual Observatory", zh: "数据访问与虚拟天文台" }
+  short: { en: "Data access", zh: "数据访问" }
+  description:
+    en: "Archive clients, IVOA protocols, catalogs and cross-matching."
+    zh: "数据档案客户端、IVOA 协议、星表与交叉证认。"
+  subcategories:
+    - { id: archive-clients, name: { en: "Archive Clients", zh: "档案客户端" } }
+    - { id: vo-protocols, name: { en: "VO Protocols", zh: "VO 协议" } }
+    - { id: catalogs-crossmatch, name: { en: "Catalogs & Cross-match", zh: "星表与交叉证认" } }
+- id: visualization
+  name: { en: "Visualization & Planetarium", zh: "可视化与天象仪" }
+  short: { en: "Visualization", zh: "可视化" }
+  description:
+    en: "Image viewers, data visualization, and planetarium / sky-map software."
+    zh: "图像查看、数据可视化与天象仪/星图软件。"
+  subcategories:
+    - { id: image-viewers, name: { en: "Image Viewers", zh: "图像查看" } }
+    - { id: data-viz, name: { en: "Data Visualization", zh: "数据可视化" } }
+    - { id: planetarium, name: { en: "Planetarium & Sky Maps", zh: "天象仪与星图" } }
+- id: ai-ml
+  name: { en: "AI & ML for Astronomy", zh: "天文 AI 与机器学习" }
+  short: { en: "AI & ML", zh: "AI" }
+  description:
+    en: "Foundation models, classification and detection, image restoration, ML toolkits, and datasets / benchmarks."
+    zh: "天文大模型、分类与检测、图像复原、机器学习工具包，以及数据集与基准。"
+  subcategories:
+    - { id: foundation-models, name: { en: "Foundation Models", zh: "基础模型" } }
+    - { id: classification-detection, name: { en: "Classification & Detection", zh: "分类与检测" } }
+    - { id: restoration, name: { en: "Denoising & Restoration", zh: "降噪与复原" } }
+    - { id: toolkits, name: { en: "ML Toolkits", zh: "机器学习工具包" } }
+    - { id: datasets-benchmarks, name: { en: "Datasets & Benchmarks", zh: "数据集与基准" } }

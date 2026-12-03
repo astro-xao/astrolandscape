@@ -1,0 +1,21 @@
+{
+  "slug": "aplpy",
+  "repo": "aplpy/aplpy",
+  "fetchedAt": "2026-12-02T11:00:31.482Z",
+  "stars": 181,
+  "forks": 80,
+  "archived": false,
+  "pushedAt": "2026-07-01T09:44:28Z",
+  "createdAt": "2011-01-04T15:20:56Z",
+  "ownerType": "Organization",
+  "commits90": 0,
+  "commits365": 9,
+  "lastReleaseAt": "2026-05-23T22:16:42Z",
+  "issuesSampled": 30,
+  "issueResponseDays": 60,
+  "prsSampled": 30,
+  "prMergeRate": 0.533,
+  "prMedianMergeDays": 0.7,
+  "contributors": 36,
+  "topContributorShare": 0.845
+}

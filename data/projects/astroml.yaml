@@ -1,0 +1,13 @@
+name: astroML
+category: ai-ml
+subcategory: toolkits
+source: open
+repo: https://github.com/astroML/astroML
+homepage: https://www.astroml.org/
+license: BSD-2-Clause
+languages: [Python]
+tags:
+  audience: [research, education]
+description:
+  en: Machine-learning, statistics and data-mining routines plus dataset loaders for astronomy, companion to the textbook "Statistics, Data Mining, and Machine Learning in Astronomy".
+  zh: 面向天文的机器学习、统计与数据挖掘函数库及公开数据集加载器，配套教材《Statistics, Data Mining, and Machine Learning in Astronomy》。

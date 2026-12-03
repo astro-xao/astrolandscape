@@ -1,0 +1,15 @@
+name: PySpecKit
+category: reduction
+subcategory: spectroscopy
+source: open
+repo: https://github.com/pyspeckit/pyspeckit
+homepage: https://pyspeckit.readthedocs.io
+license: MIT
+languages: [Python]
+ascl: "1109.001"
+tags:
+  audience: [research]
+  wavelength: [optical, radio]
+description:
+  en: Extensible spectroscopic analysis toolkit for optical and radio spectra — baseline/continuum fitting, Gaussian, Voigt and hyperfine line models, equivalent widths.
+  zh: 可扩展的光谱分析工具包，面向光学与射电光谱，提供基线/连续谱拟合、高斯、Voigt 与超精细结构谱线模型及等值宽度测量。

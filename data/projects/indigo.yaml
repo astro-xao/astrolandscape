@@ -1,0 +1,16 @@
+name: INDIGO
+category: observatory
+subcategory: device-protocols
+source: open
+repo: https://github.com/indigo-astronomy/indigo
+homepage: http://www.indigo-astronomy.org
+license: BSD-2-Clause
+languages: [C, Objective-C]
+platforms: [linux, macos, windows]
+standards: [INDI]
+tags:
+  audience: [amateur, observatory]
+  wavelength: [optical]
+description:
+  en: Software bus and driver framework for astronomical devices, an INDI-compatible alternative with in-process drivers, agents and many camera and mount drivers.
+  zh: 天文设备的软件总线与驱动框架，可兼容 INDI 协议，提供进程内驱动、自动化代理和大量相机、赤道仪驱动。

@@ -1,0 +1,15 @@
+name: GalSim
+category: simulation
+subcategory: image-simulation
+source: open
+repo: https://github.com/GalSim-developers/GalSim
+homepage: http://galsim-developers.github.io/GalSim/
+license: BSD-2-Clause
+languages: [Python, C++]
+ascl: "1402.009"
+tags:
+  audience: [research]
+  wavelength: [optical, infrared]
+description:
+  en: "Modular simulation of astronomical images: galaxy profiles, PSFs, shear and detector effects, used for weak-lensing survey pipelines."
+  zh: 模块化的天文图像模拟工具，涵盖星系轮廓、PSF、剪切与探测器效应，广泛用于弱引力透镜巡天的管线测试。

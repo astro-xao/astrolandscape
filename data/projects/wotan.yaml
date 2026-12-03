@@ -1,0 +1,14 @@
+name: Wōtan
+category: inference
+subcategory: time-series
+source: open
+repo: https://github.com/hippke/wotan
+license: MIT
+languages: [Python]
+ascl: "1907.030"
+tags:
+  audience: [research]
+  wavelength: [optical]
+description:
+  en: Detrends stellar light curves with robust filters and splines while preserving transit signals, for exoplanet searches.
+  zh: 用稳健滤波和样条去除恒星光变曲线中的趋势，同时保留凌星信号，服务于系外行星搜寻。

@@ -1,0 +1,14 @@
+name: corner.py
+category: visualization
+subcategory: data-viz
+source: open
+repo: https://github.com/dfm/corner.py
+homepage: http://corner.readthedocs.io
+license: BSD-2-Clause
+languages: [Python]
+ascl: "1702.002"
+tags:
+  audience: [research]
+description:
+  en: Corner plots (scatterplot matrices) of multidimensional posterior samples, the usual way MCMC results are shown in astrophysics papers.
+  zh: 绘制多维后验样本的 corner 图（散点图矩阵），是天体物理论文展示 MCMC 结果的常用方式。

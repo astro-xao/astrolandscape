@@ -1,0 +1,15 @@
+name: statmorph
+category: reduction
+subcategory: photometry
+source: open
+repo: https://github.com/vrodgom/statmorph
+homepage: https://statmorph.readthedocs.io/
+license: BSD-3-Clause
+languages: [Python]
+ascl: "2201.010"
+tags:
+  audience: [research]
+  wavelength: [optical, infrared]
+description:
+  en: Non-parametric morphology measurements of galaxy images — Gini, M20, concentration, asymmetry, smoothness — plus single Sérsic fits.
+  zh: 测量星系图像的非参数形态指标（Gini、M20、聚集度、不对称度、成团度），并可做单 Sérsic 拟合。

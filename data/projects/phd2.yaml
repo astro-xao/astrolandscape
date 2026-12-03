@@ -1,0 +1,15 @@
+name: PHD2
+category: observatory
+subcategory: guiding
+source: open
+repo: https://github.com/OpenPHDGuiding/phd2
+homepage: https://openphdguiding.org
+license: BSD-3-Clause
+languages: [C++]
+platforms: [windows, macos, linux]
+tags:
+  audience: [amateur, observatory]
+  wavelength: [optical]
+description:
+  en: Telescope autoguiding application that keeps the mount locked on target during long-exposure astro-imaging and spectroscopy.
+  zh: 望远镜自动导星软件，在长曝光天文摄影与光谱观测中保持赤道仪稳定跟踪目标。

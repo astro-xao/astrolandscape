@@ -1,0 +1,14 @@
+name: HUAYNO
+category: simulation
+subcategory: n-body-cosmology
+source: open
+repo: https://github.com/amusecode/amuse
+homepage: http://www.amusecode.org
+license: Apache-2.0
+languages: [Python, C, Fortran]
+ascl: "1107.007"
+tags:
+  audience: [research]
+description:
+  en: Python environment that couples existing N-body, stellar-evolution, hydrodynamics and radiative-transfer codes into multi-physics astrophysical simulations.
+  zh: 用 Python 把现成的 N 体、恒星演化、流体与辐射转移代码耦合起来，搭建多物理过程天体物理模拟的环境。

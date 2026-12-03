@@ -1,0 +1,15 @@
+name: glue
+category: visualization
+subcategory: data-viz
+source: open
+repo: https://github.com/glue-viz/glue
+homepage: https://www.glueviz.org
+license: BSD-3-Clause
+languages: [Python]
+standards: [FITS, VOTable]
+ascl: "1402.002"
+tags:
+  audience: [research]
+description:
+  en: Linked, interactive visualization across multiple datasets — images, cubes and tables (FITS, VOTable, HDF5) — with Qt desktop and Jupyter front-ends.
+  zh: 跨多个数据集的联动交互式可视化工具，支持图像、数据立方与表格（FITS、VOTable、HDF5 等），提供 Qt 桌面与 Jupyter 两种前端。

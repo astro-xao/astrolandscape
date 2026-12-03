@@ -1,0 +1,14 @@
+name: Gala
+category: simulation
+subcategory: orbital-dynamics
+source: open
+repo: https://github.com/adrn/gala
+homepage: https://gala.adrian.pw/en/latest/
+license: MIT
+languages: [Python, C++, Cython]
+ascl: "1707.006"
+tags:
+  audience: [research]
+description:
+  en: Galactic and gravitational dynamics in Python — gravitational potentials, orbit integration and dynamical analysis, with compiled C/C++ backends.
+  zh: Python 星系与引力动力学库，提供引力势模型、轨道积分与动力学分析，计算核心以 C/C++ 编译实现。

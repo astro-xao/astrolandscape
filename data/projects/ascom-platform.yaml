@@ -1,0 +1,16 @@
+name: ASCOM Platform
+category: observatory
+subcategory: device-protocols
+source: open
+repo: https://github.com/ASCOMInitiative/ASCOMPlatform
+homepage: http://www.ascom-standards.org
+license: CC-BY-SA-3.0
+languages: [C#, Visual Basic .NET]
+platforms: [windows]
+standards: [ASCOM]
+tags:
+  audience: [amateur, observatory]
+  wavelength: [optical]
+description:
+  en: Windows implementation of the ASCOM interface standards, with runtime components, simulators and tools for writing telescope and camera drivers and client apps.
+  zh: ASCOM 接口标准的 Windows 实现，提供运行时组件、模拟器以及编写望远镜、相机驱动与客户端程序的开发工具。

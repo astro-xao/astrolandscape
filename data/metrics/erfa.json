@@ -1,0 +1,21 @@
+{
+  "slug": "erfa",
+  "repo": "liberfa/erfa",
+  "fetchedAt": "2026-12-02T11:00:31.482Z",
+  "stars": 184,
+  "forks": 61,
+  "archived": false,
+  "pushedAt": "2026-09-03T14:04:30Z",
+  "createdAt": "2013-05-16T21:38:36Z",
+  "ownerType": "Organization",
+  "commits90": 1,
+  "commits365": 6,
+  "lastReleaseAt": "2023-10-13T13:16:29Z",
+  "issuesSampled": 25,
+  "issueResponseDays": 0.82,
+  "prsSampled": 30,
+  "prMergeRate": 0.7,
+  "prMedianMergeDays": 1.2,
+  "contributors": 16,
+  "topContributorShare": 0.44
+}

@@ -1,0 +1,16 @@
+name: casacore
+category: reduction
+subcategory: interferometry
+source: open
+repo: https://github.com/casacore/casacore
+homepage: http://casacore.github.io/casacore
+license: LGPL-2.0-or-later
+languages: [C++]
+standards: [FITS]
+ascl: "1912.002"
+tags:
+  audience: [research, observatory]
+  wavelength: [radio]
+description:
+  en: C++ libraries for radio astronomy data processing — tables, MeasurementSets, coordinates, measures and images; the foundation under CASA and other radio tools.
+  zh: 射电天文数据处理的 C++ 基础库，提供表格、MeasurementSet、坐标、测量量与图像等模块，是 CASA 等射电软件的底层。

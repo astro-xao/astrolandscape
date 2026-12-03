@@ -1,0 +1,16 @@
+name: spectral-cube
+category: reduction
+subcategory: spectroscopy
+source: open
+repo: https://github.com/radio-astro-tools/spectral-cube
+homepage: https://spectral-cube.readthedocs.io
+license: BSD-3-Clause
+languages: [Python]
+standards: [FITS, WCS]
+ascl: "1609.017"
+tags:
+  audience: [research]
+  wavelength: [radio]
+description:
+  en: Reading, writing, masking, slicing and analysis of spectral data cubes with spectral and celestial WCS, widely used for radio and mm line cubes.
+  zh: 读写、掩膜、切片和分析带光谱轴与天球 WCS 的光谱数据立方，广泛用于射电与毫米波谱线数据。

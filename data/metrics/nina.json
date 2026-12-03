@@ -1,0 +1,21 @@
+{
+  "slug": "nina",
+  "repo": "isbeorn/nina",
+  "fetchedAt": "2026-12-02T11:00:31.482Z",
+  "stars": 268,
+  "forks": 124,
+  "archived": false,
+  "pushedAt": "2026-12-01T23:50:21Z",
+  "createdAt": "2025-06-04T09:49:49Z",
+  "ownerType": "User",
+  "commits90": 109,
+  "commits365": 447,
+  "lastReleaseAt": "2025-11-27T07:30:23Z",
+  "issuesSampled": 30,
+  "issueResponseDays": 1.05,
+  "prsSampled": 30,
+  "prMergeRate": 0.933,
+  "prMedianMergeDays": 0.02,
+  "contributors": 55,
+  "topContributorShare": 0.832
+}

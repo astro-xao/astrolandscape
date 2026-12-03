@@ -1,0 +1,16 @@
+name: PyVO
+category: data-access
+subcategory: vo-protocols
+source: open
+repo: https://github.com/astropy/pyvo
+homepage: https://pyvo.readthedocs.io/
+license: BSD-3-Clause
+languages: [Python]
+standards: [IVOA, VOTable]
+ascl: "1402.004"
+tags:
+  audience: [research]
+  wavelength: [multi]
+description:
+  en: Python client for Virtual Observatory services — TAP, SIA, SSA, cone search, DataLink and registry queries across thousands of astronomical archives.
+  zh: 虚拟天文台服务的 Python 客户端，支持 TAP、SIA、SSA、锥形检索、DataLink 与注册表查询，可访问数千个天文数据档案。

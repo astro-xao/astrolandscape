@@ -1,0 +1,21 @@
+{
+  "slug": "astroml",
+  "repo": "astroml/astroml",
+  "fetchedAt": "2026-12-02T11:00:31.482Z",
+  "stars": 1210,
+  "forks": 325,
+  "archived": false,
+  "pushedAt": "2024-05-25T09:25:40Z",
+  "createdAt": "2012-10-17T22:33:50Z",
+  "ownerType": "Organization",
+  "commits90": 0,
+  "commits365": 0,
+  "lastReleaseAt": "2022-01-25T21:52:28Z",
+  "issuesSampled": 14,
+  "issueResponseDays": 14.27,
+  "prsSampled": 30,
+  "prMergeRate": 0.667,
+  "prMedianMergeDays": 13.84,
+  "contributors": 26,
+  "topContributorShare": 0.527
+}

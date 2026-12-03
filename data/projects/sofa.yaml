@@ -1,0 +1,12 @@
+name: SOFA
+category: ephemeris
+subcategory: reference-systems
+source: available
+homepage: https://www.iausofa.org
+license: LicenseRef-SOFA
+languages: [Fortran, C]
+tags:
+  audience: [research]
+description:
+  en: IAU's authoritative reference implementation of fundamental-astronomy algorithms — time scales, precession-nutation, Earth rotation and frame transforms — in Fortran 77 and ANSI C.
+  zh: IAU 官方维护的基础天文算法参考实现，涵盖时间尺度、岁差章动、地球自转与参考架转换，提供 Fortran 77 与 ANSI C 两个版本。

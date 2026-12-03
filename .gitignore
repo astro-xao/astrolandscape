@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+.env
+*.tgz
+scripts/out/
+.playwright-mcp/
+packages/*/dist/

@@ -1,0 +1,15 @@
+name: Photutils
+category: reduction
+subcategory: photometry
+source: open
+repo: https://github.com/astropy/photutils
+homepage: https://photutils.readthedocs.io/
+license: BSD-3-Clause
+languages: [Python, Cython]
+ascl: "1609.011"
+tags:
+  audience: [research]
+  wavelength: [optical, infrared]
+description:
+  en: Astropy-coordinated package for background estimation, source detection and segmentation, aperture and PSF photometry, centroids and isophote fitting.
+  zh: Astropy 协调包，提供背景估计、源检测与分割、孔径测光与 PSF 测光、质心测量及等照度线拟合。

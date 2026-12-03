@@ -1,0 +1,14 @@
+name: galpy
+category: simulation
+subcategory: orbital-dynamics
+source: open
+repo: https://github.com/jobovy/galpy
+homepage: https://galpy.readthedocs.io/en/latest/
+license: BSD-3-Clause
+languages: [Python, C]
+ascl: "1411.008"
+tags:
+  audience: [research]
+description:
+  en: Galactic dynamics toolkit — orbit integration in many potentials, distribution-function evaluation and sampling, and action-angle coordinates.
+  zh: 星系动力学工具包，支持在多种引力势中积分轨道、计算与抽样分布函数，以及求解作用量-角变量。

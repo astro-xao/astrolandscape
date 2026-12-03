@@ -1,0 +1,14 @@
+name: Multimodal Universe
+category: ai-ml
+subcategory: datasets-benchmarks
+source: open
+repo: https://github.com/MultimodalUniverse/MultimodalUniverse
+homepage: https://huggingface.co/MultimodalUniverse
+license: MIT
+languages: [Python]
+tags:
+  audience: [research]
+  wavelength: [multi]
+description:
+  en: About 100 TB of machine-learning-ready images, spectra and light curves from major surveys, loadable through Hugging Face datasets.
+  zh: 汇集主要巡天约 100 TB 的图像、光谱和光变曲线，整理为可直接用于机器学习的数据集，可通过 Hugging Face 加载。

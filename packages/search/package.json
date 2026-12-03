@@ -1,0 +1,50 @@
+{
+  "name": "astrolandscape-search",
+  "version": "0.1.0",
+  "description": "Search the AstroLandscape catalogue of astronomy software from the terminal or an AI assistant (CLI, MCP server, agent skill)",
+  "keywords": [
+    "astronomy",
+    "astronomy-software",
+    "astrophysics",
+    "landscape",
+    "mcp",
+    "mcp-server",
+    "ai-skill",
+    "cli"
+  ],
+  "homepage": "https://landscape.huxulm.dev",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "astrolandscape-search": "dist/cli.js"
+  },
+  "exports": {
+    "./rank": "./dist/rank.js"
+  },
+  "files": [
+    "dist",
+    "SKILL.md",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p .",
+    "prepublishOnly": "npm run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/astrolandscape/astrolandscape.git",
+    "directory": "packages/search"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "minisearch": "^7.2.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  }
+}

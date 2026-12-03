@@ -1,0 +1,16 @@
+name: STPSF
+category: simulation
+subcategory: image-simulation
+source: open
+repo: https://github.com/spacetelescope/stpsf
+homepage: https://stpsf.readthedocs.io/en/latest/
+license: BSD-3-Clause
+languages: [Python]
+standards: [FITS]
+ascl: "1504.007"
+tags:
+  audience: [research, observatory]
+  wavelength: [optical, infrared]
+description:
+  en: Simulates point spread functions for every JWST and Roman instrument mode, including detector effects and wavefront errors; formerly WebbPSF.
+  zh: 为 JWST 与 Roman 各仪器模式模拟点扩散函数，可加入探测器效应与波前误差；前身为 WebbPSF。

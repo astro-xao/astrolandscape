@@ -1,0 +1,21 @@
+{
+  "slug": "stellarium",
+  "repo": "stellarium/stellarium",
+  "fetchedAt": "2026-12-02T11:00:31.482Z",
+  "stars": 10220,
+  "forks": 1091,
+  "archived": false,
+  "pushedAt": "2026-12-02T10:07:09Z",
+  "createdAt": "2014-04-13T02:41:56Z",
+  "ownerType": "Organization",
+  "commits90": 966,
+  "commits365": 5149,
+  "lastReleaseAt": "2026-09-28T15:22:29Z",
+  "issuesSampled": 29,
+  "issueResponseDays": 0.03,
+  "prsSampled": 30,
+  "prMergeRate": 0.667,
+  "prMedianMergeDays": 0.63,
+  "contributors": 201,
+  "topContributorShare": 0.407
+}

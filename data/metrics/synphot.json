@@ -1,0 +1,21 @@
+{
+  "slug": "synphot",
+  "repo": "spacetelescope/synphot_refactor",
+  "fetchedAt": "2026-12-02T11:00:31.482Z",
+  "stars": 41,
+  "forks": 28,
+  "archived": false,
+  "pushedAt": "2026-12-01T23:39:36Z",
+  "createdAt": "2013-05-14T17:52:00Z",
+  "ownerType": "Organization",
+  "commits90": 31,
+  "commits365": 71,
+  "lastReleaseAt": "2026-11-17T21:26:16Z",
+  "issuesSampled": 30,
+  "issueResponseDays": 0.87,
+  "prsSampled": 30,
+  "prMergeRate": 0.9,
+  "prMedianMergeDays": 0.47,
+  "contributors": 18,
+  "topContributorShare": 0.837
+}

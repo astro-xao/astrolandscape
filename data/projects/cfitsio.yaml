@@ -1,0 +1,13 @@
+name: CFITSIO
+category: core
+subcategory: fits-io
+source: open
+repo: https://github.com/heasarc/cfitsio
+license: CFITSIO
+languages: [C, Fortran]
+standards: [FITS]
+tags:
+  audience: [research, observatory]
+description:
+  en: Reference C library, with Fortran wrappers, for reading and writing FITS files, including compressed images and table filtering; maintained by NASA HEASARC.
+  zh: 读写 FITS 文件的 C 参考库（附 Fortran 接口），支持压缩图像与表格筛选，由 NASA HEASARC 维护。

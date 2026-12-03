@@ -1,0 +1,14 @@
+name: Spender
+category: ai-ml
+subcategory: toolkits
+source: open
+repo: https://github.com/pmelchior/spender
+license: MIT
+languages: [Python]
+ascl: "2212.026"
+tags:
+  audience: [research]
+  wavelength: [optical]
+description:
+  en: Neural autoencoder that learns redshift-independent rest-frame models of galaxy spectra from SDSS/DESI data, with pretrained weights for embedding and outlier search.
+  zh: 神经网络自编码器，从 SDSS/DESI 数据学习与红移无关的星系静止系光谱模型，附预训练权重，可用于嵌入表示和异常搜寻。

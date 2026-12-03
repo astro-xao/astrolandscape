@@ -1,0 +1,14 @@
+name: synphot
+category: reduction
+subcategory: photometry
+source: open
+repo: https://github.com/spacetelescope/synphot_refactor
+homepage: https://synphot.readthedocs.io
+license: BSD-3-Clause
+languages: [Python]
+ascl: "1811.001"
+tags:
+  audience: [research]
+description:
+  en: Astropy-based synthetic photometry of source spectra through bandpasses; replaces the instrument-independent parts of IRAF STSDAS SYNPHOT and pysynphot.
+  zh: 基于 Astropy 的合成测光工具，计算源光谱经滤光片通带后的测光量，取代 IRAF STSDAS SYNPHOT 与 pysynphot 中与仪器无关的部分。

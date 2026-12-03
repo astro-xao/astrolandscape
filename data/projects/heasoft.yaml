@@ -1,0 +1,15 @@
+name: HEASoft
+category: reduction
+subcategory: high-energy
+source: available
+homepage: https://heasarc.gsfc.nasa.gov/lheasoft/
+license: LicenseRef-HEASoft
+languages: [C, Fortran, C++]
+platforms: [linux, macos]
+standards: [FITS]
+tags:
+  audience: [research]
+  wavelength: [high-energy]
+description:
+  en: NASA HEASARC's multi-mission X-ray and gamma-ray analysis suite — FTOOLS for FITS, XSPEC spectral fitting, Xronos timing, Ximage, and mission pipelines.
+  zh: NASA HEASARC 发布的多任务 X 射线与 γ 射线数据分析套件，包含 FTOOLS（FITS 处理）、XSPEC 能谱拟合、Xronos 计时分析、Ximage 及各卫星任务管线。

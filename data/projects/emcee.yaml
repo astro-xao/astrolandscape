@@ -1,0 +1,13 @@
+name: emcee
+category: inference
+subcategory: sampling
+source: open
+repo: https://github.com/dfm/emcee
+homepage: https://emcee.readthedocs.io
+license: MIT
+languages: [Python]
+tags:
+  audience: [research]
+description:
+  en: Affine-invariant ensemble MCMC sampler (Goodman & Weare) in pure Python, a standard tool for Bayesian parameter estimation in astrophysics.
+  zh: 纯 Python 实现的仿射不变系综 MCMC 采样器（Goodman & Weare 算法），是天体物理贝叶斯参数估计的常用工具。

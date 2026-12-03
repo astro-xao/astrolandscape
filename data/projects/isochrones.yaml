@@ -1,0 +1,15 @@
+name: isochrones
+category: inference
+subcategory: fitting
+source: open
+repo: https://github.com/isochrones/isochrones
+homepage: http://isochrones.readthedocs.org
+license: MIT
+languages: [Python]
+ascl: "1503.010"
+tags:
+  audience: [research]
+  wavelength: [optical, infrared]
+description:
+  en: Interpolates stellar evolution grids (MIST, Dartmouth) and fits stellar mass, age and distance to photometry and spectroscopic constraints with MCMC.
+  zh: 插值 MIST、Dartmouth 等恒星演化网格，并用 MCMC 结合测光与光谱约束拟合恒星的质量、年龄和距离。

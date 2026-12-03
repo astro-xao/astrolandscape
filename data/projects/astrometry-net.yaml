@@ -1,0 +1,17 @@
+name: Astrometry.net
+category: ephemeris
+subcategory: plate-solving
+source: open
+repo: https://github.com/dstndstn/astrometry.net
+homepage: http://astrometry.net
+license: BSD-3-Clause AND GPL-3.0-or-later
+languages: [C, Python]
+platforms: [linux, macos]
+standards: [FITS, WCS]
+ascl: "1208.001"
+tags:
+  audience: [research, amateur]
+  wavelength: [optical]
+description:
+  en: Blind astrometric calibration — recognizes star patterns in any sky image and returns a standards-compliant WCS solution and the known objects in the field.
+  zh: 盲解天体测量定标：识别任意天空图像中的星点图样，输出符合标准的 WCS 解及视场内的已知天体。

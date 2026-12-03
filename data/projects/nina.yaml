@@ -1,0 +1,15 @@
+name: N.I.N.A.
+category: observatory
+subcategory: acquisition-suites
+source: open
+repo: https://github.com/isbeorn/nina
+homepage: https://nighttime-imaging.eu
+license: MPL-2.0
+languages: [C#]
+platforms: [windows]
+tags:
+  audience: [amateur]
+  wavelength: [optical]
+description:
+  en: Modular astrophotography suite for equipment control, imaging sequences, framing, plate solving and autofocus, extensible with plugins.
+  zh: 模块化天文摄影采集套件，涵盖设备控制、拍摄序列、构图、星图解析与自动对焦，支持插件扩展。

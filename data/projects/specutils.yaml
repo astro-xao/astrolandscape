@@ -1,0 +1,14 @@
+name: specutils
+category: reduction
+subcategory: spectroscopy
+source: open
+repo: https://github.com/astropy/specutils
+homepage: https://specutils.readthedocs.io
+license: BSD-3-Clause
+languages: [Python]
+ascl: "1902.012"
+tags:
+  audience: [research]
+description:
+  en: Astropy-coordinated package providing shared Python representations of astronomical spectra plus basic analysis tools (fitting, line measurement, manipulation).
+  zh: Astropy 协调包，为天文光谱提供统一的 Python 数据结构，以及拟合、谱线测量与变换等基础分析工具。

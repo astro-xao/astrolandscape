@@ -1,0 +1,32 @@
+---
+/** A project's health as an atlas "magnitude" dot: bigger = healthier; open ring = not scored. */
+interface Props {
+  health: number | null;
+  /** px diameter of the largest dot */
+  size?: number;
+  label: string;
+}
+const { health, size = 18, label } = Astro.props;
+const r = health === null ? size * 0.22 : size * (0.1 + (health / 100) * 0.38);
+---
+<span class="hd" title={label}>
+  <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} aria-hidden="true">
+    <circle class={health === null ? 'ring' : ''} cx={size / 2} cy={size / 2} r={r} />
+  </svg>
+  <span class="visually-hidden">{label}</span>
+</span>
+
+<style>
+  .hd {
+    display: inline-flex;
+    color: var(--ink);
+  }
+  circle {
+    fill: currentColor;
+  }
+  circle.ring {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.3;
+  }
+</style>

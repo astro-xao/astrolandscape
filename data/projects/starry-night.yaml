@@ -1,0 +1,14 @@
+name: Starry Night
+category: visualization
+subcategory: planetarium
+source: closed
+homepage: https://starrynight.com
+license: Proprietary
+platforms: [windows, macos]
+standards: [ASCOM]
+tags:
+  audience: [amateur, education]
+  wavelength: [optical]
+description:
+  en: Commercial desktop sky-simulation and planetarium software with telescope control, sold in editions from beginner and classroom to professional.
+  zh: 商业桌面星空模拟与天象仪软件，支持望远镜控制，提供从入门、教学到专业的多个版本。

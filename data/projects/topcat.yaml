@@ -1,0 +1,16 @@
+name: TOPCAT
+category: data-access
+subcategory: catalogs-crossmatch
+source: open
+repo: https://github.com/Starlink/starjava
+homepage: https://www.star.bris.ac.uk/~mbt/topcat/
+license: GPL-3.0-or-later
+languages: [Java]
+platforms: [linux, macos, windows]
+standards: [VOTable, SAMP, IVOA, FITS]
+tags:
+  audience: [research]
+  wavelength: [multi]
+description:
+  en: Interactive viewer and editor for large source catalogues — plotting, statistics, crossmatching and VO table access (TAP, cone search) for astronomers.
+  zh: 面向天文学家的大型星表交互查看与编辑工具，支持绘图、统计、交叉证认以及通过 TAP、锥形检索等 VO 服务获取表格。

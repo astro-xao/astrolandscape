@@ -1,0 +1,21 @@
+{
+  "slug": "astroalign",
+  "repo": "quatrope/astroalign",
+  "fetchedAt": "2026-12-03T04:00:42.762Z",
+  "stars": 165,
+  "forks": 46,
+  "archived": false,
+  "pushedAt": "2025-09-24T18:22:23Z",
+  "createdAt": "2016-01-05T21:52:45Z",
+  "ownerType": "Organization",
+  "commits90": 0,
+  "commits365": 0,
+  "lastReleaseAt": "2025-09-24T18:27:56Z",
+  "issuesSampled": 23,
+  "issueResponseDays": 0.48,
+  "prsSampled": 18,
+  "prMergeRate": 0.556,
+  "prMedianMergeDays": 0,
+  "contributors": 6,
+  "topContributorShare": 0.768
+}

@@ -1,0 +1,14 @@
+name: CALCEPH
+category: ephemeris
+subcategory: ephemerides
+source: open
+repo: https://gitlab.obspm.fr/imcce_calceph/calceph
+homepage: https://calceph.imcce.fr/
+license: CECILL-C OR CECILL-B OR CECILL-2.1
+languages: [C, Fortran, Python]
+standards: [SPICE]
+tags:
+  audience: [research]
+description:
+  en: Library for reading binary planetary ephemeris files — INPOP, JPL DE and SPICE kernels — with C, Fortran, Python and Octave/MATLAB interfaces, from IMCCE.
+  zh: IMCCE 开发的行星星历文件读取库，支持 INPOP、JPL DE 与 SPICE 格式，提供 C、Fortran、Python 和 Octave/MATLAB 接口。

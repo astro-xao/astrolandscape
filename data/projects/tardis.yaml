@@ -1,0 +1,15 @@
+name: TARDIS
+category: simulation
+subcategory: radiative-transfer
+source: open
+repo: https://github.com/tardis-sn/tardis
+homepage: https://tardis-sn.github.io/tardis
+license: BSD-3-Clause
+languages: [Python]
+ascl: "1402.018"
+tags:
+  audience: [research]
+  wavelength: [optical]
+description:
+  en: Monte Carlo radiative-transfer code that computes synthetic supernova spectra for comparison with observations.
+  zh: 蒙特卡洛辐射转移程序，计算超新星合成光谱以便与观测比较。

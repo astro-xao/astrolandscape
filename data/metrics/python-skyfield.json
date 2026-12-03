@@ -1,0 +1,21 @@
+{
+  "slug": "python-skyfield",
+  "repo": "skyfielders/python-skyfield",
+  "fetchedAt": "2026-12-02T11:00:31.482Z",
+  "stars": 1817,
+  "forks": 276,
+  "archived": false,
+  "pushedAt": "2026-09-29T01:14:06Z",
+  "createdAt": "2013-01-30T21:19:21Z",
+  "ownerType": "Organization",
+  "commits90": 3,
+  "commits365": 23,
+  "lastReleaseAt": "2026-08-07T16:55:07Z",
+  "issuesSampled": 30,
+  "issueResponseDays": 1.85,
+  "prsSampled": 30,
+  "prMergeRate": 0.133,
+  "prMedianMergeDays": 11.87,
+  "contributors": 48,
+  "topContributorShare": 0.956
+}

@@ -1,0 +1,21 @@
+{
+  "slug": "reproject",
+  "repo": "astropy/reproject",
+  "fetchedAt": "2026-12-02T11:00:31.482Z",
+  "stars": 128,
+  "forks": 79,
+  "archived": false,
+  "pushedAt": "2026-12-01T17:38:09Z",
+  "createdAt": "2013-05-12T10:32:54Z",
+  "ownerType": "Organization",
+  "commits90": 38,
+  "commits365": 253,
+  "lastReleaseAt": "2026-06-25T14:10:55Z",
+  "issuesSampled": 11,
+  "issueResponseDays": 1,
+  "prsSampled": 30,
+  "prMergeRate": 0.733,
+  "prMedianMergeDays": 0.99,
+  "contributors": 26,
+  "topContributorShare": 0.707
+}

@@ -1,0 +1,14 @@
+name: Castro
+category: simulation
+subcategory: hydro-mhd
+source: open
+repo: https://github.com/AMReX-Astro/Castro
+homepage: http://amrex-astro.github.io/Castro
+license: BSD-3-Clause-LBNL
+languages: [C++, Fortran]
+ascl: "1105.010"
+tags:
+  audience: [research]
+description:
+  en: Adaptive-mesh compressible radiation-, magneto- and hydrodynamics code for astrophysical flows with self-gravity and nuclear reactions, on CPUs and GPUs.
+  zh: 基于 AMReX 的自适应网格可压缩辐射/磁流体动力学代码，支持自引力与核反应，面向天体物理流动，可在 CPU 与 GPU 上运行。

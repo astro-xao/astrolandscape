@@ -1,0 +1,13 @@
+name: SPICE Toolkit
+category: ephemeris
+subcategory: ephemerides
+source: available
+homepage: https://naif.jpl.nasa.gov/naif/toolkit.html
+license: LicenseRef-NAIF-SPICE
+languages: [C, Fortran]
+standards: [SPICE]
+tags:
+  audience: [research]
+description:
+  en: NASA NAIF toolkit for spacecraft and planetary ephemerides, orientation and observation geometry, with APIs in C, Fortran, IDL and MATLAB.
+  zh: NASA NAIF 提供的航天器与行星星历、姿态及观测几何计算工具包，提供 C、Fortran、IDL 与 MATLAB 接口。

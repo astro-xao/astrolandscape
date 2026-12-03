@@ -1,0 +1,15 @@
+name: ehtim
+category: reduction
+subcategory: interferometry
+source: open
+repo: https://github.com/achael/eht-imaging
+homepage: https://achael.github.io/eht-imaging/
+license: GPL-3.0-or-later
+languages: [Python]
+ascl: "1904.004"
+tags:
+  audience: [research]
+  wavelength: [radio]
+description:
+  en: Simulation, calibration and regularized-maximum-likelihood imaging of VLBI data, developed for the Event Horizon Telescope.
+  zh: 为事件视界望远镜（EHT）开发的 VLBI 数据模拟、校准与正则化最大似然成像工具包。

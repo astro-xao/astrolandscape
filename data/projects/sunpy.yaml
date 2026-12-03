@@ -1,0 +1,15 @@
+name: sunpy
+category: core
+subcategory: frameworks
+source: open
+repo: https://github.com/sunpy/sunpy
+homepage: http://www.sunpy.org
+license: BSD-2-Clause
+languages: [Python]
+standards: [FITS, WCS]
+tags:
+  audience: [research]
+  wavelength: [multi]
+description:
+  en: Core Python framework for solar physics — searching and downloading data from many providers, map and time-series containers, and solar coordinate frames.
+  zh: 太阳物理的核心 Python 框架，提供多数据源检索与下载、图像（Map）与时间序列数据容器，以及太阳坐标系及其转换。

@@ -1,0 +1,16 @@
+name: SAOImage DS9
+category: visualization
+subcategory: image-viewers
+source: open
+repo: https://github.com/SAOImageDS9/SAOImageDS9
+homepage: https://ds9.si.edu
+license: GPL-3.0-only
+languages: [C, Tcl, C++]
+platforms: [linux, macos, windows]
+standards: [FITS, WCS, SAMP]
+tags:
+  audience: [research, observatory]
+  wavelength: [multi]
+description:
+  en: Desktop viewer for FITS images and tables with regions, scaling, colormaps and coordinate grids, scriptable from other tools via XPA and SAMP.
+  zh: 桌面 FITS 图像与表格查看器，支持区域标注、灰度拉伸、色表与坐标网格，可通过 XPA 和 SAMP 被其他程序调用。

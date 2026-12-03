@@ -1,0 +1,21 @@
+{
+  "slug": "naima",
+  "repo": "zblz/naima",
+  "fetchedAt": "2026-12-02T11:00:31.482Z",
+  "stars": 52,
+  "forks": 56,
+  "archived": false,
+  "pushedAt": "2026-11-19T00:56:06Z",
+  "createdAt": "2013-07-12T11:22:10Z",
+  "ownerType": "User",
+  "commits90": 78,
+  "commits365": 85,
+  "lastReleaseAt": "2026-11-19T00:57:28Z",
+  "issuesSampled": 30,
+  "issueResponseDays": 133.87,
+  "prsSampled": 30,
+  "prMergeRate": 0.933,
+  "prMedianMergeDays": 0.08,
+  "contributors": 9,
+  "topContributorShare": 0.912
+}

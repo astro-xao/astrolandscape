@@ -1,0 +1,15 @@
+name: SNCosmo
+category: inference
+subcategory: fitting
+source: open
+repo: https://github.com/sncosmo/sncosmo
+homepage: https://sncosmo.readthedocs.io
+license: BSD-3-Clause
+languages: [Python, Cython]
+ascl: "1611.017"
+tags:
+  audience: [research]
+  wavelength: [optical]
+description:
+  en: Supernova cosmology toolkit — spectral time-series models, bandpasses and magnitude systems for light-curve simulation and fitting.
+  zh: 超新星宇宙学工具包，提供光谱时序模型、滤光片通带与星等系统，用于光变曲线模拟与拟合。

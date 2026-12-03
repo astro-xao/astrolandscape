@@ -1,0 +1,14 @@
+name: Starlink Software Collection
+category: core
+subcategory: frameworks
+source: open
+repo: https://github.com/Starlink/starlink
+license: GPL-2.0-or-later
+languages: [Fortran, C]
+platforms: [linux, macos]
+standards: [FITS, WCS]
+tags:
+  audience: [research, observatory]
+description:
+  en: Collection of astronomical data-reduction libraries and applications (KAPPA, GAIA, CCDPACK, SMURF, AST, NDF), used as the JCMT reduction environment.
+  zh: 天文数据处理库与应用程序合集（KAPPA、GAIA、CCDPACK、SMURF、AST、NDF 等），也是 JCMT 的数据处理环境。

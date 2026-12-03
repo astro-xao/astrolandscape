@@ -1,0 +1,21 @@
+{
+  "slug": "pytransit",
+  "repo": "hpparvi/pytransit",
+  "fetchedAt": "2026-12-02T11:00:31.482Z",
+  "stars": 111,
+  "forks": 23,
+  "archived": false,
+  "pushedAt": "2026-11-26T15:17:52Z",
+  "createdAt": "2012-11-24T11:08:39Z",
+  "ownerType": "User",
+  "commits90": 54,
+  "commits365": 133,
+  "lastReleaseAt": "2026-11-26T15:19:52Z",
+  "issuesSampled": 27,
+  "issueResponseDays": 3.17,
+  "prsSampled": 30,
+  "prMergeRate": 0,
+  "prMedianMergeDays": null,
+  "contributors": 3,
+  "topContributorShare": 0.998
+}

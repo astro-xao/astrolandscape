@@ -1,0 +1,21 @@
+{
+  "slug": "yt",
+  "repo": "yt-project/yt",
+  "fetchedAt": "2026-12-03T04:00:42.762Z",
+  "stars": 564,
+  "forks": 331,
+  "archived": false,
+  "pushedAt": "2026-12-02T07:24:50Z",
+  "createdAt": "2017-04-19T18:16:11Z",
+  "ownerType": "Organization",
+  "commits90": 133,
+  "commits365": 450,
+  "lastReleaseAt": "2026-11-05T15:17:08Z",
+  "issuesSampled": 27,
+  "issueResponseDays": 21.6,
+  "prsSampled": 30,
+  "prMergeRate": 0.767,
+  "prMedianMergeDays": 0.53,
+  "contributors": 101,
+  "topContributorShare": 0.31
+}

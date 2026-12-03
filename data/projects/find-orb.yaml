@@ -1,0 +1,15 @@
+name: Find_Orb
+category: ephemeris
+subcategory: orbit-determination
+source: open
+repo: https://github.com/Bill-Gray/find_orb
+homepage: https://www.projectpluto.com/find_orb.htm
+license: GPL-2.0-or-later
+languages: [C++, C]
+platforms: [windows, linux]
+ascl: "2202.016"
+tags:
+  audience: [research, amateur]
+description:
+  en: Orbit determination for asteroids, comets and artificial satellites from astrometric observations, with ephemeris output; desktop app, CLI and online service.
+  zh: 由天体测量观测数据为小行星、彗星和人造卫星定轨并生成星历，提供桌面程序、命令行工具和在线服务。

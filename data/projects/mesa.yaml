@@ -1,0 +1,14 @@
+name: MESA
+category: simulation
+subcategory: stellar-evolution
+source: open
+repo: https://github.com/MESAHub/mesa
+homepage: http://mesastar.org
+license: LGPL-3.0-or-later
+languages: [Fortran]
+ascl: "1010.083"
+tags:
+  audience: [research, education]
+description:
+  en: Modular 1D stellar evolution code for single and binary stars, with microphysics modules and asteroseismology interfaces.
+  zh: 模块化一维恒星演化程序，可计算单星与双星演化，包含微观物理模块并接入星震学工具。

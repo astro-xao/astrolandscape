@@ -1,0 +1,14 @@
+name: pyaneti
+category: inference
+subcategory: fitting
+source: open
+repo: https://github.com/oscaribv/pyaneti
+license: GPL-3.0-only
+languages: [Python, Fortran]
+ascl: "1707.003"
+tags:
+  audience: [research]
+  wavelength: [optical]
+description:
+  en: Joint radial-velocity and transit modeling of multi-planet systems with MCMC, including multiband light curves and Gaussian-process stellar activity.
+  zh: 用 MCMC 联合拟合多行星系统的视向速度与凌星数据，支持多波段光变和高斯过程恒星活动模型。

@@ -1,0 +1,21 @@
+{
+  "slug": "emcee",
+  "repo": "dfm/emcee",
+  "fetchedAt": "2026-12-02T11:00:31.482Z",
+  "stars": 1608,
+  "forks": 450,
+  "archived": false,
+  "pushedAt": "2026-11-16T21:03:16Z",
+  "createdAt": "2011-11-07T16:17:08Z",
+  "ownerType": "User",
+  "commits90": 6,
+  "commits365": 18,
+  "lastReleaseAt": "2024-04-19T09:49:46Z",
+  "issuesSampled": 29,
+  "issueResponseDays": 24.18,
+  "prsSampled": 30,
+  "prMergeRate": 0.6,
+  "prMedianMergeDays": 14.03,
+  "contributors": 69,
+  "topContributorShare": 0.69
+}

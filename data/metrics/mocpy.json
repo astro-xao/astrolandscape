@@ -1,0 +1,21 @@
+{
+  "slug": "mocpy",
+  "repo": "cds-astro/mocpy",
+  "fetchedAt": "2026-12-02T11:00:31.482Z",
+  "stars": 78,
+  "forks": 40,
+  "archived": false,
+  "pushedAt": "2026-11-25T16:40:33Z",
+  "createdAt": "2014-04-04T14:15:20Z",
+  "ownerType": "Organization",
+  "commits90": 19,
+  "commits365": 92,
+  "lastReleaseAt": "2026-10-26T14:21:45Z",
+  "issuesSampled": 13,
+  "issueResponseDays": 6.53,
+  "prsSampled": 30,
+  "prMergeRate": 0.967,
+  "prMedianMergeDays": 0.05,
+  "contributors": 15,
+  "topContributorShare": 0.376
+}

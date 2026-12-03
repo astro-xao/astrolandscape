@@ -1,0 +1,15 @@
+name: GWpy
+category: reduction
+subcategory: gravitational-waves
+source: open
+repo: https://github.com/gwpy/gwpy
+homepage: https://gitlab.com/gwpy/gwpy
+license: GPL-3.0-or-later
+languages: [Python]
+ascl: "1912.016"
+tags:
+  audience: [research]
+  wavelength: [gw]
+description:
+  en: "Reads, processes and plots gravitational-wave detector data: time series, spectra, spectrograms and data-quality segments from LIGO/Virgo."
+  zh: 读取、处理并绘制 LIGO/Virgo 等引力波探测器数据，包括时间序列、频谱、时频图和数据质量时段。

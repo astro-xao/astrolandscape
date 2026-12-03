@@ -1,0 +1,14 @@
+name: REBOUND
+category: simulation
+subcategory: orbital-dynamics
+source: open
+repo: https://github.com/hannorein/rebound
+homepage: https://rebound.hanno-rein.de/
+license: GPL-3.0-or-later
+languages: [C, Python]
+ascl: "1110.016"
+tags:
+  audience: [research]
+description:
+  en: N-body integrator for planetary systems, rings and dust with symplectic (WHFast, MERCURIUS) and high-accuracy (IAS15) schemes; C library with a Python module.
+  zh: 面向行星系统、行星环与尘埃的 N 体积分器，提供 WHFast、MERCURIUS 等辛积分器与高精度 IAS15 积分器；C 库并附 Python 模块。

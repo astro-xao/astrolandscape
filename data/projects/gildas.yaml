@@ -1,0 +1,14 @@
+name: GILDAS
+category: reduction
+subcategory: interferometry
+source: available
+repo: https://git.iram.fr/gildas/gildas
+homepage: https://www.iram.fr/IRAMFR/GILDAS/
+license: LicenseRef-GILDAS
+languages: [Fortran, C++, Python]
+tags:
+  audience: [research, observatory]
+  wavelength: [radio]
+description:
+  en: (Sub-)millimetre radio astronomy software collection for single-dish and interferometer data; used to reduce all IRAM 30m and NOEMA observations.
+  zh: 面向（亚）毫米波射电天文的软件集合，处理单天线与干涉阵数据，IRAM 30 米望远镜与 NOEMA 的观测数据均用它处理。

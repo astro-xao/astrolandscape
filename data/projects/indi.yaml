@@ -1,0 +1,16 @@
+name: INDI Library
+category: observatory
+subcategory: device-protocols
+source: open
+repo: https://github.com/indilib/indi
+homepage: https://www.indilib.org
+license: LGPL-2.0-only AND LGPL-2.1-or-later
+languages: [C++]
+platforms: [linux, macos]
+standards: [INDI]
+tags:
+  audience: [observatory, amateur]
+  wavelength: [optical]
+description:
+  en: Distributed control protocol and driver framework for astronomical instrumentation.
+  zh: 天文仪器的分布式控制协议与驱动框架。

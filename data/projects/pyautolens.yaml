@@ -1,0 +1,15 @@
+name: PyAutoLens
+category: inference
+subcategory: fitting
+source: open
+repo: https://github.com/PyAutoLabs/PyAutoLens
+homepage: https://pyautolens.readthedocs.io/
+license: MIT
+languages: [Python]
+ascl: "1807.003"
+tags:
+  audience: [research]
+  wavelength: [optical]
+description:
+  en: Automated strong gravitational lens modeling of imaging and interferometer data, fitting lens mass and source light with Bayesian inference.
+  zh: 对成像和干涉数据做自动化强引力透镜建模，用贝叶斯推断同时拟合透镜质量分布与源星系光度。

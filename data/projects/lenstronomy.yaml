@@ -1,0 +1,13 @@
+name: lenstronomy
+category: inference
+subcategory: fitting
+source: open
+repo: https://github.com/lenstronomy/lenstronomy
+homepage: https://lenstronomy.readthedocs.io
+license: BSD-3-Clause
+languages: [Python]
+tags:
+  audience: [research]
+description:
+  en: Strong gravitational lens modeling of imaging data, used for time-delay cosmography, dark-matter substructure and galaxy morphology studies.
+  zh: 强引力透镜成像数据建模工具，应用于时间延迟宇宙学、暗物质子结构与星系形态研究。

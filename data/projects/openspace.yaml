@@ -1,0 +1,16 @@
+name: OpenSpace
+category: visualization
+subcategory: planetarium
+source: open
+repo: https://github.com/OpenSpace/OpenSpace
+homepage: http://openspaceproject.com
+license: MIT
+languages: [C++, Lua, GLSL]
+platforms: [windows, linux]
+standards: [SPICE]
+tags:
+  audience: [education, research]
+  wavelength: [multi]
+description:
+  en: Interactive 3D visualization of the known universe — mission, simulation and survey data — for desktops, tiled walls and planetarium domes.
+  zh: 交互式三维可视化整个已知宇宙，可呈现航天任务、模拟与巡天数据，支持桌面、拼接屏和天象厅穹幕。

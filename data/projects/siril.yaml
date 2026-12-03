@@ -1,0 +1,16 @@
+name: Siril
+category: reduction
+subcategory: calibration-stacking
+source: open
+repo: https://gitlab.com/free-astro/siril
+homepage: https://siril.org
+license: GPL-3.0-or-later
+languages: [C, C++]
+platforms: [linux, windows, macos]
+standards: [FITS]
+tags:
+  audience: [amateur]
+  wavelength: [optical]
+description:
+  en: Astronomical image processing for calibration, registration and stacking, plus color calibration, deconvolution, astrometry and light-curve analysis.
+  zh: 天文图像处理软件，提供校准、配准与叠加，以及颜色校准、反卷积、天体测量与光变曲线分析。

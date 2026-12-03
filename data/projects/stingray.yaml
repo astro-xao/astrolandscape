@@ -1,0 +1,15 @@
+name: Stingray
+category: inference
+subcategory: time-series
+source: open
+repo: https://github.com/StingraySoftware/stingray
+homepage: https://stingray.science/stingray
+license: MIT
+languages: [Python]
+ascl: "1608.001"
+tags:
+  audience: [research]
+  wavelength: [high-energy]
+description:
+  en: Spectral-timing analysis of X-ray and other astronomical time series — power and cross spectra, lags and coherence, loading event files from many missions.
+  zh: X 射线等天文时间序列的谱-时变分析，可读取多个卫星任务的事件文件，计算功率谱、互谱、时延与相干性。

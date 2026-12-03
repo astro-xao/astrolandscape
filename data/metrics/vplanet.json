@@ -1,0 +1,21 @@
+{
+  "slug": "vplanet",
+  "repo": "virtualplanetarylaboratory/vplanet",
+  "fetchedAt": "2026-12-03T03:52:37.055Z",
+  "stars": 172,
+  "forks": 60,
+  "archived": false,
+  "pushedAt": "2026-09-10T22:50:33Z",
+  "createdAt": "2018-06-20T17:53:00Z",
+  "ownerType": "Organization",
+  "commits90": 0,
+  "commits365": 22,
+  "lastReleaseAt": "2026-02-20T22:53:09Z",
+  "issuesSampled": 16,
+  "issueResponseDays": 60,
+  "prsSampled": 30,
+  "prMergeRate": 0.8,
+  "prMedianMergeDays": 0.01,
+  "contributors": 20,
+  "topContributorShare": 0.577
+}

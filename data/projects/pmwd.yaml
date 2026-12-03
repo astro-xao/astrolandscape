@@ -1,0 +1,13 @@
+name: pmwd
+category: simulation
+subcategory: n-body-cosmology
+source: open
+repo: https://github.com/eelregit/pmwd
+license: BSD-3-Clause
+languages: [Python]
+ascl: "2412.005"
+tags:
+  audience: [research]
+description:
+  en: Differentiable cosmological particle-mesh forward model in JAX, with a reversible adjoint for memory-efficient gradients on GPUs.
+  zh: 基于 JAX 的可微宇宙学粒子网格（PM）正向模型，利用可逆伴随方法在 GPU 上高效计算梯度。

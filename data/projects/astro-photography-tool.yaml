@@ -1,0 +1,13 @@
+name: Astro Photography Tool
+category: observatory
+subcategory: acquisition-suites
+source: closed
+homepage: https://www.astrophotography.app
+license: Proprietary
+platforms: [windows]
+tags:
+  audience: [amateur]
+  wavelength: [optical]
+description:
+  en: Windows imaging and acquisition software for astrophotography — camera and mount control, sequencing, focusing, plate solving and polar alignment.
+  zh: Windows 平台的天文摄影采集软件，提供相机与赤道仪控制、拍摄序列、对焦、星图解析与极轴校准。

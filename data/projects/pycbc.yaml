@@ -1,0 +1,15 @@
+name: PyCBC
+category: reduction
+subcategory: gravitational-waves
+source: open
+repo: https://github.com/gwastro/pycbc
+homepage: https://pycbc.org/
+license: GPL-3.0-or-later
+languages: [Python, Cython, C++]
+ascl: "1805.030"
+tags:
+  audience: [research]
+  wavelength: [gw]
+description:
+  en: Gravitational-wave data analysis — matched-filter searches for compact-binary coalescences and Bayesian parameter estimation, used in LIGO/Virgo analyses.
+  zh: 引力波数据分析工具包，提供致密双星并合的匹配滤波搜索与贝叶斯参数估计，用于 LIGO/Virgo 数据的核心分析。

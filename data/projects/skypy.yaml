@@ -1,0 +1,14 @@
+name: SkyPy
+category: simulation
+subcategory: image-simulation
+source: open
+repo: https://github.com/skypyproject/skypy
+license: BSD-3-Clause
+languages: [Python]
+ascl: "2109.016"
+tags:
+  audience: [research]
+  wavelength: [optical, infrared]
+description:
+  en: Simulates populations of galaxies and their observed properties (morphology, luminosity, redshift, spectra) for forward-modeling survey data.
+  zh: 模拟星系族群及其观测性质（形态、光度、红移、光谱），用于对巡天数据做前向建模。

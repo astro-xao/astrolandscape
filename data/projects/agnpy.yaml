@@ -1,0 +1,15 @@
+name: agnpy
+category: simulation
+subcategory: radiative-transfer
+source: open
+repo: https://github.com/cosimoNigro/agnpy
+homepage: https://agnpy.readthedocs.io/en/latest/
+license: BSD-3-Clause
+languages: [Python]
+ascl: "2203.019"
+tags:
+  audience: [research]
+  wavelength: [multi, high-energy]
+description:
+  en: Computes photon spectra from leptonic radiative processes in jetted AGN — synchrotron, inverse Compton and γγ absorption — for blazar SED modeling.
+  zh: 计算喷流型活动星系核中轻子辐射过程（同步辐射、逆康普顿散射、γγ 吸收）产生的光子谱，用于耀变体 SED 建模。

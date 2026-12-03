@@ -1,0 +1,16 @@
+name: Cartes du Ciel / SkyChart
+category: visualization
+subcategory: planetarium
+source: open
+repo: https://github.com/pchev/skychart
+homepage: https://www.ap-i.net/skychart/en/start
+license: GPL-2.0-or-later
+languages: [Pascal, C]
+platforms: [linux, windows, macos]
+standards: [ASCOM, INDI, Alpaca]
+tags:
+  audience: [amateur]
+  wavelength: [optical]
+description:
+  en: Sky-chart program drawing stars, nebulae, planets, asteroids and comets from many catalogs for amateur observers, with telescope control.
+  zh: 面向业余观测者的星图软件，基于多种星表绘制恒星、星云、行星、小行星与彗星，并可控制望远镜。

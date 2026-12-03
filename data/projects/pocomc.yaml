@@ -1,0 +1,14 @@
+name: pocoMC
+category: inference
+subcategory: sampling
+source: open
+repo: https://github.com/minaskar/pocomc
+homepage: https://pocomc.readthedocs.io
+license: GPL-3.0-only
+languages: [Python]
+ascl: "2207.018"
+tags:
+  audience: [research]
+description:
+  en: Preconditioned Monte Carlo sampler that uses normalizing flows to speed up posterior and evidence estimation for expensive astrophysical models.
+  zh: 借助归一化流做预条件的蒙特卡洛采样器，加速计算昂贵天体物理模型的后验与证据。

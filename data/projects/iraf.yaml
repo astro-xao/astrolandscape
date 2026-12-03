@@ -1,0 +1,17 @@
+name: IRAF
+category: reduction
+subcategory: calibration-stacking
+source: open
+repo: https://github.com/iraf-community/iraf
+homepage: https://iraf-community.github.io
+license: HPND
+languages: [C, Fortran]
+platforms: [linux, macos]
+standards: [FITS]
+ascl: "9911.002"
+tags:
+  audience: [research, observatory]
+  wavelength: [optical]
+description:
+  en: Community-maintained release of the classic image reduction and analysis environment for CCD imaging and spectroscopy, originally from NOAO.
+  zh: 经典图像处理与分析环境 IRAF 的社区维护版，覆盖 CCD 成像与光谱的数据处理，源自 NOAO。

@@ -1,0 +1,52 @@
+- key: url:heasarc.gsfc.nasa.gov/lheasoft
+  note: NASA HEASARC multi-mission X-ray/gamma-ray analysis suite (FTOOLS, XSPEC
+    spectral fitting, XRONOS timing, XIMAGE, mission pipelines). Event-list
+    based high-energy analysis has no subcategory; propose reduction/high-energy
+    (X-ray & Gamma-ray Analysis)
+  date: 2026-12-02
+  resolved: "taxonomy v2.1 (2026-12-02): added reduction/high-energy,
+    reduction/gravitational-waves, simulation/relativity"
+- key: url:cxc.cfa.harvard.edu/ciao
+  note: "Chandra X-ray data analysis suite (event filtering, response generation,
+    Sherpa fitting); GPL-3.0-or-later. Same gap as HEASoft: propose
+    reduction/high-energy"
+  date: 2026-12-02
+  resolved: "taxonomy v2.1 (2026-12-02): added reduction/high-energy,
+    reduction/gravitational-waves, simulation/relativity"
+- key: github:gammapy/gammapy
+  note: "Gamma-ray astronomy analysis library, core of CTAO science tools (event
+    lists, IRFs, likelihood fitting); BSD-3-Clause. Same gap: propose
+    reduction/high-energy"
+  date: 2026-12-02
+  resolved: "taxonomy v2.1 (2026-12-02): added reduction/high-energy,
+    reduction/gravitational-waves, simulation/relativity"
+- key: github:gwastro/pycbc
+  note: "Gravitational-wave data analysis: compact-binary matched-filter searches
+    and Bayesian parameter estimation for LIGO/Virgo. No GW subcategory; propose
+    reduction/gravitational-waves (GW Data Analysis)"
+  date: 2026-12-02
+  resolved: "taxonomy v2.1 (2026-12-02): added reduction/high-energy,
+    reduction/gravitational-waves, simulation/relativity"
+- key: github:einsteinpy/einsteinpy
+  note: "General-relativity toolkit: symbolic metric/curvature tensors (SymPy) and
+    numerical geodesics in black-hole spacetimes. orbital-dynamics is Newtonian
+    celestial mechanics; propose simulation/relativity (GR & Relativistic
+    Astrophysics) or accept into orbital-dynamics if broadened"
+  date: 2026-12-02
+  resolved: "taxonomy v2.1 (2026-12-02): added reduction/high-energy,
+    reduction/gravitational-waves, simulation/relativity"
+- key: github:henrysky/astronn
+  note: "Keras/TensorFlow deep-learning toolkit for astronomy: Bayesian NNs for
+    stellar-parameter regression from APOGEE/Gaia spectra, Galaxy10 dataset. Not
+    classification/detection; propose ai-ml/toolkits (ML frameworks & parameter
+    regression)"
+  date: 2026-12-02
+  resolved: "taxonomy v2.2 (2026-12-02): added ai-ml/toolkits, observatory/planning"
+- key: github:galsim-developers/galsim
+  note: "Modular galaxy/star image simulation toolkit (PSFs, shear, noise;
+    weak-lensing surveys LSST/DES/Euclid/Roman). Synthetic image/instrument
+    simulation has no home: not hydro, not radiative transfer, not a pipeline;
+    propose simulation/image-simulation (Synthetic Images & Instrument
+    Simulation)"
+  date: 2026-12-02
+  resolved: "taxonomy v2.3 (2026-12-02): added simulation/image-simulation"

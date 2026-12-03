@@ -1,0 +1,14 @@
+name: feets
+category: inference
+subcategory: time-series
+source: open
+repo: https://github.com/quatrope/feets
+license: MIT
+languages: [Python]
+ascl: "1806.001"
+tags:
+  audience: [research]
+  wavelength: [optical]
+description:
+  en: Extracts a standard set of light-curve features (periods, amplitudes, variability indices) for variable-star classification and ML.
+  zh: 从光变曲线中提取周期、振幅、变化指数等标准特征，供变星分类和机器学习使用。

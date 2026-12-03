@@ -1,0 +1,21 @@
+{
+  "slug": "starlink",
+  "repo": "starlink/starlink",
+  "fetchedAt": "2026-12-02T11:00:31.482Z",
+  "stars": 214,
+  "forks": 73,
+  "archived": false,
+  "pushedAt": "2026-11-21T02:24:32Z",
+  "createdAt": "2012-07-24T18:15:25Z",
+  "ownerType": "Organization",
+  "commits90": 3,
+  "commits365": 20,
+  "lastReleaseAt": "2022-03-01T15:09:43Z",
+  "issuesSampled": 20,
+  "issueResponseDays": 0.46,
+  "prsSampled": 16,
+  "prMergeRate": 0.563,
+  "prMedianMergeDays": 0.58,
+  "contributors": 30,
+  "topContributorShare": 0.298
+}

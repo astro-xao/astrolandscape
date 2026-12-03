@@ -1,0 +1,16 @@
+name: Sherpa
+category: reduction
+subcategory: high-energy
+source: open
+repo: https://github.com/sherpa/sherpa
+homepage: https://sherpa.readthedocs.io
+license: GPL-3.0-or-later
+languages: [Python, C++]
+standards: [FITS]
+ascl: "1107.005"
+tags:
+  audience: [research]
+  wavelength: [high-energy]
+description:
+  en: Modeling and fitting application from the Chandra X-ray Center, forward-folding models through instrument responses for 1D–2D X-ray data.
+  zh: Chandra X 射线中心的建模与拟合工具，可经仪器响应前向折叠模型，拟合一维到二维 X 射线数据。

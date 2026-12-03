@@ -1,0 +1,15 @@
+name: The Exo-Striker
+category: inference
+subcategory: fitting
+source: open
+repo: https://github.com/3fon3fonov/exostriker
+license: MIT
+languages: [Python]
+platforms: [linux, macos, windows]
+ascl: "1906.004"
+tags:
+  audience: [research]
+  wavelength: [optical]
+description:
+  en: GUI tool for fitting radial-velocity and transit data of multi-planet systems, with N-body dynamics, stability checks and Gaussian-process noise models.
+  zh: 带图形界面的系外行星分析工具，联合拟合多行星系统的视向速度与凌星数据，支持 N 体动力学、稳定性检验和高斯过程噪声模型。

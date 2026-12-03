@@ -1,0 +1,15 @@
+name: astroquery
+category: data-access
+subcategory: archive-clients
+source: open
+repo: https://github.com/astropy/astroquery
+homepage: https://astroquery.readthedocs.io
+license: BSD-3-Clause
+languages: [Python]
+ascl: "1708.004"
+tags:
+  audience: [research]
+  wavelength: [multi]
+description:
+  en: Python clients for dozens of online astronomical archives and services (SIMBAD, VizieR, MAST, ESA, ALMA…), one sub-package per service, returning Astropy tables.
+  zh: Astropy 附属包，为 SIMBAD、VizieR、MAST、ESA、ALMA 等数十个在线天文档案与服务提供 Python 查询接口，每个服务一个子包，结果以 Astropy 表格返回。

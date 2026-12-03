@@ -1,0 +1,13 @@
+name: VPLanet
+category: simulation
+subcategory: orbital-dynamics
+source: open
+repo: https://github.com/VirtualPlanetaryLaboratory/vplanet
+license: MIT
+languages: [C, Python]
+ascl: "1811.017"
+tags:
+  audience: [research]
+description:
+  en: Couples orbital, tidal, rotational, interior and atmospheric models to simulate the long-term evolution of planetary systems and habitability.
+  zh: 耦合轨道、潮汐、自转、内部结构与大气模块，模拟行星系统的长期演化与宜居性。

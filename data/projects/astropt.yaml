@@ -1,0 +1,14 @@
+name: AstroPT
+category: ai-ml
+subcategory: foundation-models
+source: open
+repo: https://github.com/Smith42/astroPT
+license: AGPL-3.0-or-later
+languages: [Python]
+ascl: "2504.023"
+tags:
+  audience: [research]
+  wavelength: [optical]
+description:
+  en: Autoregressive transformer foundation model pretrained on galaxy images and spectra, whose embeddings serve downstream regression and classification.
+  zh: 在星系图像与光谱上预训练的自回归 Transformer 基础模型，其嵌入可用于下游回归和分类任务。

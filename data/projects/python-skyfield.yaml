@@ -1,0 +1,14 @@
+name: Skyfield
+category: ephemeris
+subcategory: ephemerides
+source: open
+repo: https://github.com/skyfielders/python-skyfield
+homepage: https://rhodesmill.org/skyfield/
+license: MIT
+languages: [Python]
+ascl: "1907.024"
+tags:
+  audience: [research, amateur]
+description:
+  en: Pure-Python computation of research-grade positions of planets and Earth satellites from JPL ephemeris files, with NumPy as its only binary dependency.
+  zh: 纯 Python 实现，基于 JPL 星历文件高精度计算行星与人造卫星的位置，唯一的二进制依赖是 NumPy。

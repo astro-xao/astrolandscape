@@ -1,0 +1,15 @@
+name: CASA
+category: reduction
+subcategory: interferometry
+source: open
+repo: https://open-bitbucket.nrao.edu/projects/CASA/repos/casa6
+homepage: https://casa.nrao.edu
+license: GPL-2.0-or-later AND LGPL-2.0-or-later
+languages: [C++, Python]
+platforms: [linux, macos]
+tags:
+  audience: [research, observatory]
+  wavelength: [radio]
+description:
+  en: Calibration, imaging and analysis package for radio interferometer and single-dish data; the primary processing software for ALMA and the VLA.
+  zh: 射电干涉阵与单天线数据的校准、成像与分析软件包，是 ALMA 和 VLA 的主要数据处理软件。

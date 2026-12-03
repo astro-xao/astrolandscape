@@ -1,0 +1,21 @@
+{
+  "slug": "mesa",
+  "repo": "mesahub/mesa",
+  "fetchedAt": "2026-12-02T11:00:31.482Z",
+  "stars": 267,
+  "forks": 88,
+  "archived": false,
+  "pushedAt": "2026-12-01T21:17:41Z",
+  "createdAt": "2020-01-13T16:24:25Z",
+  "ownerType": "Organization",
+  "commits90": 74,
+  "commits365": 342,
+  "lastReleaseAt": "2026-04-21T11:51:58Z",
+  "issuesSampled": 17,
+  "issueResponseDays": 1.49,
+  "prsSampled": 30,
+  "prMergeRate": 0.767,
+  "prMedianMergeDays": 5.06,
+  "contributors": 39,
+  "topContributorShare": 0.242
+}

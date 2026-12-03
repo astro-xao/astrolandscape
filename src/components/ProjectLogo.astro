@@ -1,0 +1,52 @@
+---
+/** Official logo on a small plate, or a text tile with the project's monogram. */
+import { monogram } from '../lib/monogram';
+
+interface Props {
+  name: string;
+  logo: string | null;
+  /** plate edge in px */
+  size?: number;
+}
+const { name, logo, size = 48 } = Astro.props;
+const mono = monogram(name);
+const fs = mono.length <= 2 ? 0.42 : mono.length <= 3 ? 0.34 : 0.26;
+---
+<span class:list={['plate', { text: !logo }]} style={`--s:${size}px;--fs:${(size * fs).toFixed(1)}px`} aria-hidden="true">
+  {logo ? <img src={logo} alt="" loading="lazy" decoding="async" width={size} height={size} /> : <span>{mono}</span>}
+</span>
+
+<style>
+  .plate {
+    display: grid;
+    place-items: center;
+    width: var(--s);
+    height: var(--s);
+    flex: none;
+    border-radius: 4px;
+    background: var(--plate);
+    border: 1px solid var(--grid);
+    overflow: hidden;
+  }
+  img {
+    width: 84%;
+    height: 84%;
+    object-fit: contain;
+  }
+  .text {
+    background: var(--paper-2);
+  }
+  .text span {
+    font-family: var(--ui);
+    font-weight: 600;
+    font-size: var(--fs);
+    line-height: 1;
+    letter-spacing: 0.01em;
+    color: var(--ink-2);
+  }
+  /* Night vision: render logos as red monochrome so nothing on screen is white or blue. */
+  :global([data-theme='night']) img {
+    filter: grayscale(1) contrast(1.15);
+    mix-blend-mode: multiply;
+  }
+</style>

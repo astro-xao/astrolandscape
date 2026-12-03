@@ -1,0 +1,14 @@
+name: Corrfunc
+category: simulation
+subcategory: n-body-cosmology
+source: open
+repo: https://github.com/manodeep/Corrfunc
+homepage: https://corrfunc.readthedocs.io
+license: MIT
+languages: [C, Python]
+ascl: "1703.003"
+tags:
+  audience: [research]
+description:
+  en: SIMD/OpenMP pair counting for galaxy correlation functions and clustering statistics, on simulation boxes and observed RA/Dec/redshift catalogs.
+  zh: 基于 SIMD/OpenMP 的快速配对计数，用于计算星系相关函数与成团统计量，适用于模拟盒子和观测星表（赤经/赤纬/红移）。

@@ -1,0 +1,13 @@
+name: yt
+category: visualization
+subcategory: data-viz
+source: open
+repo: https://github.com/yt-project/yt
+homepage: http://yt-project.org
+license: BSD-3-Clause
+languages: [Python, Cython]
+tags:
+  audience: [research]
+description:
+  en: "Analysis and visualization of volumetric simulation data from AMR, SPH and particle codes: slices, projections, profiles, halo finding and volume rendering."
+  zh: 分析并可视化 AMR、SPH 和粒子模拟输出的体数据，提供切片、投影、剖面、晕查找和体渲染。

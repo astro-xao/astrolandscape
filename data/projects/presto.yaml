@@ -1,0 +1,16 @@
+name: PRESTO
+category: inference
+subcategory: time-series
+source: open
+repo: https://github.com/scottransom/presto
+homepage: http://www.cv.nrao.edu/~sransom/presto/
+license: GPL-2.0-or-later
+languages: [C, Python]
+platforms: [linux, macos]
+ascl: "1107.017"
+tags:
+  audience: [research]
+  wavelength: [radio, high-energy]
+description:
+  en: "Pulsar search and analysis suite: RFI masking, dedispersion, Fourier and acceleration searches, single-pulse detection and folding of radio and X-ray data."
+  zh: 脉冲星搜寻与分析套件：RFI 屏蔽、消色散、傅里叶与加速度搜索、单脉冲检测和折叠，适用于射电与 X 射线数据。

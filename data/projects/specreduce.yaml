@@ -1,0 +1,14 @@
+name: specreduce
+category: reduction
+subcategory: spectroscopy
+source: open
+repo: https://github.com/astropy/specreduce
+homepage: https://specreduce.readthedocs.io
+license: BSD-3-Clause
+languages: [Python]
+tags:
+  audience: [research, observatory]
+  wavelength: [optical, infrared]
+description:
+  en: "Astropy-coordinated toolkit for reducing long-slit spectra: tracing, background subtraction, extraction and wavelength calibration for optical/NIR instruments."
+  zh: Astropy 协调包，用于长缝光谱归算：谱迹追踪、背景扣除、抽谱和波长定标，面向光学/近红外仪器。

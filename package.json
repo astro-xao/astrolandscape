@@ -1,0 +1,40 @@
+{
+  "name": "astrolandscape",
+  "private": true,
+  "type": "module",
+  "description": "AstroLandscape — Mapping the Astronomy Software Ecosystem",
+  "license": "MIT",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro sync && astro build",
+    "deploy": "npm run check && wrangler pages deploy --branch main",
+    "seed": "tsx scripts/seed/run.ts",
+    "curate": "tsx scripts/curate.ts",
+    "metrics": "tsx scripts/metrics/fetch.ts",
+    "test": "node --import tsx --test src/lib/*.test.ts packages/search/src/*.test.ts",
+    "logos": "tsx scripts/logos/fetch.ts",
+    "logos:candidates": "tsx scripts/logos/candidates.ts"
+  },
+  "dependencies": {
+    "@fontsource/barlow-semi-condensed": "^5.3.0",
+    "@fontsource/spectral": "^5.3.0",
+    "astro": "^7.4.14",
+    "minisearch": "^7.2.0",
+    "spdx-exceptions": "^2.5.0",
+    "spdx-license-ids": "^3.0.24"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6",
+    "tsx": "^4.23.15",
+    "wrangler": "^4.170.0",
+    "yaml": "^2.9.1"
+  }
+}

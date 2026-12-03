@@ -1,0 +1,17 @@
+name: Astropy
+category: core
+subcategory: frameworks
+source: open
+repo: https://github.com/astropy/astropy
+homepage: https://www.astropy.org
+license: BSD-3-Clause
+languages: [Python]
+platforms: [linux, macos, windows]
+standards: [FITS, IVOA]
+ascl: "1304.002"
+tags:
+  audience: [research, observatory]
+  wavelength: [multi]
+description:
+  en: Community-developed core Python package for astronomy — units, coordinates, time, FITS I/O, tables and modeling.
+  zh: 社区共建的 Python 天文核心库：单位、坐标、时间、FITS 读写、表格与建模。

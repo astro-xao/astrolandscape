@@ -1,0 +1,21 @@
+{
+  "slug": "sextractor",
+  "repo": "astromatic/sextractor",
+  "fetchedAt": "2026-12-02T11:00:31.482Z",
+  "stars": 182,
+  "forks": 54,
+  "archived": false,
+  "pushedAt": "2026-09-30T10:53:47Z",
+  "createdAt": "2017-06-06T10:58:02Z",
+  "ownerType": "Organization",
+  "commits90": 1,
+  "commits365": 3,
+  "lastReleaseAt": "2026-09-30T10:53:47Z",
+  "issuesSampled": 30,
+  "issueResponseDays": 9.42,
+  "prsSampled": 28,
+  "prMergeRate": 0.821,
+  "prMedianMergeDays": 0,
+  "contributors": 7,
+  "topContributorShare": 0.95
+}

@@ -1,0 +1,50 @@
+# Key software that automated sources miss: closed-source products, open-source projects
+# hosted outside GitHub, and core GitHub repos the sources don't link (ASCL often points at
+# a homepage instead of the repo). `url` is the repo when there is one, else the homepage.
+# Always shortlisted; GitHub entries are still checked for existence (repo-not-found).
+
+# --- core GitHub repos missed by ASCL / topics / awesome lists (verified 2026-12-02) ---
+- { name: PHD2, source: open, url: "https://github.com/OpenPHDGuiding/phd2" }
+- { name: ASCOM Platform, source: open, url: "https://github.com/ASCOMInitiative/ASCOMPlatform" }
+- { name: SExtractor, source: open, url: "https://github.com/astromatic/sextractor" }
+- { name: SEP, source: open, url: "https://github.com/sep-developers/sep" }
+- { name: emcee, source: open, url: "https://github.com/dfm/emcee" }
+- { name: CFITSIO, source: open, url: "https://github.com/HEASARC/cfitsio" }
+- { name: fitsio, source: open, url: "https://github.com/esheldon/fitsio" }
+- { name: ERFA, source: open, url: "https://github.com/liberfa/erfa" }
+- { name: Cartes du Ciel / SkyChart, source: open, url: "https://github.com/pchev/skychart" }
+- { name: lenstronomy, source: open, url: "https://github.com/lenstronomy/lenstronomy" }
+- { name: casacore, source: open, url: "https://github.com/casacore/casacore" }
+- { name: Enzo, source: open, url: "https://github.com/enzo-project/enzo-dev" }
+- { name: Athena++, source: open, url: "https://github.com/PrincetonUniversity/athena" }
+- { name: SAOImage DS9, source: open, url: "https://github.com/SAOImageDS9/SAOImageDS9" }
+- { name: Aladin Lite, source: open, url: "https://github.com/cds-astro/aladin-lite" }
+- { name: TOPCAT, source: open, url: "https://www.star.bris.ac.uk/~mbt/topcat/" }
+- { name: CASA, source: open, url: "https://casa.nrao.edu" }
+- { name: STPSF, source: open, url: "https://github.com/spacetelescope/stpsf" }  # WebbPSF's successor
+- { name: PINT, source: open, url: "https://github.com/nanograv/PINT" }
+- { name: TEMPO2, source: open, url: "https://bitbucket.org/psrsoft/tempo2" }
+
+# --- closed source (listed, never scored) ---
+- { name: PixInsight, source: closed, url: "https://pixinsight.com" }
+- { name: MaxIm DL, source: closed, url: "https://diffractionlimited.com/product/maxim-dl/" }
+- { name: TheSky, source: closed, url: "https://www.bisque.com" }
+- { name: SkySafari, source: closed, url: "https://skysafariastronomy.com" }
+- { name: Starry Night, source: closed, url: "https://starrynight.com" }
+- { name: SharpCap, source: closed, url: "https://www.sharpcap.co.uk" }
+- { name: Sequence Generator Pro, source: closed, url: "https://www.mainsequencesoftware.com" }
+- { name: Astro Photography Tool, source: closed, url: "https://www.astrophotography.app" }
+- { name: Voyager, source: closed, url: "https://software.starkeeper.it" }
+
+# --- source published, not on GitHub (open = OSI license, available = source under a non-open license) ---
+- { name: N.I.N.A., source: open, url: "https://github.com/isbeorn/nina", homepage: "https://nighttime-imaging.eu" }
+- { name: Siril, source: open, url: "https://gitlab.com/free-astro/siril", homepage: "https://siril.org" }
+- { name: KStars, source: open, url: "https://invent.kde.org/education/kstars", homepage: "https://kstars.kde.org" }
+- { name: ASTAP, source: open, url: "https://sourceforge.net/projects/astap-program/", homepage: "https://www.hnsky.org/astap.htm" }
+- { name: SPICE Toolkit, source: available, url: "https://naif.jpl.nasa.gov/naif/toolkit.html" }
+- { name: SOFA, source: open, url: "https://www.iausofa.org" }
+- { name: WCSLIB, source: open, url: "https://www.atnf.csiro.au/computing/software/wcs/" }
+- { name: CALCEPH, source: open, url: "https://www.imcce.fr/inpop/calceph" }
+- { name: HEASoft, source: open, url: "https://heasarc.gsfc.nasa.gov/lheasoft/" }
+- { name: CIAO, source: open, url: "https://cxc.cfa.harvard.edu/ciao/" }
+- { name: GILDAS, source: open, url: "https://www.iram.fr/IRAMFR/GILDAS/" }

@@ -1,0 +1,21 @@
+{
+  "slug": "ascom-platform",
+  "repo": "ascominitiative/ascomplatform",
+  "fetchedAt": "2026-12-02T11:00:31.482Z",
+  "stars": 136,
+  "forks": 36,
+  "archived": false,
+  "pushedAt": "2026-11-18T13:29:00Z",
+  "createdAt": "2018-04-30T11:44:26Z",
+  "ownerType": "Organization",
+  "commits90": 0,
+  "commits365": 121,
+  "lastReleaseAt": "2026-02-18T09:47:49Z",
+  "issuesSampled": 29,
+  "issueResponseDays": 0.8,
+  "prsSampled": 8,
+  "prMergeRate": 0.75,
+  "prMedianMergeDays": 1.03,
+  "contributors": 7,
+  "topContributorShare": 0.948
+}

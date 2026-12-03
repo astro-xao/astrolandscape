@@ -1,0 +1,21 @@
+{
+  "slug": "jwst",
+  "repo": "spacetelescope/jwst",
+  "fetchedAt": "2026-12-03T03:52:37.055Z",
+  "stars": 670,
+  "forks": 192,
+  "archived": false,
+  "pushedAt": "2026-12-02T20:08:22Z",
+  "createdAt": "2016-06-06T18:34:23Z",
+  "ownerType": "Organization",
+  "commits90": 119,
+  "commits365": 536,
+  "lastReleaseAt": "2026-07-14T20:58:09Z",
+  "issuesSampled": 24,
+  "issueResponseDays": 60,
+  "prsSampled": 30,
+  "prMergeRate": 0.833,
+  "prMedianMergeDays": 6.04,
+  "contributors": 71,
+  "topContributorShare": 0.117
+}

@@ -1,0 +1,13 @@
+name: astro-rust
+category: ephemeris
+subcategory: ephemerides
+source: open
+repo: https://github.com/sauravsc/astro-rust
+homepage: https://sauravsc.github.io/astro-rust/
+license: MIT
+languages: [Rust]
+tags:
+  audience: [amateur, research]
+description:
+  en: "Pure-Rust implementation of Meeus’ Astronomical Algorithms: positions of the Sun, Moon and planets, rise/set, phases, eclipses and time scales."
+  zh: 用纯 Rust 实现 Meeus《天文算法》：日月行星位置、出没、月相、交食与时间尺度换算。

@@ -1,0 +1,152 @@
+---
+import Layout from '../Layout.astro';
+import ProjectRow from '../ProjectRow.astro';
+import { loadLandscape, type CategoryView, type Lang } from '../../lib/data';
+import { prefix, t } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+  cat: CategoryView;
+}
+const { lang, cat } = Astro.props;
+const s = t(lang);
+const { categories, projects } = await loadLandscape();
+const groups = cat.subcategories
+  .map((sc) => ({ ...sc, items: projects.filter((p) => p.category === cat.id && p.subcategory === sc.id) }))
+  .filter((g) => g.items.length);
+const total = groups.reduce((n, g) => n + g.items.length, 0);
+---
+<Layout lang={lang} title={cat.name[lang]} description={cat.description[lang]}>
+  <div class="wrap page">
+    <p class="crumbs ui"><a href={`${prefix(lang)}/`}>{s.allProjects}</a></p>
+    <header class="head">
+      <h1>{cat.name[lang]}</h1>
+      <p class="lede">{cat.description[lang]}</p>
+      <p class="ui n">{s.projectsCount(total)}</p>
+    </header>
+
+    <div class="cols">
+      <nav class="toc ui" aria-label={cat.name[lang]}>
+        <ul>
+          {groups.map((g) => <li><a href={`#${g.id}`}>{g.name[lang]}</a> <span>{g.items.length}</span></li>)}
+        </ul>
+      </nav>
+      <div>
+        {groups.map((g) => (
+          <section id={g.id} class="group">
+            <h2>{g.name[lang]}</h2>
+            <ol class="list">
+              {g.items.map((p) => <ProjectRow p={p} lang={lang} categories={categories} compact />)}
+            </ol>
+          </section>
+        ))}
+      </div>
+      <nav class="browse ui" aria-labelledby="h-browse">
+        <h2 id="h-browse">{s.browseCategories}</h2>
+        <ul>
+          {categories.filter((c) => c.id !== cat.id).map((c) => <li><a href={`${prefix(lang)}/c/${c.id}/`}>{c.name[lang]}</a></li>)}
+        </ul>
+      </nav>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .page {
+    padding-top: 1.5rem;
+  }
+  .crumbs {
+    font-size: var(--step--1);
+    margin: 0;
+  }
+  .crumbs a {
+    color: var(--ink-2);
+  }
+  .head {
+    margin: 1.5rem 0 2.5rem;
+    max-width: 46rem;
+  }
+  h1 {
+    font-size: var(--step-3);
+    font-weight: 400;
+    line-height: 1.05;
+  }
+  .lede {
+    font-size: var(--step-1);
+    line-height: 1.5;
+    margin: 0.8rem 0 0.4rem;
+  }
+  .n {
+    color: var(--ink-2);
+    margin: 0;
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+  .toc {
+    position: sticky;
+    top: 1rem;
+    align-self: start;
+    font-size: var(--step--1);
+  }
+  .browse {
+    grid-column: 2;
+    font-size: var(--step--1);
+  }
+  .browse h2 {
+    font-size: var(--step-0);
+    margin-bottom: 0.5rem;
+  }
+  .browse ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    columns: 2 14rem;
+  }
+  .browse li {
+    padding: 0.2rem 0;
+  }
+  .toc ul {
+    list-style: none;
+    margin: 0 0 2rem;
+    padding: 0;
+  }
+  .toc li {
+    padding: 0.2rem 0;
+  }
+  .toc span {
+    color: var(--ink-2);
+  }
+  .group {
+    margin-bottom: 2.5rem;
+    scroll-margin-top: 1rem;
+  }
+  .group h2 {
+    font-size: var(--step-2);
+    font-weight: 400;
+    font-style: italic;
+    margin-bottom: 0.5rem;
+  }
+  :global(:lang(zh)) .group h2 {
+    font-style: normal;
+  }
+  .list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-bottom: 1px solid var(--grid);
+  }
+  @media (max-width: 52rem) {
+    .cols {
+      grid-template-columns: 1fr;
+    }
+    .toc {
+      position: static;
+    }
+    .browse {
+      grid-column: auto;
+    }
+  }
+</style>

@@ -1,0 +1,14 @@
+name: EinsteinPy
+category: simulation
+subcategory: relativity
+source: open
+repo: https://github.com/einsteinpy/einsteinpy
+homepage: https://einsteinpy.com
+license: MIT
+languages: [Python]
+ascl: "2012.026"
+tags:
+  audience: [research, education]
+description:
+  en: General-relativity toolkit — symbolic metric and curvature tensors built on SymPy, plus numerical geodesics and visualization in black-hole spacetimes.
+  zh: 广义相对论工具包，基于 SymPy 进行度规与曲率张量的符号计算，并可数值求解与可视化黑洞时空中的测地线。

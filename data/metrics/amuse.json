@@ -1,0 +1,21 @@
+{
+  "slug": "amuse",
+  "repo": "amusecode/amuse",
+  "fetchedAt": "2026-12-03T03:52:37.055Z",
+  "stars": 190,
+  "forks": 120,
+  "archived": false,
+  "pushedAt": "2026-12-01T15:38:50Z",
+  "createdAt": "2014-04-07T12:35:07Z",
+  "ownerType": "Organization",
+  "commits90": 25,
+  "commits365": 391,
+  "lastReleaseAt": "2026-03-19T14:55:22Z",
+  "issuesSampled": 7,
+  "issueResponseDays": 23.01,
+  "prsSampled": 30,
+  "prMergeRate": 0.633,
+  "prMedianMergeDays": 3.13,
+  "contributors": 45,
+  "topContributorShare": 0.351
+}

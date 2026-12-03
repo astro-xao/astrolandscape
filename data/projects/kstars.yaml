@@ -1,0 +1,16 @@
+name: KStars
+category: visualization
+subcategory: planetarium
+source: open
+repo: https://invent.kde.org/education/kstars
+homepage: https://kstars.kde.org
+license: GPL-2.0-or-later
+languages: [C++]
+platforms: [linux, windows, macos]
+standards: [INDI]
+tags:
+  audience: [amateur, education]
+  wavelength: [optical]
+description:
+  en: Desktop planetarium with observation planning tools, bundling the Ekos astrophotography suite to control INDI devices, guide, focus and sequence.
+  zh: 桌面天象仪，附带观测规划工具，并内置 Ekos 天文摄影套件，可控制 INDI 设备并完成导星、对焦与拍摄序列。

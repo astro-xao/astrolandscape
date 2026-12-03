@@ -1,0 +1,284 @@
+---
+import Layout from '../Layout.astro';
+import HealthDot from '../HealthDot.astro';
+import ProjectLogo from '../ProjectLogo.astro';
+import { loadLandscape, type Lang, type ProjectView } from '../../lib/data';
+import { WEIGHTS, type Dimension } from '../../lib/score';
+import { formatDate, prefix, t } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+  p: ProjectView;
+}
+const { lang, p } = Astro.props;
+const s = t(lang);
+const { categories, projects } = await loadLandscape();
+const cat = categories.find((c) => c.id === p.category)!;
+const sub = cat.subcategories.find((x) => x.id === p.subcategory)!;
+const siblings = projects.filter((x) => x.subcategory === p.subcategory && x.category === p.category && x.slug !== p.slug);
+const dims = (Object.keys(WEIGHTS) as Dimension[]).filter((d) => p.dimensions[d] !== undefined);
+const notScoredWhy = p.source === 'closed' ? s.notScoredWhy.closed : s.notScoredWhy.noRepo;
+const m = p.metrics;
+const pct = (x: number) => `${Math.round(x * 100)}%`;
+---
+<Layout lang={lang} title={p.name} description={p.description[lang]}>
+  <article class="wrap project">
+    <p class="crumbs ui">
+      <a href={`${prefix(lang)}/`}>{s.allProjects}</a> /
+      <a href={`${prefix(lang)}/c/${cat.id}/`}>{cat.name[lang]}</a> / {sub.name[lang]}
+    </p>
+
+    <header class="head">
+      <div class="title">
+        <ProjectLogo name={p.name} logo={p.logo} size={64} />
+        <h1>{p.name}</h1>
+      </div>
+      <p class="lede">{p.description[lang]}</p>
+      <p class="links ui">
+        {p.repo && <a href={p.repo}>{s.repository}</a>}
+        {p.homepage && <a href={p.homepage}>{s.homepage}</a>}
+        {p.ascl && <a href={`https://ascl.net/${p.ascl}`}>{s.ascl} {p.ascl}</a>}
+      </p>
+    </header>
+
+    <div class="cols">
+      <section class="health" aria-labelledby="h-health">
+        <h2 id="h-health">{s.healthTitle}</h2>
+        {p.health === null ? (
+          <div class="total">
+            <HealthDot health={null} size={44} label={s.notScored} />
+            <p><strong>{s.notScored}.</strong> {notScoredWhy}</p>
+          </div>
+        ) : (
+          <>
+            <div class="total">
+              <HealthDot health={p.health} size={44} label={`${s.health} ${p.health}`} />
+              <span class="big ui">{p.health}</span>
+              {p.flags.length > 0 && <p class="flags">{p.flags.map((f) => s.flags[f]).join('. ')}.</p>}
+            </div>
+            <dl class="dims">
+              {dims.map((d) => (
+                <div class="dim">
+                  <dt>{s.dimension[d]} <span class="w ui">{Math.round(WEIGHTS[d] * 100)}%</span></dt>
+                  <dd>
+                    <span class="bar" aria-hidden="true"><span style={`width:${p.dimensions[d]}%`} /></span>
+                    <span class="v ui">{p.dimensions[d]}</span>
+                    <p class="help">{s.dimensionHelp[d]}</p>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </>
+        )}
+        {m && (
+          <dl class="metrics ui">
+            <div><dt>{s.stars}</dt><dd>{m.stars.toLocaleString(lang)}</dd></div>
+            <div><dt>{s.commits90}</dt><dd>{m.commits90}</dd></div>
+            {m.contributors !== null && <div><dt>{s.contributors}</dt><dd>{m.contributors}</dd></div>}
+            <div><dt>{s.lastRelease}</dt><dd>{formatDate(m.lastReleaseAt, lang)}</dd></div>
+            <div><dt>{s.lastPush}</dt><dd>{formatDate(m.pushedAt, lang)}</dd></div>
+            {m.issueResponseDays !== null && <div><dt>{s.issueResponse}</dt><dd>{s.days(m.issueResponseDays)}</dd></div>}
+            {m.prMergeRate !== null && <div><dt>{s.mergeRate}</dt><dd>{pct(m.prMergeRate)}</dd></div>}
+          </dl>
+        )}
+        {m && <p class="measured ui">{s.measured} {formatDate(m.fetchedAt, lang)}</p>}
+      </section>
+
+      <section class="facts" aria-labelledby="h-facts">
+        <h2 id="h-facts">{s.facts}</h2>
+        <dl>
+          <dt>{s.source}</dt><dd>{s.sourceLabel[p.source]}</dd>
+          <dt>{s.license}</dt><dd>{p.license}</dd>
+          {p.languages.length > 0 && <><dt>{s.languages}</dt><dd>{p.languages.join(', ')}</dd></>}
+          {p.platforms.length > 0 && <><dt>{s.platforms}</dt><dd>{p.platforms.map((x) => s.platformLabel[x] ?? x).join(', ')}</dd></>}
+          {p.standards.length > 0 && <><dt>{s.standards}</dt><dd>{p.standards.join(', ')}</dd></>}
+          {p.audience.length > 0 && <><dt>{s.audience}</dt><dd>{p.audience.map((a) => s.audienceLabel[a as keyof typeof s.audienceLabel]).join(', ')}</dd></>}
+          {p.wavelength.length > 0 && <><dt>{s.wavelength}</dt><dd>{p.wavelength.map((w) => s.wavelengthLabel[w as keyof typeof s.wavelengthLabel]).join(', ')}</dd></>}
+        </dl>
+      </section>
+    </div>
+
+    {siblings.length > 0 && (
+      <section class="siblings" aria-labelledby="h-sib">
+        <h2 id="h-sib">{s.sameSubcategory(sub.name[lang])}</h2>
+        <ul>
+          {siblings.map((x) => (
+            <li>
+              <HealthDot health={x.health} size={14} label={x.health === null ? s.notScored : `${s.health} ${x.health}`} />
+              <a href={`${prefix(lang)}/p/${x.slug}/`}>{x.name}</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </article>
+</Layout>
+
+<style>
+  .project {
+    padding-top: 1.5rem;
+  }
+  .crumbs {
+    font-size: var(--step--1);
+    color: var(--ink-2);
+    margin: 0;
+  }
+  .crumbs a {
+    color: inherit;
+  }
+  .head {
+    margin: 1.5rem 0 2.5rem;
+    max-width: 46rem;
+  }
+  .title {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  h1 {
+    font-size: var(--step-3);
+    font-weight: 400;
+    line-height: 1.05;
+  }
+  .lede {
+    font-size: var(--step-1);
+    line-height: 1.5;
+    margin: 0.8rem 0;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.4rem;
+    margin: 0;
+  }
+  h2 {
+    font-size: var(--step-1);
+    margin-bottom: 1rem;
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 3rem;
+  }
+  .total {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+  }
+  .total p {
+    margin: 0;
+    max-width: 34rem;
+  }
+  .big {
+    font-size: var(--step-3);
+    font-weight: 500;
+    line-height: 1;
+  }
+  .flags {
+    color: var(--mark);
+    flex-basis: 100%;
+  }
+  .dims {
+    margin: 1.5rem 0 0;
+  }
+  .dim {
+    display: grid;
+    grid-template-columns: 9rem 1fr;
+    gap: 0 1rem;
+    padding: 0.7rem 0;
+    border-top: 1px solid var(--grid);
+  }
+  .dim dt {
+    font-weight: 600;
+  }
+  .w {
+    font-weight: 400;
+    color: var(--ink-2);
+    font-size: var(--step--1);
+  }
+  .dim dd {
+    margin: 0;
+    display: grid;
+    grid-template-columns: 1fr 2.5rem;
+    align-items: center;
+    gap: 0 0.8rem;
+  }
+  .bar {
+    height: 6px;
+    background: var(--paper-2);
+    border: 1px solid var(--grid);
+  }
+  .bar span {
+    display: block;
+    height: 100%;
+    background: var(--ink);
+  }
+  .v {
+    text-align: right;
+    font-weight: 500;
+  }
+  .help {
+    grid-column: 1 / -1;
+    margin: 0.3rem 0 0;
+    font-size: var(--step--1);
+    color: var(--ink-2);
+  }
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+    gap: 0.8rem 1.5rem;
+    margin: 2rem 0 0;
+  }
+  .metrics dt {
+    font-size: var(--step--1);
+    color: var(--ink-2);
+  }
+  .metrics dd {
+    margin: 0;
+    font-size: var(--step-1);
+  }
+  .measured {
+    font-size: var(--step--1);
+    color: var(--ink-2);
+    margin-top: 1rem;
+  }
+  .facts dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.5rem 1.2rem;
+    margin: 0;
+  }
+  .facts dt {
+    color: var(--ink-2);
+    font-family: var(--ui);
+  }
+  .facts dd {
+    margin: 0;
+  }
+  .siblings {
+    margin-top: 3.5rem;
+  }
+  .siblings ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    columns: 3 14rem;
+    column-gap: 2rem;
+  }
+  .siblings li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.2rem 0;
+    break-inside: avoid;
+  }
+  @media (max-width: 52rem) {
+    .cols {
+      grid-template-columns: 1fr;
+    }
+    .dim {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

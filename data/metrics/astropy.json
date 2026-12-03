@@ -1,0 +1,21 @@
+{
+  "slug": "astropy",
+  "repo": "astropy/astropy",
+  "fetchedAt": "2026-12-02T11:00:31.482Z",
+  "stars": 5441,
+  "forks": 2264,
+  "archived": false,
+  "pushedAt": "2026-12-02T09:43:35Z",
+  "createdAt": "2011-07-21T01:33:49Z",
+  "ownerType": "Organization",
+  "commits90": 650,
+  "commits365": 1878,
+  "lastReleaseAt": "2026-11-18T11:38:39Z",
+  "issuesSampled": 14,
+  "issueResponseDays": 0.42,
+  "prsSampled": 30,
+  "prMergeRate": 0.8,
+  "prMedianMergeDays": 0.13,
+  "contributors": 401,
+  "topContributorShare": 0.142
+}

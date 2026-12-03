@@ -1,0 +1,21 @@
+{
+  "slug": "astroclip",
+  "repo": "polymathicai/astroclip",
+  "fetchedAt": "2026-12-03T03:52:37.055Z",
+  "stars": 185,
+  "forks": 29,
+  "archived": false,
+  "pushedAt": "2025-12-17T19:54:33Z",
+  "createdAt": "2023-08-04T02:20:20Z",
+  "ownerType": "Organization",
+  "commits90": 0,
+  "commits365": 1,
+  "lastReleaseAt": "2024-06-18T03:11:19Z",
+  "issuesSampled": 18,
+  "issueResponseDays": 21.88,
+  "prsSampled": 12,
+  "prMergeRate": 0.917,
+  "prMedianMergeDays": 0,
+  "contributors": 3,
+  "topContributorShare": 0.709
+}

@@ -1,0 +1,13 @@
+name: Sequence Generator Pro
+category: observatory
+subcategory: acquisition-suites
+source: closed
+homepage: https://www.mainsequencesoftware.com
+license: Proprietary
+platforms: [windows]
+tags:
+  audience: [amateur]
+  wavelength: [optical]
+description:
+  en: Commercial Windows software for fully automated deep-sky imaging sessions, sequencing cameras, filter wheels, focusers and mounts.
+  zh: Windows 平台的商业深空成像自动化软件，统一调度相机、滤镜轮、调焦器与赤道仪完成整晚拍摄序列。

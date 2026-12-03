@@ -1,0 +1,14 @@
+name: astroNN
+category: ai-ml
+subcategory: toolkits
+source: open
+repo: https://github.com/henrysky/astroNN
+homepage: http://astronn.readthedocs.io/
+license: MIT
+languages: [Python]
+ascl: "2404.014"
+tags:
+  audience: [research]
+description:
+  en: Keras-based deep-learning toolkit for astronomy — Bayesian neural nets for stellar parameters and abundances from APOGEE, Gaia and LAMOST data, plus Galaxy10.
+  zh: 基于 Keras 的天文深度学习工具包，提供贝叶斯神经网络，用于从 APOGEE、Gaia、LAMOST 数据回归恒星参数与元素丰度，并附带 Galaxy10 数据集。

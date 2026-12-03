@@ -1,0 +1,14 @@
+name: Celestia
+category: visualization
+subcategory: planetarium
+source: open
+repo: https://github.com/CelestiaProject/Celestia
+homepage: https://celestiaproject.space
+license: GPL-2.0-or-later
+languages: [C++]
+platforms: [linux, windows, macos]
+tags:
+  audience: [amateur, education]
+description:
+  en: Real-time 3D space simulator for exploring the Solar System, stars and galaxies in three dimensions, popular in education and outreach.
+  zh: 实时三维宇宙模拟软件，可在三维空间中漫游太阳系、恒星与星系，常用于教育与科普。

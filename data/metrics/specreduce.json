@@ -1,0 +1,21 @@
+{
+  "slug": "specreduce",
+  "repo": "astropy/specreduce",
+  "fetchedAt": "2026-12-03T04:00:42.762Z",
+  "stars": 69,
+  "forks": 44,
+  "archived": false,
+  "pushedAt": "2026-11-19T15:00:01Z",
+  "createdAt": "2017-04-21T16:05:08Z",
+  "ownerType": "Organization",
+  "commits90": 13,
+  "commits365": 177,
+  "lastReleaseAt": "2026-05-06T20:47:07Z",
+  "issuesSampled": 20,
+  "issueResponseDays": 60,
+  "prsSampled": 30,
+  "prMergeRate": 0.833,
+  "prMedianMergeDays": 5.4,
+  "contributors": 25,
+  "topContributorShare": 0.397
+}

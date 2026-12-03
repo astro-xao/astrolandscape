@@ -1,0 +1,21 @@
+{
+  "slug": "find-orb",
+  "repo": "bill-gray/find_orb",
+  "fetchedAt": "2026-12-02T11:00:31.482Z",
+  "stars": 123,
+  "forks": 55,
+  "archived": false,
+  "pushedAt": "2026-11-24T18:22:09Z",
+  "createdAt": "2016-06-29T19:38:21Z",
+  "ownerType": "User",
+  "commits90": 26,
+  "commits365": 71,
+  "lastReleaseAt": null,
+  "issuesSampled": 30,
+  "issueResponseDays": 3.94,
+  "prsSampled": 23,
+  "prMergeRate": 0.783,
+  "prMedianMergeDays": 0.44,
+  "contributors": 7,
+  "topContributorShare": 0.992
+}

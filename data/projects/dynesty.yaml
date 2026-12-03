@@ -1,0 +1,14 @@
+name: dynesty
+category: inference
+subcategory: sampling
+source: open
+repo: https://github.com/joshspeagle/dynesty
+homepage: https://dynesty.readthedocs.io/
+license: MIT
+languages: [Python]
+ascl: "1809.013"
+tags:
+  audience: [research]
+description:
+  en: Dynamic nested sampling in pure Python for estimating Bayesian posteriors and evidences, widely used for astrophysical model comparison.
+  zh: 纯 Python 实现的动态嵌套采样，用于估计贝叶斯后验与证据，在天体物理模型比较中广泛使用。

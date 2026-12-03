@@ -1,0 +1,14 @@
+name: MaxIm DL
+category: observatory
+subcategory: acquisition-suites
+source: closed
+homepage: https://diffractionlimited.com/product/maxim-dl/
+license: Proprietary
+platforms: [windows]
+standards: [ASCOM]
+tags:
+  audience: [amateur, observatory]
+  wavelength: [optical]
+description:
+  en: Commercial imaging suite controlling cameras, mounts, focusers and domes, with autoguiding, sequencing, calibration, photometry and astrometry.
+  zh: 商业天文成像套件，可控制相机、赤道仪、调焦器与圆顶，并提供自动导星、拍摄序列、校准、测光与天体测量。

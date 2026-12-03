@@ -1,0 +1,13 @@
+name: regions
+category: core
+subcategory: wcs
+source: open
+repo: https://github.com/astropy/regions
+homepage: https://astropy-regions.readthedocs.io
+license: BSD-3-Clause
+languages: [Python]
+tags:
+  audience: [research]
+description:
+  en: Defines sky and pixel regions (circles, polygons, annuli), converts between them via WCS, and reads/writes DS9, CRTF and FITS region files.
+  zh: 定义天球与像素区域（圆、多边形、环等），借助 WCS 相互转换，并读写 DS9、CRTF 与 FITS 区域文件。

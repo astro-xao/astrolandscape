@@ -1,0 +1,13 @@
+name: PixInsight
+category: reduction
+subcategory: calibration-stacking
+source: closed
+homepage: https://pixinsight.com
+license: Proprietary
+platforms: [linux, macos, windows]
+tags:
+  audience: [amateur]
+  wavelength: [optical]
+description:
+  en: Modular commercial image processing platform for astrophotography, covering batch calibration, registration, integration and advanced post-processing.
+  zh: 模块化的商业天文摄影图像处理平台，涵盖批量校准、配准、叠加与高级后期处理。

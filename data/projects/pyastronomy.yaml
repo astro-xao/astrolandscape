@@ -1,0 +1,13 @@
+name: PyAstronomy
+category: core
+subcategory: frameworks
+source: open
+repo: https://github.com/sczesla/PyAstronomy
+license: MIT
+languages: [Python]
+ascl: "1906.010"
+tags:
+  audience: [research]
+description:
+  en: "Collection of astronomy routines in Python: transit and orbit models, periodograms, spectral tools, coordinate and time helpers."
+  zh: 天文常用例程合集：凌星与轨道模型、周期图、光谱工具以及坐标和时间换算。

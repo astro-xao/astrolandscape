@@ -1,0 +1,16 @@
+/**
+ * Short label for a text tile (projects without an official logo).
+ * Multi-word or camel-case names give initials ("Find_Orb" → "FO", "PyTransit" → "PT");
+ * short single words stay whole ("ERFA", "emcee"); longer ones give two letters ("CFITSIO" → "CF").
+ */
+export function monogram(name: string): string {
+  const head = name.split('/')[0].trim();
+  const words = head
+    .replace(/([a-z])([A-Z])/g, '$1 $2')
+    .split(/[\s._-]+/)
+    .filter((w) => /[A-Za-z0-9]/.test(w));
+  if (words.length > 1) return words.slice(0, 3).map((w) => w[0].toUpperCase()).join('');
+  const word = words[0] ?? head;
+  if (word.length <= 5) return word;
+  return word[0].toUpperCase() + word[1];
+}

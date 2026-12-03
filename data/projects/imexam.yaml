@@ -1,0 +1,15 @@
+name: imexam
+category: visualization
+subcategory: image-viewers
+source: open
+repo: https://github.com/spacetelescope/imexam
+homepage: https://imexam.readthedocs.io
+license: BSD-3-Clause
+languages: [Python]
+standards: [FITS]
+ascl: "2203.004"
+tags:
+  audience: [research]
+description:
+  en: Interactive image examination in the style of IRAF imexamine — quick plots, radial profiles and photometry via DS9 or Ginga, or without a viewer.
+  zh: 仿 IRAF imexamine 的交互式图像检查工具，可配合 DS9、Ginga 或独立使用，快速绘图、做径向轮廓与简单测光。

@@ -1,0 +1,15 @@
+name: CIAO
+category: reduction
+subcategory: high-energy
+source: open
+homepage: https://cxc.cfa.harvard.edu/ciao/
+license: GPL-3.0-or-later
+languages: [C, C++, Python]
+platforms: [linux, macos]
+standards: [FITS]
+tags:
+  audience: [research]
+  wavelength: [high-energy]
+description:
+  en: Chandra X-ray Center's analysis package for Chandra data — event filtering, response generation, imaging and timing, with Sherpa modeling and fitting.
+  zh: Chandra X 射线中心开发的 Chandra 数据分析软件包，提供事件筛选、响应文件生成、成像与计时分析，并集成 Sherpa 建模拟合。

@@ -1,0 +1,15 @@
+name: Lightkurve
+category: inference
+subcategory: time-series
+source: open
+repo: https://github.com/lightkurve/lightkurve
+homepage: https://lightkurve.github.io/lightkurve/
+license: MIT
+languages: [Python]
+ascl: "1812.013"
+tags:
+  audience: [research, education]
+  wavelength: [optical]
+description:
+  en: Building blocks and tutorials for analyzing Kepler and TESS target-pixel and light-curve data, aimed at astronomers, students and citizen scientists.
+  zh: 分析 Kepler 与 TESS 目标像素和光变曲线数据的基础组件与教程，面向天文学家、学生和公民科学爱好者。

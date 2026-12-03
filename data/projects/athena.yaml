@@ -1,0 +1,14 @@
+name: Athena++
+category: simulation
+subcategory: hydro-mhd
+source: open
+repo: https://github.com/PrincetonUniversity/athena
+homepage: https://www.athena-astro.app
+license: BSD-3-Clause
+languages: [C++]
+ascl: "1912.005"
+tags:
+  audience: [research]
+description:
+  en: Radiation GRMHD code with an adaptive mesh refinement framework for astrophysical fluid and magnetohydrodynamics simulations.
+  zh: 带自适应网格加密（AMR）框架的辐射广义相对论磁流体代码，用于天体物理流体与磁流体模拟。

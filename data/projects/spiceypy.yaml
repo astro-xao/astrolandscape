@@ -1,0 +1,15 @@
+name: SpiceyPy
+category: ephemeris
+subcategory: ephemerides
+source: open
+repo: https://github.com/AndrewAnnex/SpiceyPy
+homepage: https://spiceypy.readthedocs.io
+license: MIT
+languages: [Python, Cython]
+ascl: "1903.016"
+standards: [SPICE]
+tags:
+  audience: [research]
+description:
+  en: Pythonic wrapper for the NAIF CSPICE toolkit — spacecraft and planetary ephemerides, frames and observation geometry from SPICE kernels.
+  zh: NAIF CSPICE 工具包的 Python 封装，基于 SPICE kernel 计算航天器与行星星历、参考架变换及观测几何。

@@ -1,0 +1,14 @@
+name: Voyager
+category: observatory
+subcategory: scheduling-automation
+source: closed
+homepage: https://software.starkeeper.it
+license: Proprietary
+platforms: [windows]
+standards: [ASCOM]
+tags:
+  audience: [amateur, observatory]
+  wavelength: [optical]
+description:
+  en: Commercial observatory automation software integrating mount, camera, focuser and dome control for unattended multi-night imaging, with web dashboard and API.
+  zh: 商业台站自动化软件，整合赤道仪、相机、调焦器与圆顶控制，实现无人值守的多夜成像，提供网页控制台与 API。

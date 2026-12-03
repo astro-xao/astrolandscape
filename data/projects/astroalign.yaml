@@ -1,0 +1,14 @@
+name: astroalign
+category: reduction
+subcategory: calibration-stacking
+source: open
+repo: https://github.com/quatrope/astroalign
+homepage: https://astroalign.readthedocs.io/
+license: MIT
+languages: [Python]
+tags:
+  audience: [research, amateur]
+  wavelength: [optical]
+description:
+  en: Registers two astronomical images by matching star asterisms, without WCS, so frames can be aligned before stacking or differencing.
+  zh: 通过匹配星群三角形在两幅天文图像间求变换，无需 WCS，便于叠加或做差前对齐。

@@ -1,0 +1,21 @@
+{
+  "slug": "pyastronomy",
+  "repo": "sczesla/pyastronomy",
+  "fetchedAt": "2026-12-03T03:52:37.055Z",
+  "stars": 177,
+  "forks": 38,
+  "archived": false,
+  "pushedAt": "2026-12-02T09:14:20Z",
+  "createdAt": "2013-02-05T15:21:35Z",
+  "ownerType": "User",
+  "commits90": 35,
+  "commits365": 46,
+  "lastReleaseAt": "2026-03-26T13:16:10Z",
+  "issuesSampled": 29,
+  "issueResponseDays": 0.98,
+  "prsSampled": 25,
+  "prMergeRate": 0.88,
+  "prMedianMergeDays": 0.61,
+  "contributors": 9,
+  "topContributorShare": 0.976
+}

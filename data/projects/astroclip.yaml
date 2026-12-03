@@ -1,0 +1,14 @@
+name: AstroCLIP
+category: ai-ml
+subcategory: foundation-models
+source: open
+repo: https://github.com/PolymathicAI/AstroCLIP
+license: MIT
+languages: [Python]
+ascl: "2407.015"
+tags:
+  audience: [research]
+  wavelength: [optical]
+description:
+  en: Multimodal foundation model that embeds galaxy images and spectra in a shared space via contrastive pretraining, for zero-shot downstream tasks.
+  zh: 通过对比学习预训练把星系图像和光谱映射到同一嵌入空间的多模态基础模型，可零样本用于下游任务。

@@ -1,0 +1,15 @@
+name: SExtractor
+category: reduction
+subcategory: photometry
+source: open
+repo: https://github.com/astromatic/sextractor
+homepage: http://astromatic.net/software/sextractor
+license: GPL-3.0-or-later
+languages: [C]
+standards: [FITS]
+tags:
+  audience: [research]
+  wavelength: [optical, infrared]
+description:
+  en: Builds source catalogs from astronomical images — detection, deblending and photometry of stars and galaxies, widely used in survey processing.
+  zh: 从天文图像生成源星表：检测、解混并测量恒星与星系的流量，是巡天数据处理中的常用工具。

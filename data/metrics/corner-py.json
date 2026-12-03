@@ -1,0 +1,21 @@
+{
+  "slug": "corner-py",
+  "repo": "dfm/corner.py",
+  "fetchedAt": "2026-12-02T11:00:31.482Z",
+  "stars": 582,
+  "forks": 239,
+  "archived": false,
+  "pushedAt": "2026-12-01T20:02:21Z",
+  "createdAt": "2012-09-06T18:51:44Z",
+  "ownerType": "User",
+  "commits90": 7,
+  "commits365": 28,
+  "lastReleaseAt": "2026-07-05T17:55:08Z",
+  "issuesSampled": 30,
+  "issueResponseDays": 40.63,
+  "prsSampled": 30,
+  "prMergeRate": 0.667,
+  "prMedianMergeDays": 11.59,
+  "contributors": 44,
+  "topContributorShare": 0.519
+}

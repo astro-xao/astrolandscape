@@ -1,0 +1,21 @@
+{
+  "slug": "gwpy",
+  "repo": "gwpy/gwpy",
+  "fetchedAt": "2026-12-03T03:52:37.055Z",
+  "stars": 383,
+  "forks": 118,
+  "archived": false,
+  "pushedAt": "2026-08-28T17:08:03Z",
+  "createdAt": "2013-05-10T10:11:04Z",
+  "ownerType": "Organization",
+  "commits90": 0,
+  "commits365": 183,
+  "lastReleaseAt": "2024-07-13T08:15:17Z",
+  "issuesSampled": 0,
+  "issueResponseDays": null,
+  "prsSampled": 30,
+  "prMergeRate": 0.433,
+  "prMedianMergeDays": 22.21,
+  "contributors": 26,
+  "topContributorShare": 0.945
+}

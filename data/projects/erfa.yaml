@@ -1,0 +1,12 @@
+name: ERFA
+category: ephemeris
+subcategory: reference-systems
+source: open
+repo: https://github.com/liberfa/erfa
+license: BSD-3-Clause
+languages: [C]
+tags:
+  audience: [research]
+description:
+  en: BSD-licensed C library of fundamental astronomy routines — time scales, precession-nutation, Earth rotation and frame transforms — derived from IAU SOFA.
+  zh: 基于 IAU SOFA 的 BSD 许可 C 库，提供时间尺度、岁差章动、地球自转与参考架转换等基础天文算法。

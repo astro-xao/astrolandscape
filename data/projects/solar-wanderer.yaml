@@ -1,0 +1,14 @@
+name: Solar-Wanderer
+category: visualization
+subcategory: planetarium
+source: open
+repo: https://github.com/hyqzz/Solar-Wanderer
+homepage: https://sw.icodestar.net
+license: MIT
+languages: [JavaScript]
+platforms: [web]
+tags:
+  audience: [amateur, education]
+description:
+  en: Browser-based 1:1 real-time solar system explorer driven by JPL ephemerides, with planets, moons and spacecraft on desktop and mobile.
+  zh: 在浏览器里按 1:1 比例实时漫游太阳系，行星与卫星位置来自 JPL 星历，支持桌面和手机。

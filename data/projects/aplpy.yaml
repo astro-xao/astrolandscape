@@ -1,0 +1,14 @@
+name: APLpy
+category: visualization
+subcategory: data-viz
+source: open
+repo: https://github.com/aplpy/aplpy
+homepage: https://aplpy.github.io
+license: MIT
+languages: [Python]
+standards: [FITS, WCS]
+tags:
+  audience: [research]
+description:
+  en: Publication-quality plots of FITS images with WCS axes, contours, overlays and RGB composites, built on Matplotlib.
+  zh: 基于 Matplotlib 绘制出版级 FITS 图像，支持 WCS 坐标轴、等值线、叠加标注与 RGB 合成。

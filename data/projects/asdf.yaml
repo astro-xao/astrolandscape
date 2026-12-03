@@ -1,0 +1,14 @@
+name: ASDF
+category: core
+subcategory: fits-io
+source: open
+repo: https://github.com/asdf-format/asdf
+homepage: https://asdf.readthedocs.io/
+license: BSD-3-Clause
+languages: [Python]
+tags:
+  audience: [research]
+  wavelength: [multi]
+description:
+  en: Python implementation of the Advanced Scientific Data Format, a YAML-plus-binary interchange format used for JWST and Roman data products and WCS.
+  zh: ASDF（高级科学数据格式）的 Python 实现，以 YAML 加二进制块存储数据，是 JWST 与 Roman 数据产品和 WCS 的交换格式。

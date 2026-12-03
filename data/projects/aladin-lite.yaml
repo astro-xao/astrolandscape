@@ -1,0 +1,16 @@
+name: Aladin Lite
+category: visualization
+subcategory: image-viewers
+source: open
+repo: https://github.com/cds-astro/aladin-lite
+homepage: https://aladin.cds.unistra.fr/AladinLite/
+license: LGPL-3.0-or-later
+languages: [JavaScript, Rust]
+platforms: [web]
+standards: [HiPS, FITS, WCS]
+tags:
+  audience: [research, education]
+  wavelength: [multi]
+description:
+  en: Embeddable browser viewer for HiPS sky surveys, FITS images and catalogs, developed at CDS and used in archive portals such as ESASky.
+  zh: 可嵌入网页的 HiPS 巡天图像浏览器，支持 FITS 图像与星表叠加，由 CDS 开发，ESASky 等档案门户均在使用。

@@ -1,0 +1,13 @@
+name: WCSLIB
+category: core
+subcategory: wcs
+source: open
+homepage: https://www.atnf.csiro.au/computing/software/wcs/
+license: LGPL-3.0-or-later
+languages: [C, Fortran]
+standards: [FITS, WCS]
+tags:
+  audience: [research]
+description:
+  en: Reference C implementation of the FITS World Coordinate System standard, with Fortran wrappers; underlies the WCS handling in Astropy, DS9 and many other tools.
+  zh: FITS 世界坐标系统（WCS）标准的 C 语言参考实现，附 Fortran 封装；Astropy、DS9 等众多软件的 WCS 处理都基于它。

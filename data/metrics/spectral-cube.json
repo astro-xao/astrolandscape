@@ -1,0 +1,21 @@
+{
+  "slug": "spectral-cube",
+  "repo": "radio-astro-tools/spectral-cube",
+  "fetchedAt": "2026-12-02T11:00:31.482Z",
+  "stars": 111,
+  "forks": 70,
+  "archived": false,
+  "pushedAt": "2026-11-12T00:27:05Z",
+  "createdAt": "2014-04-14T15:33:50Z",
+  "ownerType": "Organization",
+  "commits90": 43,
+  "commits365": 113,
+  "lastReleaseAt": "2026-10-07T09:00:33Z",
+  "issuesSampled": 30,
+  "issueResponseDays": 1.41,
+  "prsSampled": 30,
+  "prMergeRate": 0.667,
+  "prMedianMergeDays": 1.05,
+  "contributors": 40,
+  "topContributorShare": 0.594
+}

@@ -1,0 +1,14 @@
+name: SEP
+category: reduction
+subcategory: photometry
+source: open
+repo: https://github.com/sep-developers/sep
+license: LGPL-3.0-or-later
+languages: [C, Python]
+ascl: "1811.004"
+tags:
+  audience: [research]
+  wavelength: [optical, infrared]
+description:
+  en: Source detection, background estimation and aperture photometry on images — SExtractor's core algorithms as a standalone C library with Python bindings.
+  zh: 图像源检测、背景估计与孔径测光；将 SExtractor 的核心算法封装为独立的 C 库并提供 Python 接口。

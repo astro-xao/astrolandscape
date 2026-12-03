@@ -1,0 +1,21 @@
+{
+  "slug": "pyautolens",
+  "repo": "pyautolabs/pyautolens",
+  "fetchedAt": "2026-12-03T03:52:37.055Z",
+  "stars": 189,
+  "forks": 40,
+  "archived": false,
+  "pushedAt": "2026-12-03T01:19:45Z",
+  "createdAt": "2017-10-01T12:33:03Z",
+  "ownerType": "Organization",
+  "commits90": 314,
+  "commits365": 987,
+  "lastReleaseAt": "2026-12-03T01:19:48Z",
+  "issuesSampled": 0,
+  "issueResponseDays": null,
+  "prsSampled": 30,
+  "prMergeRate": 1,
+  "prMedianMergeDays": 0.01,
+  "contributors": 19,
+  "topContributorShare": 0.932
+}

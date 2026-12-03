@@ -1,0 +1,15 @@
+name: MOCPy
+category: core
+subcategory: wcs
+source: open
+repo: https://github.com/cds-astro/mocpy
+homepage: https://cds-astro.github.io/mocpy/
+license: BSD-3-Clause
+languages: [Python, Rust]
+ascl: "2601.006"
+standards: [IVOA, MOC]
+tags:
+  audience: [research]
+description:
+  en: Creates and manipulates IVOA Multi-Order Coverage maps — HEALPix-based sky, time and frequency coverages — for survey footprints and coverage queries.
+  zh: 创建与操作 IVOA 多阶覆盖图（MOC）的库，基于 HEALPix 描述天区、时间与频率覆盖，用于巡天足迹与覆盖范围查询。

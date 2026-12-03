@@ -1,0 +1,43 @@
+---
+import Layout from '../Layout.astro';
+import Explorer from '../Explorer.astro';
+import { loadLandscape, type Lang } from '../../lib/data';
+import { t } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const s = t(lang);
+const { categories, projects } = await loadLandscape();
+const scored = projects.filter((p) => p.health !== null).length;
+---
+<Layout lang={lang} wide>
+  <div class="wrap">
+    <section class="hero">
+      <h1>{s.tagline}</h1>
+      <p class="intro">{s.intro(projects.length, scored)}</p>
+    </section>
+    <Explorer lang={lang} categories={categories} projects={projects} />
+  </div>
+</Layout>
+
+<style>
+  .hero {
+    padding: clamp(1.5rem, 4vw, 2.75rem) 0 1.5rem;
+    max-width: 48rem;
+  }
+  h1 {
+    font-size: clamp(1.9rem, 4vw, var(--step-3));
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.08;
+  }
+  .intro {
+    margin: 0.8rem 0 0;
+    font-size: var(--step-1);
+    line-height: 1.5;
+    color: var(--ink-2);
+    max-width: 42em;
+  }
+</style>

@@ -1,0 +1,15 @@
+name: Allsky
+category: observatory
+subcategory: acquisition-suites
+source: open
+repo: https://github.com/AllskyTeam/allsky
+homepage: https://allskyteam.github.io/allsky/
+license: MIT
+languages: [C++, PHP, Python]
+platforms: [linux]
+tags:
+  audience: [amateur, observatory]
+  wavelength: [optical]
+description:
+  en: Raspberry Pi all-sky camera software that captures the night sky around the clock and builds timelapses, keograms and startrails behind a web interface.
+  zh: 运行在树莓派上的全天相机软件，全天候拍摄夜空并生成延时视频、keogram 与星轨，通过网页界面管理。

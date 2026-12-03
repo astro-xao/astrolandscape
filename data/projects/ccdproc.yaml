@@ -1,0 +1,16 @@
+name: ccdproc
+category: reduction
+subcategory: calibration-stacking
+source: open
+repo: https://github.com/astropy/ccdproc
+homepage: https://ccdproc.readthedocs.io
+license: BSD-3-Clause
+languages: [Python]
+ascl: "1510.007"
+standards: [FITS]
+tags:
+  audience: [research]
+  wavelength: [optical, infrared]
+description:
+  en: Basic optical/IR CCD reduction — bias, dark and flat calibration, cosmic-ray rejection and image combination — with error and bad-pixel mask propagation.
+  zh: 光学/红外 CCD 基础数据处理库，提供本底、暗场、平场校准、宇宙线剔除与图像合并，并全程传递误差与坏像素掩膜。

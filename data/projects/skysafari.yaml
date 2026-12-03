@@ -1,0 +1,14 @@
+name: SkySafari
+category: visualization
+subcategory: planetarium
+source: closed
+homepage: https://skysafariastronomy.com
+license: Proprietary
+platforms: [ios, android]
+standards: [ASCOM, INDI]
+tags:
+  audience: [amateur, education]
+  wavelength: [optical]
+description:
+  en: Mobile planetarium app with star charts, solar-system objects and event planning, plus telescope control for visual observers and imagers.
+  zh: 移动端天象仪应用，提供星图、太阳系天体与天象规划，并可控制望远镜，面向目视观测者与天文摄影爱好者。

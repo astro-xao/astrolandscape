@@ -1,0 +1,21 @@
+{
+  "slug": "presto",
+  "repo": "scottransom/presto",
+  "fetchedAt": "2026-12-03T04:00:42.762Z",
+  "stars": 290,
+  "forks": 186,
+  "archived": false,
+  "pushedAt": "2026-12-02T13:29:54Z",
+  "createdAt": "2009-09-29T21:35:23Z",
+  "ownerType": "User",
+  "commits90": 74,
+  "commits365": 183,
+  "lastReleaseAt": "2026-11-28T19:55:26Z",
+  "issuesSampled": 30,
+  "issueResponseDays": 0.27,
+  "prsSampled": 30,
+  "prMergeRate": 0.767,
+  "prMedianMergeDays": 1.82,
+  "contributors": 31,
+  "topContributorShare": 0.895
+}
