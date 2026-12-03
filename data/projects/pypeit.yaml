@@ -1,0 +1,15 @@
+name: PypeIt
+category: reduction
+subcategory: spectroscopy
+source: open
+repo: https://github.com/pypeit/PypeIt
+license: BSD-3-Clause
+languages: [Python]
+standards: [FITS]
+ascl: "1911.004"
+tags:
+  audience: [research, observatory]
+  wavelength: [optical, infrared]
+description:
+  en: Spectroscopic reduction pipeline for dozens of long-slit, multi-slit and echelle spectrographs, from raw frames to calibrated 1D and 2D spectra.
+  zh: 支持数十台长缝、多缝与阶梯光栅光谱仪的光谱归算管线，从原始帧处理到定标后的一维和二维光谱。

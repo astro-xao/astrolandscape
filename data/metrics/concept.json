@@ -1,0 +1,21 @@
+{
+  "slug": "concept",
+  "repo": "jmd-dk/concept",
+  "fetchedAt": "2026-12-03T08:25:49.984Z",
+  "stars": 91,
+  "forks": 32,
+  "archived": false,
+  "pushedAt": "2026-09-21T17:32:59Z",
+  "createdAt": "2014-10-14T02:38:38Z",
+  "ownerType": "User",
+  "commits90": 2,
+  "commits365": 2,
+  "lastReleaseAt": "2021-12-07T06:14:32Z",
+  "issuesSampled": 8,
+  "issueResponseDays": 0.23,
+  "prsSampled": 7,
+  "prMergeRate": 0,
+  "prMedianMergeDays": null,
+  "contributors": 2,
+  "topContributorShare": 0.999
+}

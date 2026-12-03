@@ -1,0 +1,21 @@
+{
+  "slug": "ltu-ili",
+  "repo": "maho3/ltu-ili",
+  "fetchedAt": "2026-12-03T08:25:49.984Z",
+  "stars": 83,
+  "forks": 14,
+  "archived": false,
+  "pushedAt": "2026-09-24T17:43:56Z",
+  "createdAt": "2022-10-31T09:57:09Z",
+  "ownerType": "User",
+  "commits90": 0,
+  "commits365": 2,
+  "lastReleaseAt": "2024-12-02T22:08:31Z",
+  "issuesSampled": 8,
+  "issueResponseDays": 10.74,
+  "prsSampled": 30,
+  "prMergeRate": 0.8,
+  "prMedianMergeDays": 1.44,
+  "contributors": 10,
+  "topContributorShare": 0.502
+}

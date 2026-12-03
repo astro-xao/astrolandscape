@@ -274,3 +274,20 @@
   reason: other
   note: created 2026-11; revisit once it has users beyond its authors
   date: 2026-12-03
+- key: github:sthamann/topological-fixed-point-theory
+  reason: not-astronomy
+  note: speculative particle-physics theory, not astronomy software
+  date: 2026-12-03
+- key: github:spedas/pyspedas
+  reason: not-astronomy
+  note: space physics (magnetosphere, heliophysics missions) data analysis
+  date: 2026-12-03
+- key: github:xraypy/xraylarch
+  reason: not-astronomy
+  note: synchrotron X-ray absorption spectroscopy (XAFS)
+  date: 2026-12-03
+- key: github:narciscalin/galaxy-engine
+  reason: other
+  note: interactive particle/gravity sandbox made for learning and play (Steam
+    app), not an astronomy tool
+  date: 2026-12-03

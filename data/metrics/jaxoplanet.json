@@ -1,0 +1,21 @@
+{
+  "slug": "jaxoplanet",
+  "repo": "exoplanet-dev/jaxoplanet",
+  "fetchedAt": "2026-12-03T08:25:49.984Z",
+  "stars": 90,
+  "forks": 25,
+  "archived": false,
+  "pushedAt": "2026-11-23T20:50:00Z",
+  "createdAt": "2021-04-01T11:30:05Z",
+  "ownerType": "Organization",
+  "commits90": 3,
+  "commits365": 24,
+  "lastReleaseAt": "2026-10-18T20:47:19Z",
+  "issuesSampled": 17,
+  "issueResponseDays": 0.52,
+  "prsSampled": 30,
+  "prMergeRate": 0.667,
+  "prMedianMergeDays": 12,
+  "contributors": 14,
+  "topContributorShare": 0.311
+}

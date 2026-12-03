@@ -1,0 +1,14 @@
+name: LtU-ILI
+category: ai-ml
+subcategory: toolkits
+source: available
+repo: https://github.com/maho3/ltu-ili
+homepage: https://ltu-ili.readthedocs.io/en/latest/
+license: LicenseRef-LtU-ILI
+languages: [Python]
+ascl: "2403.011"
+tags:
+  audience: [research]
+description:
+  en: Implicit-likelihood (simulation-based) inference pipeline for astrophysics and cosmology, training neural posterior and likelihood estimators on simulations.
+  zh: 面向天体物理与宇宙学的隐式似然（基于模拟）推断管线，用模拟数据训练神经后验与似然估计器。

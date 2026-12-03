@@ -1,0 +1,14 @@
+name: SuperNNova
+category: ai-ml
+subcategory: classification-detection
+source: open
+repo: https://github.com/supernnova/SuperNNova
+license: MIT
+languages: [Python]
+ascl: "2008.009"
+tags:
+  audience: [research]
+  wavelength: [optical]
+description:
+  en: Classifies supernovae from light curves alone with recurrent and Bayesian neural networks, used for photometric typing in surveys such as DES.
+  zh: 仅凭光变曲线用循环神经网络和贝叶斯神经网络对超新星做分类，用于 DES 等巡天的测光分型。

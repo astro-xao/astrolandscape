@@ -50,3 +50,8 @@
     Simulation)"
   date: 2026-12-02
   resolved: "taxonomy v2.3 (2026-12-02): added simulation/image-simulation"
+- key: github:pynucastro/pynucastro
+  note: nuclear reaction networks and rates for nuclear astrophysics; no
+    subcategory for astrophysical microphysics (nuclear networks, opacities,
+    EOS)
+  date: 2026-12-03

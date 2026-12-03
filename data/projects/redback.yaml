@@ -1,0 +1,14 @@
+name: Redback
+category: inference
+subcategory: fitting
+source: open
+repo: https://github.com/nikhil-sarin/redback
+license: GPL-3.0-only
+languages: [Python]
+ascl: "2406.028"
+tags:
+  audience: [research]
+  wavelength: [multi]
+description:
+  en: End-to-end modeling and Bayesian fitting of electromagnetic transients — kilonovae, supernovae, GRB afterglows, TDEs — with a library of physical models.
+  zh: 对千新星、超新星、伽马暴余辉、潮汐瓦解等电磁暂现源做端到端建模与贝叶斯拟合，内置大量物理模型。

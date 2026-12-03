@@ -1,0 +1,13 @@
+name: CONCEPT
+category: simulation
+subcategory: n-body-cosmology
+source: open
+repo: https://github.com/jmd-dk/concept
+license: GPL-3.0-or-later
+languages: [Python]
+ascl: "2306.035"
+tags:
+  audience: [research]
+description:
+  en: Cosmological N-body code in Python (compiled via Cython) with massive neutrinos, dark energy and linear fluid components on a particle–mesh grid.
+  zh: 用 Python（经 Cython 编译）写的宇宙学 N 体代码，支持大质量中微子、暗能量和线性流体组分。

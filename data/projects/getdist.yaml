@@ -1,0 +1,13 @@
+name: GetDist
+category: visualization
+subcategory: data-viz
+source: open
+repo: https://github.com/cmbant/getdist
+license: LGPL-3.0-or-later AND BSD-3-Clause
+languages: [Python]
+ascl: "1910.018"
+tags:
+  audience: [research]
+description:
+  en: "Analyzes and plots MCMC samples: marginalized 1D/2D densities, triangle plots and convergence statistics, with a GUI; standard in cosmology."
+  zh: 分析并绘制 MCMC 样本：一维和二维边缘分布、三角图与收敛统计，附图形界面，是宇宙学中的常用工具。

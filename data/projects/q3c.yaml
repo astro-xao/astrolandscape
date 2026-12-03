@@ -1,0 +1,13 @@
+name: Q3C
+category: data-access
+subcategory: catalogs-crossmatch
+source: open
+repo: https://github.com/segasai/q3c
+license: GPL-2.0-or-later
+languages: [C, SQL]
+ascl: "1905.008"
+tags:
+  audience: [research, observatory]
+description:
+  en: PostgreSQL extension for spatial indexing on the sphere, giving fast cone searches and cross-matches of large astronomical catalogues in SQL.
+  zh: PostgreSQL 的天球空间索引扩展，可在 SQL 中对大型天文星表快速做锥形检索与交叉证认。

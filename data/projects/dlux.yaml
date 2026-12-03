@@ -1,0 +1,15 @@
+name: dLux
+category: simulation
+subcategory: image-simulation
+source: open
+repo: https://github.com/LouisDesdoigts/dLux
+homepage: https://louisdesdoigts.github.io/dLux/
+license: BSD-3-Clause
+languages: [Python]
+ascl: "2608.017"
+tags:
+  audience: [research]
+  wavelength: [optical, infrared]
+description:
+  en: Differentiable optical propagation in JAX for modeling telescope PSFs and detectors and fitting them directly to data.
+  zh: 基于 JAX 的可微分光学传播，用于建模望远镜 PSF 与探测器，并可直接对观测数据做拟合。

@@ -1,0 +1,14 @@
+name: CosmoPower
+category: ai-ml
+subcategory: toolkits
+source: open
+repo: https://github.com/alessiospuriomancini/cosmopower
+homepage: https://alessiospuriomancini.github.io/cosmopower
+license: GPL-3.0-only
+languages: [Python]
+ascl: "2405.025"
+tags:
+  audience: [research]
+description:
+  en: Neural-network emulators of CMB and matter power spectra that replace Boltzmann codes to speed up cosmological parameter inference.
+  zh: 用神经网络模拟 CMB 与物质功率谱，替代 Boltzmann 代码，加速宇宙学参数推断。

@@ -1,0 +1,17 @@
+name: SourceXtractor++
+category: reduction
+subcategory: photometry
+source: open
+repo: https://github.com/astrorama/SourceXtractorPlusPlus
+homepage: https://astrorama.github.io/SourceXtractorPlusPlus/
+license: LGPL-3.0-or-later
+languages: [C++, Python]
+platforms: [linux, macos]
+standards: [FITS, WCS]
+ascl: "2212.018"
+tags:
+  audience: [research]
+  wavelength: [optical, infrared]
+description:
+  en: "Successor to SExtractor: detects sources and fits multi-band, multi-frame galaxy and PSF models jointly, developed for Euclid."
+  zh: SExtractor 的后继者：源检测之外还能跨多波段、多帧联合拟合星系与 PSF 模型，为 Euclid 开发。

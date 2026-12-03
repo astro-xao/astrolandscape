@@ -1,0 +1,14 @@
+name: Harmonic
+category: inference
+subcategory: sampling
+source: open
+repo: https://github.com/astro-informatics/harmonic
+homepage: https://astro-informatics.github.io/harmonic/
+license: GPL-3.0-only
+languages: [Python]
+ascl: "2401.009"
+tags:
+  audience: [research]
+description:
+  en: Estimates Bayesian evidence from existing MCMC samples with a learned harmonic mean estimator, for model comparison in cosmology and astrophysics.
+  zh: 用机器学习改进的调和平均估计器，直接从已有 MCMC 样本计算贝叶斯证据，服务于宇宙学与天体物理的模型比较。

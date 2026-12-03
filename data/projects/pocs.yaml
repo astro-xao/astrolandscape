@@ -1,0 +1,16 @@
+name: POCS
+category: observatory
+subcategory: scheduling-automation
+source: open
+repo: https://github.com/panoptes/POCS
+homepage: https://panoptes.github.io/POCS/
+license: MIT
+languages: [Python]
+platforms: [linux]
+ascl: "1907.006"
+tags:
+  audience: [observatory, amateur]
+  wavelength: [optical]
+description:
+  en: "Observatory control system that runs PANOPTES robotic transit-search units unattended: scheduling, mount and camera control, weather safety."
+  zh: 天文台控制系统，让 PANOPTES 机器人凌星搜寻望远镜无人值守运行，负责调度、赤道仪与相机控制和天气安全。

@@ -1,0 +1,21 @@
+{
+  "slug": "star-charter",
+  "repo": "dcf21/star-charter",
+  "fetchedAt": "2026-12-03T08:25:49.984Z",
+  "stars": 390,
+  "forks": 38,
+  "archived": false,
+  "pushedAt": "2026-11-04T11:54:30Z",
+  "createdAt": "2019-07-02T17:22:09Z",
+  "ownerType": "User",
+  "commits90": 0,
+  "commits365": 11,
+  "lastReleaseAt": "2026-06-06T15:22:50Z",
+  "issuesSampled": 26,
+  "issueResponseDays": 60,
+  "prsSampled": 6,
+  "prMergeRate": 0.167,
+  "prMedianMergeDays": 438.58,
+  "contributors": 2,
+  "topContributorShare": 0.989
+}

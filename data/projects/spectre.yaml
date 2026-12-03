@@ -1,0 +1,16 @@
+name: SpECTRE
+category: simulation
+subcategory: relativity
+source: open
+repo: https://github.com/sxs-collaboration/spectre
+homepage: https://spectre-code.org
+license: MIT
+languages: [C++, Python]
+platforms: [linux, macos]
+ascl: "2204.012"
+tags:
+  audience: [research]
+  wavelength: [gw]
+description:
+  en: "Task-based discontinuous Galerkin code for numerical relativity and relativistic MHD: binary black-hole and neutron-star mergers and gravitational waveforms."
+  zh: 基于任务并行与间断伽辽金方法的数值相对论和相对论磁流体代码，模拟双黑洞、双中子星并合及其引力波形。

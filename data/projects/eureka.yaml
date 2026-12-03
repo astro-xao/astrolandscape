@@ -1,0 +1,16 @@
+name: Eureka!
+category: reduction
+subcategory: survey-pipelines
+source: open
+repo: https://github.com/kevin218/Eureka
+homepage: https://eurekadocs.readthedocs.io/
+license: MIT
+languages: [Python]
+standards: [FITS]
+ascl: "2505.004"
+tags:
+  audience: [research]
+  wavelength: [infrared]
+description:
+  en: End-to-end pipeline that reduces JWST and HST time-series observations into transit and eclipse spectra for exoplanet atmosphere studies.
+  zh: 端到端处理 JWST 与 HST 时序观测，得到凌星和掩食光谱，用于系外行星大气研究。

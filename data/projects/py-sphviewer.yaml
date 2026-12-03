@@ -1,0 +1,14 @@
+name: Py-SPHViewer
+category: visualization
+subcategory: data-viz
+source: open
+repo: https://github.com/alejandrobll/py-sphviewer
+homepage: https://alejandrobll.github.com/py-sphviewer
+license: GPL-3.0-or-later
+languages: [Python]
+ascl: "1712.003"
+tags:
+  audience: [research]
+description:
+  en: Renders particle-based cosmological simulations into smooth images using SPH interpolation, with movable cameras for movies.
+  zh: 用 SPH 插值把基于粒子的宇宙学模拟渲染成平滑图像，可移动相机制作动画。

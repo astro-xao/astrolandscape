@@ -1,0 +1,16 @@
+name: HENDRICS
+category: inference
+subcategory: time-series
+source: open
+repo: https://github.com/StingraySoftware/HENDRICS
+homepage: https://hendrics.readthedocs.io
+license: BSD-3-Clause
+languages: [Python]
+standards: [FITS]
+ascl: "1805.019"
+tags:
+  audience: [research]
+  wavelength: [high-energy]
+description:
+  en: "Command-line X-ray spectral-timing analysis built on Stingray: event lists to light curves, power and cross spectra, pulsation searches."
+  zh: 基于 Stingray 的命令行 X 射线谱时分析：从事件列表生成光变曲线、功率谱与互谱，并做脉动搜寻。

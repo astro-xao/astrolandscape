@@ -1,0 +1,14 @@
+name: PyLDTk
+category: inference
+subcategory: fitting
+source: open
+repo: https://github.com/hpparvi/ldtk
+license: GPL-2.0-or-later
+languages: [Python]
+ascl: "1510.003"
+tags:
+  audience: [research]
+  wavelength: [optical, infrared]
+description:
+  en: Computes stellar limb-darkening profiles and coefficients with uncertainties from PHOENIX model spectra, for transit light-curve modeling.
+  zh: 基于 PHOENIX 模型谱计算恒星临边昏暗轮廓与系数及其不确定度，用于凌星光变曲线建模。

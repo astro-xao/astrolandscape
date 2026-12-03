@@ -1,0 +1,14 @@
+name: StarCharter
+category: visualization
+subcategory: planetarium
+source: open
+repo: https://github.com/dcf21/star-charter
+license: GPL-3.0-or-later
+languages: [C]
+platforms: [linux, macos]
+tags:
+  audience: [amateur, education]
+  wavelength: [optical]
+description:
+  en: Command-line tool that renders publication-quality vector star charts in SVG, PDF and PNG, with constellations, deep-sky objects and planet paths.
+  zh: 命令行星图绘制工具，输出 SVG、PDF、PNG 矢量星图，可绘出星座、深空天体和行星轨迹，适合出版印刷。

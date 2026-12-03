@@ -1,0 +1,14 @@
+name: pynbody
+category: visualization
+subcategory: data-viz
+source: open
+repo: https://github.com/pynbody/pynbody
+homepage: https://pynbody.readthedocs.io
+license: GPL-3.0-or-later
+languages: [Python]
+ascl: "1305.002"
+tags:
+  audience: [research]
+description:
+  en: "Loads, analyzes and images N-body and hydrodynamic simulation outputs (Gadget, RAMSES, ChaNGa…): halos, profiles, SPH renders."
+  zh: 读取、分析并成图 Gadget、RAMSES、ChaNGa 等 N 体与流体模拟输出，提供晕、剖面和 SPH 渲染。

@@ -1,0 +1,14 @@
+name: dust_extinction
+category: simulation
+subcategory: radiative-transfer
+source: open
+repo: https://github.com/karllark/dust_extinction
+homepage: https://dust-extinction.readthedocs.io
+license: BSD-3-Clause
+languages: [Python]
+tags:
+  audience: [research]
+  wavelength: [optical, infrared]
+description:
+  en: Interstellar dust extinction and attenuation curves (Milky Way, Magellanic Clouds, galaxies) as Astropy models, for correcting or modeling spectra and photometry.
+  zh: 以 Astropy 模型形式提供银河系、麦哲伦云和星系的尘埃消光与衰减曲线，用于光谱和测光的消光改正与建模。

@@ -1,0 +1,14 @@
+name: UltraNest
+category: inference
+subcategory: sampling
+source: open
+repo: https://github.com/JohannesBuchner/UltraNest
+homepage: https://johannesbuchner.github.io/UltraNest/
+license: GPL-3.0-or-later
+languages: [Python]
+ascl: "1611.001"
+tags:
+  audience: [research]
+description:
+  en: Nested sampling for robust Bayesian posteriors and evidences with reactive and step samplers, widely used in X-ray and astrophysical fitting.
+  zh: 稳健的嵌套采样器，可计算贝叶斯后验和证据，提供多种采样策略，在 X 射线和天体物理拟合中广泛使用。

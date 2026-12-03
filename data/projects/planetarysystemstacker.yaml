@@ -1,0 +1,14 @@
+name: PlanetarySystemStacker
+category: reduction
+subcategory: calibration-stacking
+source: open
+repo: https://github.com/Rolf-Hempel/PlanetarySystemStacker
+license: GPL-3.0-or-later
+languages: [Python]
+platforms: [linux, macos, windows]
+tags:
+  audience: [amateur]
+  wavelength: [optical]
+description:
+  en: Lucky-imaging stacker that produces sharp images of the Moon, Sun and planets from video frames degraded by atmospheric seeing.
+  zh: 幸运成像叠加软件，从受大气视宁度影响的视频帧中合成月球、太阳和行星的清晰图像。

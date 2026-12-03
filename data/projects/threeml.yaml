@@ -1,0 +1,14 @@
+name: 3ML
+category: reduction
+subcategory: high-energy
+source: open
+repo: https://github.com/threeML/threeML
+license: BSD-3-Clause
+languages: [Python]
+ascl: "2506.018"
+tags:
+  audience: [research]
+  wavelength: [high-energy, multi]
+description:
+  en: "Multi-Mission Maximum Likelihood framework: jointly fits one source model to data from many instruments through their own plugins and responses."
+  zh: 多任务最大似然框架：经各仪器自己的插件与响应，把同一源模型同时拟合到多台仪器的数据上。

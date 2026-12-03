@@ -1,0 +1,14 @@
+name: Astronify
+category: visualization
+subcategory: data-viz
+source: open
+repo: https://github.com/spacetelescope/astronify
+homepage: https://astronify.readthedocs.io
+license: BSD-3-Clause
+languages: [Python]
+ascl: "2408.005"
+tags:
+  audience: [research, education]
+description:
+  en: Turns astronomical data series such as light curves into sound, for accessible exploration by blind and low-vision users and for outreach.
+  zh: 把光变曲线等天文数据序列转换成声音，方便盲人和低视力用户探索数据，也用于科普。
