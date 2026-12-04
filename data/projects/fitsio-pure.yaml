@@ -1,0 +1,14 @@
+name: fitsio-pure
+category: core
+subcategory: fits-io
+source: open
+repo: https://github.com/OrbitalCommons/fitsio-pure
+homepage: https://docs.rs/fitsio-pure
+license: Apache-2.0
+languages: [Rust]
+standards: [FITS, WCS]
+tags:
+  audience: [research]
+description:
+  en: Pure-Rust FITS reader and writer for images, tables and tile-compressed data, with WCS transforms; no cfitsio, builds for no_std and WebAssembly.
+  zh: 纯 Rust 实现的 FITS 读写库，支持图像、表格与分块压缩数据及 WCS 坐标变换，不依赖 cfitsio，可编译到 no_std 与 WebAssembly。
