@@ -1,8 +1,8 @@
 ---
 /**
  * The landscape map: one band per category (stack order), one framed box per subcategory,
- * one tile per project. Tiles are plain links to the project page; Explorer.astro upgrades a
- * click into a quick-look dialog. The dot in a tile's corner is the health score (bigger =
+ * one tile per project. Tiles are plain links to the project page; on devices with a mouse,
+ * Explorer.astro shows a summary card on hover or focus. The dot in a tile's corner is the health score (bigger =
  * healthier), the way a star atlas maps magnitude to dot size.
  */
 import ProjectLogo from './ProjectLogo.astro';
@@ -54,7 +54,6 @@ const tileLabel = (p: ProjectView) =>
                       href={`${prefix(lang)}/p/${p.slug}/`}
                       data-slug={p.slug}
                       aria-label={tileLabel(p)}
-                      title={tileLabel(p)}
                     >
                       <ProjectLogo name={p.name} logo={p.logo} />
                       <span class="name ui">{p.name}</span>

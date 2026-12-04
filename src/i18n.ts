@@ -20,7 +20,7 @@ const strings = {
     metaDescription:
       'AstroLandscape maps astronomy software, from FITS libraries and telescope control to data reduction, simulation and AI, with a health score for each open-source project.',
     intro: (n: number, scored: number) =>
-      `${n} astronomy software projects, arranged along the stack from core libraries to AI. ${scored} open-source projects carry a health score computed from their public GitHub activity. Select a project for a quick look.`,
+      `${n} astronomy software projects, arranged along the stack from core libraries to AI. ${scored} open-source projects carry a health score computed from their public GitHub activity. Hover over a project for a summary, or select it to open its page.`,
     legendHealth: 'Dot size: health score',
     legendFlagged: 'Red ring: stale or archived',
     legendSource: 'Dashed frame: not open source',
@@ -30,6 +30,7 @@ const strings = {
     viewList: 'List',
     close: 'Close',
     openPage: 'Open project page',
+    cardHint: 'Click to open the project page',
     nav: { map: 'Landscape', search: 'Search', methodology: 'Scoring', about: 'About' },
     menu: 'Menu',
     languageMenu: 'Language',
@@ -180,7 +181,7 @@ const strings = {
     metaDescription:
       'AstroLandscape 天文软件生态导航：覆盖 FITS 库、望远镜控制、数据处理、模拟与 AI 等天文软件，并为开源项目给出健康度评分。',
     intro: (n: number, scored: number) =>
-      `收录 ${n} 个天文软件项目，按软件栈从基础库到 AI 排列。其中 ${scored} 个开源项目根据 GitHub 公开活动给出健康分。点击项目可快速查看详情。`,
+      `收录 ${n} 个天文软件项目，按软件栈从基础库到 AI 排列。其中 ${scored} 个开源项目根据 GitHub 公开活动给出健康分。鼠标悬停可查看项目概要，点击进入项目页。`,
     legendHealth: '圆点大小：健康分',
     legendFlagged: '红圈：长期未更新或已归档',
     legendSource: '虚线框：非开源',
@@ -190,6 +191,7 @@ const strings = {
     viewList: '列表',
     close: '关闭',
     openPage: '打开项目页',
+    cardHint: '点击查看项目详情页',
     nav: { map: '全景图', search: '搜索', methodology: '评分方法', about: '关于' },
     menu: '菜单',
     languageMenu: '语言',

@@ -1,8 +1,8 @@
 ---
 /**
- * Landscape explorer: toolbar + map view (LandscapeGrid) + list view (ProjectRow) + quick-look
- * dialog. Everything is rendered at build time; the client script only filters (dims tiles in
- * the map, hides rows in the list), reorders the list, and fills the dialog from an embedded
+ * Landscape explorer: toolbar + map view (LandscapeGrid) + list view (ProjectRow) + a hover card
+ * for map tiles. Everything is rendered at build time; the client script only filters (dims tiles
+ * in the map, hides rows in the list), reorders the list, and fills the card from an embedded
  * JSON payload. State lives in the URL (?q=&c=&lang=&min=&aud=&wl=&src=&sort=&view=) so any
  * view can be shared.
  */
@@ -10,7 +10,7 @@ import LandscapeGrid from './LandscapeGrid.astro';
 import ProjectRow from './ProjectRow.astro';
 import type { CategoryView, Lang, ProjectView } from '../lib/data';
 import { WEIGHTS, type Dimension } from '../lib/score';
-import { formatDate, prefix, t } from '../i18n';
+import { prefix, t } from '../i18n';
 import { AUDIENCES, WAVELENGTHS } from '../content.config';
 
 interface Props {
@@ -25,7 +25,7 @@ const languages = [...new Set(projects.flatMap((p) => p.languages))].sort((a, b)
 const sources = ['open', 'available', 'closed'] as const;
 
 const catById = new Map(categories.map((c) => [c.id, c]));
-// Everything the client needs: search fields plus the quick-look payload, in the page language.
+// Everything the client needs: search fields plus the hover-card payload, in the page language.
 const payload = projects.map((p) => {
   const c = catById.get(p.category)!;
   const sub = c.subcategories.find((x) => x.id === p.subcategory)!;
@@ -42,12 +42,10 @@ const payload = projects.map((p) => {
       .map((d) => [s.dimension[d], p.dimensions[d]]),
     flags: p.flags.map((f) => s.flags[f]),
     unscored: p.health === null ? (p.source === 'closed' ? s.notScoredWhy.closed : s.notScoredWhy.noRepo) : null,
-    facts: [
-      [s.source, s.sourceLabel[p.source]],
-      [s.license, p.license],
-      ...(p.languages.length ? [[s.languages, p.languages.join(', ')]] : []),
-      ...(p.metrics ? [[s.stars, p.metrics.stars.toLocaleString(lang)], [s.lastRelease, formatDate(p.metrics.lastReleaseAt, lang)]] : []),
-    ],
+    // Card fact line: source only when it isn't open, then license and languages.
+    facts: [...(p.source !== 'open' ? [s.sourceLabel[p.source]] : []), p.license, ...(p.languages.length ? [p.languages.slice(0, 3).join(', ')] : [])],
+    stars: p.metrics?.stars ?? null,
+    released: p.metrics?.lastReleaseAt ?? null,
     links: [
       ...(p.repo ? [[s.repository, p.repo]] : []),
       ...(p.homepage ? [[s.homepage, p.homepage]] : []),
@@ -142,26 +140,27 @@ const payload = projects.map((p) => {
   </div>
   <p class="empty" hidden>{s.empty}</p>
 
-  <dialog class="peek" aria-labelledby="peek-name">
-    <div class="peek-body">
-      <button type="button" class="close ui" data-close>{s.close}</button>
-      <header>
-        <div class="peek-logo"></div>
-        <div>
-          <h2 id="peek-name"></h2>
-          <p class="where ui"></p>
-        </div>
-      </header>
-      <p class="desc"></p>
-      <div class="score"></div>
-      <dl class="facts ui"></dl>
-      <p class="links ui"></p>
-      <a class="full ui" href="#">{s.openPage}</a>
+  <div class="card" id="tile-card" popover="manual" role="tooltip">
+    <header>
+      <div class="card-logo"></div>
+      <div class="card-title">
+        <p class="card-name"></p>
+        <p class="where ui"></p>
+      </div>
+      <p class="hl ui"></p>
+    </header>
+    <p class="desc"></p>
+    <p class="flags ui"></p>
+    <div class="dims ui"></div>
+    <div class="foot ui">
+      <p class="facts"></p>
+      <p class="links"></p>
     </div>
-  </dialog>
+    <p class="hint ui">{s.cardHint}</p>
+  </div>
 
   <script type="application/json" id="explorer-data" set:html={JSON.stringify(payload)} />
-  <script type="application/json" id="explorer-strings" set:html={JSON.stringify({ health: s.health, notScored: s.notScored })} />
+  <script type="application/json" id="explorer-strings" set:html={JSON.stringify({ health: s.health, notScored: s.notScored, stars: s.stars, lastRelease: s.lastRelease })} />
 </section>
 
 <script>
@@ -178,7 +177,9 @@ const payload = projects.map((p) => {
     dims: [string, number][];
     flags: string[];
     unscored: string | null;
-    facts: [string, string][];
+    facts: string[];
+    stars: number | null;
+    released: string | null;
     links: [string, string][];
   };
 
@@ -277,76 +278,177 @@ const payload = projects.map((p) => {
     history.replaceState(null, '', qs ? `?${qs}` : location.pathname);
   }
 
-  // Quick look ---------------------------------------------------------------------------
-  const dialog = root.querySelector<HTMLDialogElement>('.peek')!;
+  // Hover card ---------------------------------------------------------------------------
+  // On devices with a mouse, hovering or focusing a tile shows a summary card next to it.
+  // Tiles stay plain links: a click opens the project page, and touch screens never see the card.
+  const card = root.querySelector<HTMLElement>('#tile-card')!;
+  const pageLang = document.documentElement.lang || 'en';
   const el = (tag: string, cls?: string, text?: string) => {
     const e = document.createElement(tag);
     if (cls) e.className = cls;
     if (text !== undefined) e.textContent = text;
     return e;
   };
+  const compact = new Intl.NumberFormat(pageLang, { notation: 'compact', maximumFractionDigits: 1 });
+  const relative = new Intl.RelativeTimeFormat(pageLang, { numeric: 'auto' });
+  function ago(iso: string) {
+    const days = (Date.parse(iso) - Date.now()) / 864e5;
+    if (Math.abs(days) < 30) return relative.format(Math.round(days), 'day');
+    if (Math.abs(days) < 365) return relative.format(Math.round(days / 30.4), 'month');
+    return relative.format(Math.round(days / 365), 'year');
+  }
+  /** The tile's corner dot, as an SVG string: same radius formula as LandscapeGrid's dot(). */
+  const dotSvg = (h: number, flagged: boolean) =>
+    `<svg class="${flagged ? 'flagged' : ''}" width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="${(2.2 + (h / 100) * 3.6).toFixed(2)}"/></svg>`;
 
-  function openPeek(slug: string) {
-    const it = byId.get(slug);
-    if (!it) return;
-    const plate = root.querySelector(`.tile[data-slug="${CSS.escape(slug)}"] .plate`);
-    dialog.querySelector('.peek-logo')!.replaceChildren(...(plate ? [plate.cloneNode(true)] : []));
-    dialog.querySelector('#peek-name')!.textContent = it.name;
-    dialog.querySelector('.where')!.textContent = it.where;
-    dialog.querySelector('.desc')!.textContent = it.description;
+  function fill(it: Item, tile: HTMLElement) {
+    const plate = tile.querySelector('.plate');
+    card.querySelector('.card-logo')!.replaceChildren(...(plate ? [plate.cloneNode(true)] : []));
+    card.querySelector('.card-name')!.textContent = it.name;
+    card.querySelector('.where')!.textContent = it.where;
+    card.querySelector('.desc')!.textContent = it.description;
 
-    const score = dialog.querySelector('.score')!;
+    const hl = card.querySelector<HTMLElement>('.hl')!;
     if (it.health === null) {
-      const p = el('p', 'unscored');
-      p.append(el('strong', '', `${str.notScored}. `), it.unscored ?? '');
-      score.replaceChildren(p);
+      hl.replaceChildren(el('span', 'na', str.notScored));
     } else {
-      const head = el('p', 'total');
-      head.append(el('span', 'ui big', String(it.health)), el('span', 'ui', str.health));
-      const dl = el('dl', 'dims ui');
-      for (const [label, v] of it.dims) {
-        const row = el('div');
-        const bar = el('span', 'bar');
-        bar.append(el('span'));
-        (bar.firstChild as HTMLElement).style.width = `${v}%`;
-        const dd = el('dd');
-        dd.append(bar, el('span', 'v', String(v)));
-        row.append(el('dt', '', label), dd);
-        dl.append(row);
-      }
-      score.replaceChildren(head, ...(it.flags.length ? [el('p', 'flags', it.flags.join('. ') + '.')] : []), dl);
+      hl.innerHTML = dotSvg(it.health, it.flags.length > 0);
+      hl.append(el('span', 'num', String(it.health)));
+    }
+    hl.title = it.health === null ? str.notScored : `${str.health} ${it.health}`;
+
+    const flags = card.querySelector<HTMLElement>('.flags')!;
+    flags.textContent = it.flags.join(' · ');
+    flags.hidden = !it.flags.length;
+
+    const dims = card.querySelector<HTMLElement>('.dims')!;
+    if (it.health === null) {
+      dims.className = 'dims ui unscored';
+      dims.replaceChildren(el('p', '', it.unscored ?? ''));
+    } else {
+      dims.className = 'dims ui';
+      dims.replaceChildren(
+        ...it.dims.map(([label, v]) => {
+          const row = el('div', 'dim');
+          const bar = el('span', 'bar');
+          const fillEl = el('span');
+          fillEl.style.width = `${v}%`;
+          bar.append(fillEl);
+          row.append(el('span', 'k', label), bar, el('span', 'v', String(v)));
+          return row;
+        }),
+      );
     }
 
-    dialog.querySelector('.facts')!.replaceChildren(
-      ...it.facts.flatMap(([k, v]) => {
-        const d = el('div');
-        d.append(el('dt', '', k), el('dd', '', v));
-        return [d];
-      }),
-    );
-    dialog.querySelector('.links')!.replaceChildren(
+    const facts = [...it.facts];
+    if (it.stars !== null) facts.push(`★ ${compact.format(it.stars)}`);
+    if (it.released) facts.push(`${str.lastRelease} ${ago(it.released)}`);
+    card.querySelector('.facts')!.textContent = facts.join(' · ');
+    const links = card.querySelector<HTMLElement>('.links')!;
+    links.replaceChildren(
       ...it.links.map(([label, href]) => {
         const a = el('a', '', label) as HTMLAnchorElement;
         a.href = href;
         a.rel = 'noopener';
+        a.target = '_blank';
         return a;
       }),
     );
-    (dialog.querySelector('.full') as HTMLAnchorElement).href = it.href;
-    dialog.showModal();
+    links.hidden = !it.links.length;
   }
 
-  for (const tile of tiles) {
-    tile.addEventListener('click', (e) => {
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return; // let new-tab clicks through
-      e.preventDefault();
-      openPeek(tile.dataset.slug!);
-    });
+  function place(tile: HTMLElement, compact = false) {
+    card.classList.toggle('compact', compact);
+    const r = tile.getBoundingClientRect();
+    const w = card.offsetWidth;
+    const h = card.offsetHeight;
+    const gap = 8;
+    const vw = document.documentElement.clientWidth;
+    const vh = innerHeight;
+    const clamp = (v: number, max: number) => Math.max(gap, Math.min(v, max));
+    let left: number;
+    let top: number;
+    if (r.right + gap + w <= vw - gap || r.left - gap - w >= gap) {
+      // Beside the tile: right if it fits, else left; top-aligned with it.
+      left = r.right + gap + w <= vw - gap ? r.right + gap : r.left - gap - w;
+      top = clamp(r.top, vh - gap - h);
+    } else {
+      // Narrow window: below the tile if it fits, else above, else whichever side has more room.
+      left = clamp(r.left + r.width / 2 - w / 2, vw - gap - w);
+      const below = vh - r.bottom - gap;
+      const above = r.top - gap;
+      // Small window: no room above or below for the full card, so drop the dimension bars.
+      if (!compact && below < h + gap && above < h + gap) return place(tile, true);
+      top = below >= h + gap || below >= above ? r.bottom + gap : r.top - gap - h;
+      top = clamp(top, vh - gap - h);
+    }
+    card.style.left = `${left}px`;
+    card.style.top = `${top}px`;
   }
-  dialog.addEventListener('click', (e) => {
-    // Clicking the backdrop (the dialog box itself, outside .peek-body) closes it.
-    if (e.target === dialog || (e.target as HTMLElement).closest('[data-close]')) dialog.close();
-  });
+
+  let current: HTMLElement | null = null;
+  let showTimer = 0;
+  let hideTimer = 0;
+  function show(tile: HTMLElement) {
+    clearTimeout(hideTimer);
+    if (current === tile && card.matches(':popover-open')) return;
+    const it = byId.get(tile.dataset.slug!);
+    if (!it) return;
+    current?.removeAttribute('aria-describedby');
+    current = tile;
+    fill(it, tile);
+    if (!card.matches(':popover-open')) card.showPopover();
+    place(tile);
+    tile.setAttribute('aria-describedby', 'tile-card');
+  }
+  function hide() {
+    clearTimeout(showTimer);
+    clearTimeout(hideTimer);
+    if (card.matches(':popover-open')) card.hidePopover();
+    current?.removeAttribute('aria-describedby');
+    current = null;
+  }
+  const hideSoon = () => {
+    clearTimeout(showTimer);
+    clearTimeout(hideTimer);
+    hideTimer = window.setTimeout(hide, 150);
+  };
+
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    for (const tile of tiles) {
+      tile.addEventListener('pointerenter', () => {
+        clearTimeout(showTimer);
+        clearTimeout(hideTimer);
+        // Already open: follow the pointer at once. Closed: wait a moment so passing over the map is quiet.
+        if (card.matches(':popover-open')) show(tile);
+        else showTimer = window.setTimeout(() => show(tile), 120);
+      });
+      tile.addEventListener('pointerleave', hideSoon);
+      tile.addEventListener('focus', () => show(tile));
+      tile.addEventListener('blur', (e) => {
+        if (!card.contains(e.relatedTarget as Node)) hideSoon();
+      });
+    }
+    card.addEventListener('pointerenter', () => clearTimeout(hideTimer));
+    card.addEventListener('pointerleave', hideSoon);
+    card.addEventListener('focusout', (e) => {
+      if (!card.contains(e.relatedTarget as Node) && e.relatedTarget !== current) hideSoon();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && card.matches(':popover-open')) hide();
+    });
+    // Scrolling moves the tile away from the card. A focused tile (keyboard users; focusing
+    // scrolls it into view) keeps its card and it follows; a hovered one closes.
+    addEventListener(
+      'scroll',
+      () => {
+        if (current && current === document.activeElement) place(current);
+        else hide();
+      },
+      { passive: true },
+    );
+    addEventListener('resize', hide);
+  }
 
   fromQuery(new URLSearchParams(location.search));
   form.addEventListener('input', apply);
@@ -500,8 +602,7 @@ const payload = projects.map((p) => {
     background: var(--ink);
     color: var(--paper);
   }
-  :global([data-theme='night']) .views input:checked + span,
-  :global([data-theme='night']) .full {
+  :global([data-theme='night']) .views input:checked + span {
     background: var(--paper-2);
     color: var(--ink);
     box-shadow: inset 0 0 0 1px var(--ink-2);
@@ -557,138 +658,195 @@ const payload = projects.map((p) => {
     font-style: italic;
   }
 
-  /* Quick-look dialog */
-  .peek {
-    width: min(36rem, calc(100vw - 2rem));
-    max-height: calc(100vh - 2rem);
+  /*
+   * Hover card: a slip of the atlas laid next to the tile. A manual popover, so it sits in the
+   * top layer above the map's clipped bands; the script places it with fixed coordinates.
+   */
+  .card {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    width: min(20rem, calc(100vw - 1rem));
     padding: 0;
     color: var(--ink);
     background: var(--paper);
     border: 1px solid var(--ink-2);
     border-radius: 6px;
+    box-shadow: 0 10px 28px color-mix(in srgb, var(--ink) 20%, transparent);
+    overflow: hidden;
   }
-  .peek::backdrop {
-    background: color-mix(in srgb, var(--ink) 35%, transparent);
+  @media (prefers-reduced-motion: no-preference) {
+    .card:popover-open {
+      animation: card-in 0.12s ease-out;
+    }
+    @keyframes card-in {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+    }
   }
-  :global([data-theme='night']) .peek::backdrop {
-    background: rgb(0 0 0 / 0.7);
-  }
-  .peek-body {
-    position: relative;
-    padding: 1.4rem 1.5rem 1.3rem;
-  }
-  .close {
-    position: absolute;
-    top: 0.9rem;
-    right: 1rem;
-    font: inherit;
-    font-size: var(--step--1);
-    color: var(--ink-2);
-    background: none;
-    border: 1px solid var(--grid);
-    border-radius: 999px;
-    padding: 0.1rem 0.7rem;
-    cursor: pointer;
-  }
-  .peek header {
-    display: flex;
-    gap: 0.9rem;
+  .card header {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 0.65rem;
     align-items: center;
-    padding-right: 4rem;
+    padding: 0.75rem 0.85rem 0.6rem;
   }
-  .peek h2 {
-    font-size: var(--step-2);
+  .card-logo :global(.plate) {
+    --s: 40px !important;
+    width: 40px;
+    height: 40px;
+  }
+  .card-logo :global(.plate .mono) {
+    font-size: 0.95rem;
+  }
+  .card-title {
+    min-width: 0;
+  }
+  .card-name {
+    margin: 0;
+    font-size: 1.08rem;
     font-weight: 600;
+    line-height: 1.2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
-  .where {
+  .card .where {
     margin: 0.15rem 0 0;
-    font-size: var(--step--1);
+    font-size: 0.78rem;
     color: var(--ink-2);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
-  .desc {
-    margin: 1rem 0;
-  }
-  .peek :global(.total) {
-    display: flex;
-    align-items: baseline;
-    gap: 0.5rem;
-    margin: 0 0 0.5rem;
-    color: var(--ink-2);
-  }
-  .peek :global(.big) {
-    font-size: var(--step-3);
-    font-weight: 500;
-    line-height: 1;
-    color: var(--ink);
-  }
-  .peek :global(.flags) {
-    color: var(--mark);
-    margin: 0 0 0.5rem;
-  }
-  .peek :global(.dims) {
-    display: grid;
-    gap: 0.3rem;
-    margin: 0 0 1rem;
-    font-size: var(--step--1);
-  }
-  .peek :global(.dims > div) {
-    display: grid;
-    grid-template-columns: 7.5rem 1fr;
+  .hl {
+    align-self: start;
+    display: inline-flex;
     align-items: center;
-  }
-  .peek :global(.dims dd) {
-    display: grid;
-    grid-template-columns: 1fr 2rem;
-    align-items: center;
-    gap: 0.6rem;
+    gap: 0.2rem;
     margin: 0;
   }
-  .peek :global(.bar) {
-    height: 5px;
-    background: var(--paper-2);
-    border: 1px solid var(--grid);
+  .hl :global(svg) {
+    fill: var(--ink);
   }
-  .peek :global(.bar span) {
+  .hl :global(svg.flagged) {
+    fill: none;
+    stroke: var(--mark);
+    stroke-width: 1.3;
+  }
+  .hl :global(.num) {
+    font-size: var(--step-1);
+    font-weight: 600;
+    line-height: 1;
+  }
+  .hl :global(.na) {
+    font-size: 0.75rem;
+    color: var(--ink-2);
+    border: 1px dashed var(--grid);
+    border-radius: 999px;
+    padding: 0.05rem 0.45rem;
+  }
+  .card .desc {
+    margin: 0 0.85rem 0.65rem; /* margin, not padding: line-clamp would show a fourth line in padding */
+    font-size: 0.9rem;
+    line-height: 1.45;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .card .flags {
+    margin: -0.3rem 0 0;
+    padding: 0 0.85rem 0.6rem;
+    font-size: 0.78rem;
+    color: var(--mark);
+  }
+  /* Two columns of label · bar · value; labels size to the longest, so none is cut off. */
+  .card .dims {
+    display: grid;
+    grid-template-columns: max-content 1fr 1.4rem max-content 1fr 1.4rem;
+    gap: 0.35rem 0.45rem;
+    padding: 0.6rem 0.85rem;
+    border-top: 1px solid var(--grid);
+    font-size: 0.75rem;
+  }
+  /* Compact card for small windows (see place()): no dimension bars, two lines of description. */
+  .card.compact .dims,
+  .card.compact .hint {
+    display: none;
+  }
+  .card.compact .desc {
+    -webkit-line-clamp: 2;
+  }
+  .card .dims.unscored {
+    display: block;
+    color: var(--ink-2);
+  }
+  .card .dims :global(p) {
+    margin: 0;
+  }
+  .card .dims :global(.dim) {
+    display: contents;
+  }
+  .card .dims :global(.k) {
+    color: var(--ink-2);
+    white-space: nowrap;
+  }
+  .card .dims :global(.dim:nth-child(even) .k) {
+    padding-left: 0.6rem;
+  }
+  .card .dims :global(.bar) {
+    align-self: center;
+    height: 3px;
+    background: var(--paper-2);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .card .dims :global(.bar span) {
     display: block;
     height: 100%;
     background: var(--ink);
   }
-  .peek :global(.v) {
+  .card .dims :global(.v) {
     text-align: right;
   }
-  .peek :global(.unscored) {
-    margin: 0 0 1rem;
-  }
-  .facts {
+  .foot {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
-    gap: 0.6rem 1rem;
-    margin: 0 0 1rem;
-    font-size: var(--step--1);
+    gap: 0.3rem;
+    padding: 0.55rem 0.85rem;
+    border-top: 1px solid var(--grid);
+    font-size: 0.78rem;
   }
-  .facts :global(dt) {
+  .foot p {
+    margin: 0;
+  }
+  .card .facts {
     color: var(--ink-2);
   }
-  .facts :global(dd) {
-    margin: 0;
-    font-size: 0.95rem;
-  }
-  .links {
+  .card .links {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.3rem 1.2rem;
-    margin: 0 0 1rem;
+    gap: 0.2rem 0.9rem;
   }
-  .full {
-    display: inline-block;
-    padding: 0.4rem 0.9rem;
-    background: var(--ink);
-    color: var(--paper);
-    border-radius: 3px;
+  .card .links :global(a) {
+    color: var(--link);
     text-decoration: none;
   }
-  .full:hover {
+  .card .links :global(a)::after {
+    content: ' ↗';
+    font-size: 0.85em;
+  }
+  .card .links :global(a:hover) {
     text-decoration: underline;
+  }
+  .hint {
+    margin: 0;
+    padding: 0.35rem 0.85rem;
+    background: var(--paper-2);
+    color: var(--ink-2);
+    font-size: 0.7rem;
   }
   @media (max-width: 40rem) {
     .right {
