@@ -1,0 +1,14 @@
+name: "THOR"
+category: ephemeris
+subcategory: orbit-determination
+source: open
+repo: https://github.com/moeyensj/thor
+license: BSD-3-Clause
+languages: [Python]
+ascl: "2603.015"
+tags:
+  audience: [research]
+  wavelength: [optical]
+description:
+  en: "Links unassociated survey detections into asteroid orbits without building tracklets, by testing heliocentric test orbits; aimed at Rubin-scale data."
+  zh: "无需先组成短弧（tracklet），通过日心试探轨道把巡天中的零散探测关联成小行星轨道，面向 Rubin 规模的数据。"

@@ -1,0 +1,14 @@
+name: "nessai"
+category: inference
+subcategory: sampling
+source: open
+repo: https://github.com/mj-will/nessai
+homepage: https://nessai.readthedocs.io/
+license: MIT
+languages: [Python]
+ascl: "2405.002"
+tags:
+  audience: [research]
+description:
+  en: "Nested sampler that uses normalizing flows to propose new live points, for Bayesian inference with expensive likelihoods; integrated with Bilby."
+  zh: "用归一化流生成新活跃点的嵌套采样器，适合似然计算昂贵的贝叶斯推断，已集成到 Bilby。"

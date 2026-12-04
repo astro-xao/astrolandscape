@@ -367,3 +367,35 @@
   note: general Taylor-method ODE integrator; celestial-mechanics examples, but
     not astronomy-specific
   date: 2026-12-03
+- key: github:delphes/delphes
+  reason: not-astronomy
+  note: collider-detector fast simulation (particle physics)
+  date: 2026-12-04
+- key: github:celestiamobile/androidcelestia
+  reason: duplicate
+  note: Android build of Celestia, already listed as celestia
+  date: 2026-12-04
+- key: github:nasa/cf
+  reason: not-astronomy
+  note: spacecraft flight software (cFS CFDP file transfer)
+  date: 2026-12-04
+- key: github:adrn/schwimmbad
+  reason: not-astronomy
+  note: general parallel-processing pool interface
+  date: 2026-12-04
+- key: github:jacobwilliams/fortran-astrodynamics-toolkit
+  reason: not-astronomy
+  note: spacecraft astrodynamics, consistent with earlier astrodynamics rejections
+  date: 2026-12-04
+- key: github:dr-guangtou/taotie
+  reason: tutorial
+  note: curated resource list, no tooling
+  date: 2026-12-04
+- key: github:timotejroiko/sweph
+  reason: not-astronomy
+  note: Swiss Ephemeris Node binding, astrology-oriented (same as mivion/swisseph)
+  date: 2026-12-04
+- key: github:stekhoven/missforest
+  reason: not-astronomy
+  note: general missing-data imputation (R)
+  date: 2026-12-04

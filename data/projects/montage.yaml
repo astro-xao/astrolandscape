@@ -1,0 +1,16 @@
+name: "Montage"
+category: reduction
+subcategory: calibration-stacking
+source: open
+repo: https://github.com/Caltech-IPAC/Montage
+homepage: http://montage.ipac.caltech.edu/
+license: BSD-3-Clause
+languages: [C, Python]
+standards: [FITS, WCS, HiPS]
+ascl: "1010.036"
+tags:
+  audience: [research]
+  wavelength: [multi]
+description:
+  en: "Toolkit for reprojecting, background-matching and co-adding FITS images into science-grade mosaics, and for building HiPS maps from them."
+  zh: "把 FITS 图像重投影、背景匹配并叠加成科学级拼接大图的工具集，也可由拼接结果生成 HiPS 分层图。"

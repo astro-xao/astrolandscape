@@ -1,0 +1,13 @@
+name: "Effort.jl"
+category: ai-ml
+subcategory: toolkits
+source: open
+repo: https://github.com/CosmologicalEmulators/Effort.jl
+homepage: https://cosmologicalemulators.github.io/Effort.jl/stable
+license: MIT
+languages: [Julia]
+tags:
+  audience: [research]
+description:
+  en: "Neural-network emulator of effective-field-theory galaxy power spectra, differentiable and fast enough for full-shape survey analyses."
+  zh: "用神经网络模拟有效场论星系功率谱的仿真器，可微分且速度快，适用于巡天数据的全形状分析。"

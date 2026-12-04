@@ -1,0 +1,14 @@
+name: "GRChombo"
+category: simulation
+subcategory: relativity
+source: open
+repo: https://github.com/GRTLCollaboration/GRChombo
+license: BSD-3-Clause
+languages: [C++]
+ascl: "2306.039"
+tags:
+  audience: [research]
+  wavelength: [gw]
+description:
+  en: "Adaptive-mesh numerical relativity code for binary black holes, boson stars and early-universe spacetimes, using Chombo AMR with MPI and OpenMP."
+  zh: "基于 Chombo 自适应网格的数值相对论代码，模拟双黑洞、玻色星与早期宇宙时空，采用 MPI/OpenMP 混合并行。"

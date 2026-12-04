@@ -1,0 +1,14 @@
+name: "ProFound"
+category: reduction
+subcategory: photometry
+source: open
+repo: https://github.com/asgr/ProFound
+license: LGPL-3.0-only
+languages: [R, C++]
+ascl: "1804.006"
+tags:
+  audience: [research]
+  wavelength: [optical, infrared]
+description:
+  en: "Source detection, segmentation and photometry for astronomical images with dilated watershed segments; also prepares inputs for ProFit galaxy fitting."
+  zh: "天文图像的源探测、分割与测光工具，以扩展分水岭分割区测量通量，也为 ProFit 星系拟合准备输入。"

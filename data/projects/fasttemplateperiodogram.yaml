@@ -1,0 +1,13 @@
+name: "Fast Template Periodogram"
+category: inference
+subcategory: time-series
+source: open
+repo: https://github.com/PrincetonUniversity/FastTemplatePeriodogram
+license: MIT
+languages: [Python]
+ascl: "2112.025"
+tags:
+  audience: [research]
+description:
+  en: "Fits periodic templates to irregularly sampled time series in O(N log N) via non-equispaced FFTs, generalizing Lomb–Scargle to non-sinusoidal light curves."
+  zh: "基于非均匀 FFT，以 O(N log N) 复杂度将周期模板拟合到非均匀采样的时间序列，把 Lomb–Scargle 推广到非正弦光变曲线。"

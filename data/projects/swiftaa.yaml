@@ -1,0 +1,13 @@
+name: "SwiftAA"
+category: ephemeris
+subcategory: ephemerides
+source: open
+repo: https://github.com/onekiloparsec/SwiftAA
+homepage: https://onekiloparsec.dev
+license: MIT
+languages: [Swift, C++]
+tags:
+  audience: [amateur, education]
+description:
+  en: "Astronomical algorithms from Meeus (positions of Sun, Moon and planets, rise/set, coordinates, eclipses) for Swift apps on iOS and macOS, built on AA+."
+  zh: "为 iOS 与 macOS 上的 Swift 应用提供 Meeus《天文算法》的实现，包括日月行星位置、出没、坐标变换和交食，底层基于 AA+。"

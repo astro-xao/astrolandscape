@@ -1,0 +1,14 @@
+name: "EXOTIC"
+category: inference
+subcategory: fitting
+source: open
+repo: https://github.com/rzellem/EXOTIC
+license: BSD-3-Clause
+languages: [Python]
+ascl: "2302.009"
+tags:
+  audience: [amateur, education, research]
+  wavelength: [optical]
+description:
+  en: "Reduces images of exoplanet transits into light curves and fits transit models for planet parameters; built for citizen scientists in NASA Exoplanet Watch."
+  zh: "将系外行星凌星观测图像处理成光变曲线并拟合凌星模型、求解行星参数，面向 NASA Exoplanet Watch 的公众科学观测者。"

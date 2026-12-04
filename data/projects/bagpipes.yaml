@@ -1,0 +1,15 @@
+name: "Bagpipes"
+category: inference
+subcategory: fitting
+source: open
+repo: https://github.com/ACCarnall/bagpipes
+homepage: https://bagpipes.readthedocs.io/
+license: GPL-3.0-only
+languages: [Python]
+ascl: "2104.017"
+tags:
+  audience: [research]
+  wavelength: [multi]
+description:
+  en: "Generates model galaxy spectra and fits them to photometry and spectroscopy with nested sampling to infer star-formation histories, dust and redshift."
+  zh: "生成星系模型光谱，并用嵌套采样拟合测光与光谱数据，推断恒星形成历史、尘埃消光和红移。"

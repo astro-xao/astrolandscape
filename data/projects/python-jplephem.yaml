@@ -1,0 +1,15 @@
+name: "jplephem"
+category: ephemeris
+subcategory: ephemerides
+source: open
+repo: https://github.com/brandon-rhodes/python-jplephem
+homepage: https://pypi.org/project/jplephem/
+license: MIT
+languages: [Python]
+standards: [SPICE]
+ascl: "1908.017"
+tags:
+  audience: [research, amateur]
+description:
+  en: "Reads JPL DE4xx planetary ephemerides and SPK kernels to compute raw planet and Moon positions and velocities; the ephemeris engine under Skyfield."
+  zh: "读取 JPL DE4xx 行星历表与 SPK 内核，计算行星和月球的原始位置与速度，是 Skyfield 底层的星历引擎。"

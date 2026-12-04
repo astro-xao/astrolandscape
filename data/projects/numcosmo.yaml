@@ -1,0 +1,14 @@
+name: "NumCosmo"
+category: simulation
+subcategory: n-body-cosmology
+source: open
+repo: https://github.com/NumCosmo/NumCosmo
+homepage: https://numcosmo.readthedocs.io/
+license: GPL-3.0-or-later
+languages: [C, Python]
+ascl: "1408.013"
+tags:
+  audience: [research]
+description:
+  en: "C library with Python bindings for cosmological observables (distances, power spectra, clusters, lensing, CMB) and the likelihoods, Fisher and MCMC tools to fit them."
+  zh: "带 Python 绑定的 C 宇宙学计算库，提供距离、功率谱、星系团、引力透镜和 CMB 等观测量，以及似然、Fisher 矩阵与 MCMC 拟合工具。"

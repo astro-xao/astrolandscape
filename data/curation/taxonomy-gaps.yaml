@@ -62,3 +62,11 @@
     pynucastro)
   date: 2026-12-03
   resolved: "taxonomy v2.6 (2026-12-03): added simulation/microphysics"
+- key: github:nasa-gcn/gcn.nasa.gov
+  note: "NASA GCN: time-domain and multimessenger alert distribution service; no
+    subcategory for alert networks/brokers"
+  date: 2026-12-04
+- key: github:astrolabsoftware/fink-broker
+  note: "Fink: alert broker for LSST/ZTF streams (filtering, classification,
+    cross-match); no subcategory for alert brokers"
+  date: 2026-12-04

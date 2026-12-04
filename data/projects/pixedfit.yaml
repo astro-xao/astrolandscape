@@ -1,0 +1,15 @@
+name: "piXedfit"
+category: inference
+subcategory: fitting
+source: open
+repo: https://github.com/aabdurrouf/piXedfit
+homepage: https://pixedfit.readthedocs.io/
+license: MIT
+languages: [Python]
+ascl: "2207.033"
+tags:
+  audience: [research]
+  wavelength: [multi]
+description:
+  en: "Builds pixel-matched multiband and IFS data cubes of galaxies, bins pixels by SED shape and fits spatially resolved SEDs for stellar-population maps."
+  zh: "把星系的多波段图像与积分视场光谱匹配成像素级数据立方，按 SED 形状合并像素，并拟合空间分辨 SED 得到星族参数分布图。"

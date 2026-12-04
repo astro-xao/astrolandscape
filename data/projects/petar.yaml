@@ -1,0 +1,13 @@
+name: "PeTar"
+category: simulation
+subcategory: orbital-dynamics
+source: open
+repo: https://github.com/lwang-astro/PeTar
+license: MIT
+languages: [C++]
+ascl: "2007.005"
+tags:
+  audience: [research]
+description:
+  en: "Unsoftened N-body code for star clusters and tidal streams with binaries, close encounters, stellar evolution and a galactic potential, parallel on MPI and GPUs."
+  zh: "不做引力软化的 N 体代码，模拟星团与潮汐星流的演化，包含双星与近距离交会、恒星演化和银河系势场，支持 MPI 与 GPU 并行。"

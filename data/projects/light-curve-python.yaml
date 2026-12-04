@@ -1,0 +1,14 @@
+name: "light-curve"
+category: inference
+subcategory: time-series
+source: open
+repo: https://github.com/light-curve/light-curve-python
+homepage: https://light-curve.snad.space
+license: GPL-3.0-or-later
+languages: [Python, Rust]
+ascl: "2312.019"
+tags:
+  audience: [research]
+description:
+  en: "Fast light-curve feature extraction (periods, amplitudes, fitted models, dm-dt maps) backed by Rust, for classifying variable sources and alert streams."
+  zh: "以 Rust 为核心的高速光变曲线特征提取库（周期、振幅、模型拟合、dm-dt 图），用于变源分类和警报流处理。"

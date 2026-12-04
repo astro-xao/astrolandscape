@@ -1,0 +1,15 @@
+name: "ASSIST"
+category: ephemeris
+subcategory: ephemerides
+source: open
+repo: https://github.com/matthewholman/assist
+homepage: https://assist.readthedocs.io/
+license: GPL-3.0-or-later
+languages: [C, Python]
+standards: [SPICE]
+ascl: "2304.001"
+tags:
+  audience: [research]
+description:
+  en: "Ephemeris-quality integration of asteroids and comets in the field of JPL DE440/441 bodies with GR and non-gravitational forces; a REBOUND extension."
+  zh: "在 JPL DE440/441 天体引力场中以星历精度积分小行星与彗星轨道，计入广义相对论修正和非引力效应，是 REBOUND 的扩展。"

@@ -1,0 +1,13 @@
+name: "GAMER"
+category: simulation
+subcategory: hydro-mhd
+source: open
+repo: https://github.com/gamer-project/gamer
+license: BSD-3-Clause
+languages: [C++, CUDA]
+ascl: "1612.017"
+tags:
+  audience: [research]
+description:
+  en: "GPU-accelerated adaptive-mesh code for astrophysical hydrodynamics, MHD, special relativity, self-gravity, particles and fuzzy dark matter."
+  zh: "GPU 加速的自适应网格天体物理模拟代码，支持流体、磁流体、狭义相对论流体、自引力、粒子与模糊暗物质。"

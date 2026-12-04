@@ -1,0 +1,14 @@
+name: "nbodykit"
+category: simulation
+subcategory: n-body-cosmology
+source: open
+repo: https://github.com/bccp/nbodykit
+homepage: https://nbodykit.readthedocs.io/
+license: GPL-3.0-only
+languages: [Python]
+ascl: "1904.027"
+tags:
+  audience: [research]
+description:
+  en: "MPI-parallel toolkit for analysing N-body simulations and galaxy surveys: power spectra, correlation functions, halo catalogs and mock generation."
+  zh: "基于 MPI 并行的大尺度结构分析工具包，用于 N 体模拟与星系巡天数据的功率谱、相关函数、暗晕星表和模拟星表生成。"

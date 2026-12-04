@@ -1,0 +1,15 @@
+name: "ndcube"
+category: core
+subcategory: wcs
+source: open
+repo: https://github.com/sunpy/ndcube
+homepage: https://docs.sunpy.org/projects/ndcube/
+license: BSD-2-Clause
+languages: [Python]
+standards: [WCS]
+ascl: "2405.024"
+tags:
+  audience: [research]
+description:
+  en: "N-dimensional data cubes tied to their world coordinates (WCS), with slicing, cropping by real-world ranges, rebinning and plotting; a SunPy-affiliated base."
+  zh: "与世界坐标（WCS）绑定的多维数据立方，支持切片、按物理坐标裁剪、重采样和绘图，是 SunPy 生态的基础包。"

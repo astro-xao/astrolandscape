@@ -1,0 +1,15 @@
+name: "VegasAfterglow"
+category: simulation
+subcategory: radiative-transfer
+source: open
+repo: https://github.com/YihanWangAstro/VegasAfterglow
+homepage: https://vegasafterglow.readthedocs.io/
+license: BSD-3-Clause
+languages: [C++, Python]
+ascl: "2605.029"
+tags:
+  audience: [research]
+  wavelength: [multi]
+description:
+  en: "Fast gamma-ray burst afterglow models: structured jets, forward and reverse shocks, synchrotron and inverse Compton, with millisecond light curves for MCMC fits."
+  zh: "高效的伽马射线暴余辉模型，涵盖结构化喷流、正反向激波、同步辐射与逆康普顿散射，毫秒级生成多波段光变曲线，便于 MCMC 拟合。"
