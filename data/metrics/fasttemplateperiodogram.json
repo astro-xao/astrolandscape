@@ -1,0 +1,21 @@
+{
+  "slug": "fasttemplateperiodogram",
+  "repo": "princetonuniversity/fasttemplateperiodogram",
+  "fetchedAt": "2026-12-04T04:25:20.618Z",
+  "stars": 53,
+  "forks": 10,
+  "archived": false,
+  "pushedAt": "2026-07-19T13:51:56Z",
+  "createdAt": "2016-10-24T13:22:39Z",
+  "ownerType": "Organization",
+  "commits90": 0,
+  "commits365": 0,
+  "lastReleaseAt": "2017-07-20T01:46:31Z",
+  "issuesSampled": 1,
+  "issueResponseDays": 0.3,
+  "prsSampled": 23,
+  "prMergeRate": 0.913,
+  "prMedianMergeDays": 0.06,
+  "contributors": 2,
+  "topContributorShare": 0.981
+}

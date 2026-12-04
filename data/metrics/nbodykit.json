@@ -1,0 +1,21 @@
+{
+  "slug": "nbodykit",
+  "repo": "bccp/nbodykit",
+  "fetchedAt": "2026-12-04T04:25:20.618Z",
+  "stars": 123,
+  "forks": 60,
+  "archived": false,
+  "pushedAt": "2025-11-07T22:20:37Z",
+  "createdAt": "2015-04-21T19:43:37Z",
+  "ownerType": "Organization",
+  "commits90": 0,
+  "commits365": 0,
+  "lastReleaseAt": "2018-08-05T17:35:12Z",
+  "issuesSampled": 25,
+  "issueResponseDays": 23.09,
+  "prsSampled": 30,
+  "prMergeRate": 0.8,
+  "prMedianMergeDays": 4.08,
+  "contributors": 14,
+  "topContributorShare": 0.543
+}

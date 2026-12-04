@@ -1,0 +1,21 @@
+{
+  "slug": "swiftaa",
+  "repo": "onekiloparsec/swiftaa",
+  "fetchedAt": "2026-12-04T04:25:20.618Z",
+  "stars": 213,
+  "forks": 37,
+  "archived": false,
+  "pushedAt": "2026-05-31T09:03:53Z",
+  "createdAt": "2015-06-20T12:41:15Z",
+  "ownerType": "User",
+  "commits90": 0,
+  "commits365": 17,
+  "lastReleaseAt": "2025-10-26T15:45:40Z",
+  "issuesSampled": 30,
+  "issueResponseDays": 3.78,
+  "prsSampled": 30,
+  "prMergeRate": 0.833,
+  "prMedianMergeDays": 1.41,
+  "contributors": 12,
+  "topContributorShare": 0.855
+}

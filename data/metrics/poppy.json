@@ -1,7 +1,7 @@
 {
   "slug": "poppy",
   "repo": "spacetelescope/poppy",
-  "fetchedAt": "2026-12-03T10:46:34.504Z",
+  "fetchedAt": "2026-12-04T04:25:20.618Z",
   "stars": 283,
   "forks": 93,
   "archived": false,
@@ -9,13 +9,13 @@
   "createdAt": "2018-07-09T16:56:50Z",
   "ownerType": "Organization",
   "commits90": 21,
-  "commits365": 60,
+  "commits365": 57,
   "lastReleaseAt": "2026-11-23T16:08:30Z",
   "issuesSampled": 28,
   "issueResponseDays": 11.22,
   "prsSampled": 30,
-  "prMergeRate": 0.667,
-  "prMedianMergeDays": 0.38,
+  "prMergeRate": 0.7,
+  "prMedianMergeDays": 0.42,
   "contributors": 51,
   "topContributorShare": 0.483
 }

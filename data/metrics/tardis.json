@@ -1,21 +1,21 @@
 {
   "slug": "tardis",
   "repo": "tardis-sn/tardis",
-  "fetchedAt": "2026-12-03T10:46:34.504Z",
+  "fetchedAt": "2026-12-04T04:25:20.618Z",
   "stars": 250,
   "forks": 533,
   "archived": false,
-  "pushedAt": "2026-12-02T22:09:04Z",
+  "pushedAt": "2026-12-03T17:19:42Z",
   "createdAt": "2011-12-08T06:20:19Z",
   "ownerType": "Organization",
-  "commits90": 80,
-  "commits365": 247,
+  "commits90": 81,
+  "commits365": 248,
   "lastReleaseAt": "2026-11-29T01:47:01Z",
   "issuesSampled": 24,
   "issueResponseDays": 44.22,
   "prsSampled": 30,
-  "prMergeRate": 0.7,
-  "prMedianMergeDays": 4,
+  "prMergeRate": 0.633,
+  "prMedianMergeDays": 4.07,
   "contributors": 101,
-  "topContributorShare": 0.334
+  "topContributorShare": 0.333
 }

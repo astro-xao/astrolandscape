@@ -1,0 +1,21 @@
+{
+  "slug": "exotic",
+  "repo": "rzellem/exotic",
+  "fetchedAt": "2026-12-04T04:25:20.618Z",
+  "stars": 127,
+  "forks": 64,
+  "archived": false,
+  "pushedAt": "2026-12-02T17:05:01Z",
+  "createdAt": "2019-08-01T18:11:42Z",
+  "ownerType": "User",
+  "commits90": 1,
+  "commits365": 1,
+  "lastReleaseAt": "2025-01-31T01:16:09Z",
+  "issuesSampled": 26,
+  "issueResponseDays": 60,
+  "prsSampled": 30,
+  "prMergeRate": 0.667,
+  "prMedianMergeDays": 0.88,
+  "contributors": 29,
+  "topContributorShare": 0.463
+}

@@ -1,0 +1,21 @@
+{
+  "slug": "effort-jl",
+  "repo": "cosmologicalemulators/effort.jl",
+  "fetchedAt": "2026-12-04T04:25:20.618Z",
+  "stars": 200,
+  "forks": 11,
+  "archived": false,
+  "pushedAt": "2026-11-20T11:39:17Z",
+  "createdAt": "2022-10-08T20:38:40Z",
+  "ownerType": "Organization",
+  "commits90": 0,
+  "commits365": 46,
+  "lastReleaseAt": "2026-07-12T14:34:01Z",
+  "issuesSampled": 2,
+  "issueResponseDays": 18.62,
+  "prsSampled": 30,
+  "prMergeRate": 0.4,
+  "prMedianMergeDays": 0.34,
+  "contributors": 1,
+  "topContributorShare": 1
+}

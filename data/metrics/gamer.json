@@ -1,0 +1,21 @@
+{
+  "slug": "gamer",
+  "repo": "gamer-project/gamer",
+  "fetchedAt": "2026-12-04T04:25:20.618Z",
+  "stars": 113,
+  "forks": 87,
+  "archived": false,
+  "pushedAt": "2026-11-20T14:13:09Z",
+  "createdAt": "2017-12-13T20:44:47Z",
+  "ownerType": "Organization",
+  "commits90": 79,
+  "commits365": 685,
+  "lastReleaseAt": "2025-03-17T04:36:15Z",
+  "issuesSampled": 26,
+  "issueResponseDays": 60,
+  "prsSampled": 30,
+  "prMergeRate": 0.4,
+  "prMedianMergeDays": 11.65,
+  "contributors": 27,
+  "topContributorShare": 0.435
+}

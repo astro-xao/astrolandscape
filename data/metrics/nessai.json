@@ -1,0 +1,21 @@
+{
+  "slug": "nessai",
+  "repo": "mj-will/nessai",
+  "fetchedAt": "2026-12-04T04:25:20.618Z",
+  "stars": 50,
+  "forks": 4,
+  "archived": false,
+  "pushedAt": "2026-09-22T15:10:30Z",
+  "createdAt": "2020-10-23T16:43:14Z",
+  "ownerType": "User",
+  "commits90": 1,
+  "commits365": 26,
+  "lastReleaseAt": "2026-02-20T11:06:52Z",
+  "issuesSampled": 7,
+  "issueResponseDays": 0.05,
+  "prsSampled": 30,
+  "prMergeRate": 0.867,
+  "prMedianMergeDays": 0.07,
+  "contributors": 3,
+  "topContributorShare": 0.996
+}

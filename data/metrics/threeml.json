@@ -1,11 +1,11 @@
 {
   "slug": "threeml",
   "repo": "threeml/threeml",
-  "fetchedAt": "2026-12-03T10:46:34.504Z",
+  "fetchedAt": "2026-12-04T04:25:20.618Z",
   "stars": 86,
   "forks": 69,
   "archived": false,
-  "pushedAt": "2026-11-26T19:38:44Z",
+  "pushedAt": "2026-12-03T23:14:21Z",
   "createdAt": "2014-11-21T17:20:22Z",
   "ownerType": "Organization",
   "commits90": 6,
@@ -14,8 +14,8 @@
   "issuesSampled": 30,
   "issueResponseDays": 51.14,
   "prsSampled": 30,
-  "prMergeRate": 0.733,
-  "prMedianMergeDays": 9.56,
+  "prMergeRate": 0.767,
+  "prMedianMergeDays": 11.46,
   "contributors": 31,
   "topContributorShare": 0.505
 }

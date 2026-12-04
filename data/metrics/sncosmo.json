@@ -1,7 +1,7 @@
 {
   "slug": "sncosmo",
   "repo": "sncosmo/sncosmo",
-  "fetchedAt": "2026-12-03T10:46:34.504Z",
+  "fetchedAt": "2026-12-04T04:25:20.618Z",
   "stars": 91,
   "forks": 83,
   "archived": false,
@@ -15,7 +15,7 @@
   "issueResponseDays": 11.84,
   "prsSampled": 30,
   "prMergeRate": 0.8,
-  "prMedianMergeDays": 6.93,
+  "prMedianMergeDays": 6.14,
   "contributors": 37,
   "topContributorShare": 0.629
 }

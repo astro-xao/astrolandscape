@@ -1,0 +1,21 @@
+{
+  "slug": "petar",
+  "repo": "lwang-astro/petar",
+  "fetchedAt": "2026-12-04T04:25:20.618Z",
+  "stars": 125,
+  "forks": 36,
+  "archived": false,
+  "pushedAt": "2026-11-23T03:28:59Z",
+  "createdAt": "2016-12-08T09:32:18Z",
+  "ownerType": "User",
+  "commits90": 24,
+  "commits365": 26,
+  "lastReleaseAt": "2024-04-15T14:44:25Z",
+  "issuesSampled": 30,
+  "issueResponseDays": 2.19,
+  "prsSampled": 30,
+  "prMergeRate": 0.8,
+  "prMedianMergeDays": 1.16,
+  "contributors": 12,
+  "topContributorShare": 0.947
+}

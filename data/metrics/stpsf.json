@@ -1,7 +1,7 @@
 {
   "slug": "stpsf",
   "repo": "spacetelescope/stpsf",
-  "fetchedAt": "2026-12-03T10:46:34.504Z",
+  "fetchedAt": "2026-12-04T04:25:20.618Z",
   "stars": 23,
   "forks": 21,
   "archived": false,
@@ -9,7 +9,7 @@
   "createdAt": "2024-11-25T16:05:34Z",
   "ownerType": "Organization",
   "commits90": 93,
-  "commits365": 176,
+  "commits365": 173,
   "lastReleaseAt": "2026-11-11T20:04:31Z",
   "issuesSampled": 20,
   "issueResponseDays": 0.05,

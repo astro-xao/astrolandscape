@@ -1,0 +1,21 @@
+{
+  "slug": "python-jplephem",
+  "repo": "brandon-rhodes/python-jplephem",
+  "fetchedAt": "2026-12-04T04:25:20.618Z",
+  "stars": 126,
+  "forks": 36,
+  "archived": false,
+  "pushedAt": "2026-02-01T16:50:44Z",
+  "createdAt": "2012-03-19T15:09:46Z",
+  "ownerType": "User",
+  "commits90": 0,
+  "commits365": 4,
+  "lastReleaseAt": "2026-01-23T21:01:36Z",
+  "issuesSampled": 30,
+  "issueResponseDays": 0.3,
+  "prsSampled": 22,
+  "prMergeRate": 0.591,
+  "prMedianMergeDays": 4.2,
+  "contributors": 12,
+  "topContributorShare": 0.967
+}

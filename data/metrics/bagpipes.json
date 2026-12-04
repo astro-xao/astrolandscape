@@ -1,0 +1,21 @@
+{
+  "slug": "bagpipes",
+  "repo": "accarnall/bagpipes",
+  "fetchedAt": "2026-12-04T04:25:20.618Z",
+  "stars": 113,
+  "forks": 57,
+  "archived": false,
+  "pushedAt": "2026-12-02T14:06:05Z",
+  "createdAt": "2017-11-07T20:52:38Z",
+  "ownerType": "User",
+  "commits90": 13,
+  "commits365": 22,
+  "lastReleaseAt": null,
+  "issuesSampled": 30,
+  "issueResponseDays": 0.82,
+  "prsSampled": 29,
+  "prMergeRate": 0.897,
+  "prMedianMergeDays": 13.34,
+  "contributors": 16,
+  "topContributorShare": 0.812
+}

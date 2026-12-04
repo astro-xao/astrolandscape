@@ -1,0 +1,21 @@
+{
+  "slug": "montage",
+  "repo": "caltech-ipac/montage",
+  "fetchedAt": "2026-12-04T04:25:20.618Z",
+  "stars": 122,
+  "forks": 51,
+  "archived": false,
+  "pushedAt": "2026-11-11T20:31:14Z",
+  "createdAt": "2014-11-13T01:13:48Z",
+  "ownerType": "Organization",
+  "commits90": 58,
+  "commits365": 64,
+  "lastReleaseAt": "2018-11-10T18:01:44Z",
+  "issuesSampled": 30,
+  "issueResponseDays": 60,
+  "prsSampled": 30,
+  "prMergeRate": 0.667,
+  "prMedianMergeDays": 0.01,
+  "contributors": 10,
+  "topContributorShare": 0.852
+}
