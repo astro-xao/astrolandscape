@@ -1,21 +1,21 @@
 {
   "slug": "isene-astro",
   "repo": "isene/astro",
-  "fetchedAt": "2026-12-04T04:25:20.618Z",
+  "fetchedAt": "2026-12-04T13:47:40.784Z",
   "stars": 18,
   "forks": 0,
   "archived": false,
-  "pushedAt": "2026-12-03T17:00:07Z",
+  "pushedAt": "2026-12-04T12:23:16Z",
   "createdAt": "2026-04-28T07:14:15Z",
   "ownerType": "User",
-  "commits90": 42,
-  "commits365": 63,
-  "lastReleaseAt": "2026-12-03T17:28:11Z",
+  "commits90": 48,
+  "commits365": 69,
+  "lastReleaseAt": "2026-12-04T12:26:55Z",
   "issuesSampled": 0,
   "issueResponseDays": null,
   "prsSampled": 4,
   "prMergeRate": 1,
   "prMedianMergeDays": 55.54,
   "contributors": 2,
-  "topContributorShare": 0.937
+  "topContributorShare": 0.942
 }

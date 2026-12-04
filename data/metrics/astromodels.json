@@ -1,7 +1,7 @@
 {
   "slug": "astromodels",
   "repo": "threeml/astromodels",
-  "fetchedAt": "2026-12-04T04:25:20.618Z",
+  "fetchedAt": "2026-12-04T13:47:40.784Z",
   "stars": 59,
   "forks": 52,
   "archived": false,
@@ -12,7 +12,7 @@
   "commits365": 381,
   "lastReleaseAt": "2018-06-25T17:12:13Z",
   "issuesSampled": 30,
-  "issueResponseDays": 59.71,
+  "issueResponseDays": 54.66,
   "prsSampled": 30,
   "prMergeRate": 0.567,
   "prMedianMergeDays": 56.41,
