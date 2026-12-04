@@ -160,6 +160,24 @@ body.wide .wrap {
   letter-spacing: 0.01em;
   color: hsl(var(--hue) var(--tile-sat) var(--tile-ink-l));
 }
+/* Full-name tiles (map): up to two lines, size set at build time; the engraving steps back. */
+.plate.full svg {
+  opacity: 0.6;
+}
+.plate.full .mono {
+  display: grid;
+  justify-items: center;
+  max-width: calc(100% - 8px);
+  line-height: 1.08;
+  letter-spacing: 0;
+  text-align: center;
+}
+.plate.full .mono > span {
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 
 .ui {
   font-family: var(--ui);

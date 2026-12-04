@@ -7,7 +7,9 @@ interface Props {
   logo: string | null;
   /** plate edge in px */
   size?: number;
+  /** a generated tile shows the full name instead of the monogram */
+  full?: boolean;
 }
-const { name, logo, size = 48 } = Astro.props;
+const { name, logo, size = 48, full = false } = Astro.props;
 ---
-<Fragment set:html={plateHtml(name, logo, size)} />
+<Fragment set:html={plateHtml(name, logo, size, full)} />

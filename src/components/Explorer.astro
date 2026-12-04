@@ -165,6 +165,7 @@ const payload = projects.map((p) => {
 
 <script>
   import { createIndex, runQuery } from '../../packages/search/src/rank.ts';
+  import { plateHtml } from '../lib/plate';
 
   type Item = {
     id: string;
@@ -302,8 +303,11 @@ const payload = projects.map((p) => {
     `<svg class="${flagged ? 'flagged' : ''}" width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="${(2.2 + (h / 100) * 3.6).toFixed(2)}"/></svg>`;
 
   function fill(it: Item, tile: HTMLElement) {
+    // A logo plate is cloned; a full-name map plate becomes the monogram tile at card size.
     const plate = tile.querySelector('.plate');
-    card.querySelector('.card-logo')!.replaceChildren(...(plate ? [plate.cloneNode(true)] : []));
+    const logo = card.querySelector<HTMLElement>('.card-logo')!;
+    if (plate?.classList.contains('full')) logo.innerHTML = plateHtml(it.name, null, 40);
+    else logo.replaceChildren(...(plate ? [plate.cloneNode(true)] : []));
     card.querySelector('.card-name')!.textContent = it.name;
     card.querySelector('.where')!.textContent = it.where;
     card.querySelector('.desc')!.textContent = it.description;

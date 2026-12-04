@@ -55,8 +55,7 @@ const tileLabel = (p: ProjectView) =>
                       data-slug={p.slug}
                       aria-label={tileLabel(p)}
                     >
-                      <ProjectLogo name={p.name} logo={p.logo} />
-                      <span class="name ui">{p.name}</span>
+                      <ProjectLogo name={p.name} logo={p.logo} size={66} full />
                       {p.health !== null && (
                         <svg class:list={['mag', { flagged: p.flags.length }]} width="14" height="14" aria-hidden="true">
                           <circle cx="7" cy="7" r={dot(p.health)} />
@@ -210,7 +209,7 @@ const tileLabel = (p: ProjectView) =>
     padding: 0.35rem;
     list-style: none;
   }
-  /* A square: the 48px plate, then the name on one line. */
+  /* A square holding one 66px plate: the logo, or (no logo) the full name; no caption. The name stays in aria-label and the hover card. */
   .tile {
     height: 100%;
     box-sizing: border-box;
@@ -219,7 +218,6 @@ const tileLabel = (p: ProjectView) =>
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     justify-items: center;
-    gap: 0.25rem;
     padding: 0.2rem 0.25rem;
     border: 1px solid transparent;
     border-radius: 4px;
@@ -236,24 +234,18 @@ const tileLabel = (p: ProjectView) =>
     border-style: dashed;
     border-color: var(--ink-2);
   }
-  .name {
-    font-size: 0.78rem;
-    font-weight: 500;
-    line-height: 1.15;
-    text-align: center;
-    max-width: 100%;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
   .mag {
     position: absolute;
     top: 0.1rem;
     right: 0.1rem;
     fill: var(--ink);
+    /* a paper halo keeps the dot legible where it overlaps the plate corner */
+    stroke: var(--paper);
+    stroke-width: 1.6;
+    paint-order: stroke;
   }
   .mag.flagged {
-    fill: none;
+    fill: var(--paper);
     stroke: var(--mark);
     stroke-width: 1.3;
   }
