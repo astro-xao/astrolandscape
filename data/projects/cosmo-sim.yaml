@@ -1,0 +1,12 @@
+name: cosmo-sim
+category: simulation
+subcategory: n-body-cosmology
+source: open
+repo: https://github.com/tellewsen/cosmo-sim
+license: GPL-3.0-or-later
+languages: [Rust]
+tags:
+  audience: [research]
+description:
+  en: Cosmological N-body code in Rust with adaptive mesh refinement, multigrid solvers and modified-gravity experiments.
+  zh: Rust 宇宙学 N 体程序，支持自适应网格细化、多重网格求解与修改引力实验。

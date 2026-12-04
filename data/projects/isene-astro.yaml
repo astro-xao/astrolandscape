@@ -1,0 +1,15 @@
+name: astro
+category: visualization
+subcategory: planetarium
+source: open
+repo: https://github.com/isene/astro
+homepage: https://isene.github.io/fe2o3/
+license: Unlicense
+languages: [Rust]
+platforms: [linux, macos, windows]
+tags:
+  audience: [amateur, education]
+  wavelength: [optical]
+description:
+  en: Terminal amateur astronomy suite with an interactive sky panel, telescope catalog and eyepiece calculations.
+  zh: 终端业余天文套件：交互星图面板、望远镜目录与目镜视场计算。

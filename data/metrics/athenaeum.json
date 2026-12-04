@@ -1,0 +1,21 @@
+{
+  "slug": "athenaeum",
+  "repo": "eg013ra1n/athenaeum",
+  "fetchedAt": "2026-12-04T04:25:20.618Z",
+  "stars": 13,
+  "forks": 3,
+  "archived": false,
+  "pushedAt": "2026-12-01T09:16:25Z",
+  "createdAt": "2025-10-27T18:09:24Z",
+  "ownerType": "User",
+  "commits90": 2187,
+  "commits365": 3801,
+  "lastReleaseAt": "2026-12-01T07:55:18Z",
+  "issuesSampled": 2,
+  "issueResponseDays": 17.33,
+  "prsSampled": 21,
+  "prMergeRate": 0.571,
+  "prMedianMergeDays": 0,
+  "contributors": 2,
+  "topContributorShare": 0.996
+}

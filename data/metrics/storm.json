@@ -1,0 +1,21 @@
+{
+  "slug": "storm",
+  "repo": "vincentvanlaer/storm",
+  "fetchedAt": "2026-12-04T04:25:20.618Z",
+  "stars": 5,
+  "forks": 2,
+  "archived": false,
+  "pushedAt": "2026-11-27T11:13:46Z",
+  "createdAt": "2024-01-23T11:02:02Z",
+  "ownerType": "User",
+  "commits90": 4,
+  "commits365": 32,
+  "lastReleaseAt": "2026-01-12T14:14:46Z",
+  "issuesSampled": 1,
+  "issueResponseDays": 1.55,
+  "prsSampled": 0,
+  "prMergeRate": null,
+  "prMedianMergeDays": null,
+  "contributors": 1,
+  "topContributorShare": 1
+}

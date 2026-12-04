@@ -1,0 +1,12 @@
+name: Outfit
+category: ephemeris
+subcategory: orbit-determination
+source: available
+repo: https://github.com/FusRoman/Outfit
+license: CECILL-C
+languages: [Rust]
+tags:
+  audience: [research]
+description:
+  en: Orbit determination and propagation for small Solar System bodies with MPC, ADES, Gauss IOD and JPL ephemeris support.
+  zh: 小太阳系天体定轨与传播，支持 MPC、ADES、Gauss 初轨与 JPL 星历等数据格式。

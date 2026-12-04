@@ -1,0 +1,13 @@
+name: tetra3rs
+category: ephemeris
+subcategory: plate-solving
+source: open
+repo: https://github.com/ssmichael1/tetra3rs
+license: MIT OR Apache-2.0
+languages: [Rust]
+tags:
+  audience: [research, amateur, observatory]
+  wavelength: [optical]
+description:
+  en: Fast Rust plate solver implementing ESA tetra3-style lost-in-space star pattern matching for camera fields.
+  zh: 实现 ESA tetra3 类星图匹配的 Rust 快速 plate solver，用于相机视场解算。

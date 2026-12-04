@@ -1,0 +1,12 @@
+name: siderust
+category: ephemeris
+subcategory: reference-systems
+source: open
+repo: https://github.com/Siderust/siderust
+license: AGPL-3.0-or-later
+languages: [Rust]
+tags:
+  audience: [research, observatory]
+description:
+  en: Typed Rust astrometry and satellite-mechanics library for frames, ephemerides, time scales and observation geometry.
+  zh: 类型安全的 Rust 天体测量与卫星力学库，覆盖参考架、历元、时间尺度与观测几何。

@@ -1,0 +1,13 @@
+name: adam_core
+category: simulation
+subcategory: orbital-dynamics
+source: open
+repo: https://github.com/B612-Asteroid-Institute/adam_core
+homepage: https://github.com/B612-Asteroid-Institute/adam_core
+license: MIT
+languages: [Rust, Python]
+tags:
+  audience: [research]
+description:
+  en: Astrodynamics utilities from the Asteroid Institute for propagating and analyzing small-body orbits at survey scale.
+  zh: B612 小行星研究所的轨道动力学工具，用于巡天尺度的小天体轨道传播与分析。

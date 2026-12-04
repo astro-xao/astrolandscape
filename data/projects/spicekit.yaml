@@ -1,0 +1,13 @@
+name: spicekit
+category: ephemeris
+subcategory: ephemerides
+source: open
+repo: https://github.com/B612-Asteroid-Institute/spicekit
+license: MIT
+languages: [Rust]
+standards: [SPICE]
+tags:
+  audience: [research, observatory]
+description:
+  en: Pure-Rust reader for NASA SPICE kernel formats (SPK, PCK, DAF) without linking CSpice.
+  zh: 纯 Rust 实现的 NASA SPICE 核文件（SPK、PCK、DAF）读取器，无需链接 CSpice。

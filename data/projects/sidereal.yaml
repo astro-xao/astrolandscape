@@ -1,0 +1,14 @@
+name: sidereal
+category: reduction
+subcategory: calibration-stacking
+source: open
+repo: https://github.com/sidereal-io/sidereal
+license: MIT
+languages: [Rust]
+platforms: [linux, macos, windows]
+tags:
+  audience: [amateur]
+  wavelength: [optical]
+description:
+  en: Syncs astrophotography photos from Immich, plate-solves them and writes searchable celestial metadata.
+  zh: 从 Immich 同步天文照片，plate solve 后写入可检索的天球元数据。

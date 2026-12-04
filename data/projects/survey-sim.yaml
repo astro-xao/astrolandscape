@@ -1,0 +1,13 @@
+name: survey-sim
+category: observatory
+subcategory: planning
+source: open
+repo: https://github.com/nuclear-multimessenger-astronomy/survey-sim
+license: GPL-3.0-or-later
+languages: [Rust]
+tags:
+  audience: [research]
+  wavelength: [multi]
+description:
+  en: Simulates survey cadence and efficiency for multimessenger and nuclear-astrophysics observing strategies.
+  zh: 模拟多信使与核天体物理巡天的观测节奏与效率，用于策略设计。

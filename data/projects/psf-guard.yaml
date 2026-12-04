@@ -1,0 +1,14 @@
+name: psf-guard
+category: observatory
+subcategory: acquisition-suites
+source: open
+repo: https://github.com/theatrus/psf-guard
+license: Apache-2.0
+languages: [Rust]
+platforms: [linux, macos, windows]
+tags:
+  audience: [amateur, observatory]
+  wavelength: [optical]
+description:
+  en: Automates astrophotography session QA—tracking, pointing and frame-quality checks from metadata and star profiles.
+  zh: 根据元数据与星像剖面对天文摄影会话做自动质检，覆盖跟踪、指向与帧质量。

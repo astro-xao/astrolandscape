@@ -1,0 +1,14 @@
+name: BOOM
+category: reduction
+subcategory: survey-pipelines
+source: open
+repo: https://github.com/boom-astro/boom
+homepage: https://babamul.caltech.edu
+license: MIT
+languages: [Rust]
+tags:
+  audience: [research, observatory]
+  wavelength: [multi]
+description:
+  en: Rust astronomical alert broker that ingests, filters and enriches transient streams for multimessenger follow-up.
+  zh: 用 Rust 实现的天文 alert 经纪服务，接收、筛选并充实暂现源告警流，支持多信使后随观测。

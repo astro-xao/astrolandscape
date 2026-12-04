@@ -1,0 +1,14 @@
+name: rustafits
+category: reduction
+subcategory: calibration-stacking
+source: open
+repo: https://github.com/eg013ra1n/rustafits
+license: Apache-2.0
+languages: [Rust]
+platforms: [linux, macos, windows]
+tags:
+  audience: [amateur]
+  wavelength: [optical]
+description:
+  en: Converts astrophotography FITS and XISF frames to JPEG with debayering, auto-stretch and SIMD-accelerated batching.
+  zh: 将天文摄影 FITS/XISF 转为 JPEG，支持去马赛克、自动拉伸与 SIMD 批量处理。

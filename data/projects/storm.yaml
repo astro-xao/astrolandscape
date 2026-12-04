@@ -1,0 +1,12 @@
+name: StORM
+category: simulation
+subcategory: stellar-evolution
+source: open
+repo: https://github.com/VincentVanlaer/StORM
+license: GPL-3.0-or-later
+languages: [Rust]
+tags:
+  audience: [research]
+description:
+  en: Computes stellar oscillation modes with rotation for asteroseismology and interior structure studies.
+  zh: 计算含自转效应的恒星振荡本征模，用于星震学与内部结构研究。

@@ -1,0 +1,14 @@
+name: astroframe-rs
+category: core
+subcategory: fits-io
+source: open
+repo: https://github.com/macourteau/astroframe-rs
+license: Apache-2.0
+languages: [Rust]
+standards: [FITS]
+tags:
+  audience: [amateur, research]
+  wavelength: [optical]
+description:
+  en: Decode-only Rust reader for FITS and XISF astronomical image frames in stacking and viewer pipelines.
+  zh: 只读 Rust 解码器，读取 FITS 与 XISF 天文图像帧，供叠加与查看管线使用。

@@ -28,6 +28,47 @@
 - { name: seiza, source: open, url: "https://github.com/theatrus/seiza" }  # crates.io, young (2026-07) but released and used
 - { name: fitsio-pure, source: open, url: "https://github.com/OrbitalCommons/fitsio-pure" }  # pure-Rust FITS, requested 2026-12-03
 
+# --- Rust astronomy batch from GitHub search (2026-12-03) ---
+- { name: mwa_hyperdrive, source: open, url: "https://github.com/MWATelescope/mwa_hyperdrive" }
+- { name: boom, source: open, url: "https://github.com/boom-astro/boom" }
+- { name: adam_core, source: open, url: "https://github.com/B612-Asteroid-Institute/adam_core" }
+- { name: spicekit, source: open, url: "https://github.com/B612-Asteroid-Institute/spicekit" }
+- { name: fitsrs, source: open, url: "https://github.com/cds-astro/fitsrs" }
+- { name: cds-healpix-rust, source: open, url: "https://github.com/cds-astro/cds-healpix-rust" }
+- { name: cds-fitstable-rust, source: open, url: "https://github.com/cds-astro/cds-fitstable-rust" }
+- { name: cds-moc-rust, source: open, url: "https://github.com/cds-astro/cds-moc-rust" }
+- { name: cds-mapproj-rust, source: open, url: "https://github.com/cds-astro/cds-mapproj-rust" }
+- { name: survey-sim, source: open, url: "https://github.com/nuclear-multimessenger-astronomy/survey-sim" }
+- { name: FlexMESA, source: open, url: "https://github.com/joshspeagle/FlexMESA" }
+- { name: empyrean, source: open, url: "https://github.com/Empyrean-Dynamics/empyrean" }
+- { name: siderust, source: open, url: "https://github.com/Siderust/siderust" }
+- { name: Outfit, source: open, url: "https://github.com/FusRoman/Outfit" }
+- { name: spacerocks, source: open, url: "https://github.com/kjnapier/spacerocks" }
+- { name: lightcurve-fitting, source: open, url: "https://github.com/boom-astro/lightcurve-fitting" }
+- { name: exodata, source: open, url: "https://github.com/oiwn/exodata" }
+- { name: psf-guard, source: open, url: "https://github.com/theatrus/psf-guard" }
+- { name: tetra3rs, source: open, url: "https://github.com/ssmichael1/tetra3rs" }
+- { name: cedar-server, source: open, url: "https://github.com/smroid/cedar-server" }
+- { name: athenaeum, source: open, url: "https://github.com/eg013ra1n/athenaeum" }
+- { name: starfield, source: open, url: "https://github.com/OrbitalCommons/starfield" }
+- { name: zodiacal, source: open, url: "https://github.com/OrbitalCommons/zodiacal" }
+- { name: sidereal, source: open, url: "https://github.com/sidereal-io/sidereal" }
+- { name: unisolver, source: open, url: "https://github.com/UMa-Technology/unisolver" }
+- { name: StORM, source: open, url: "https://github.com/VincentVanlaer/StORM" }
+- { name: ascom-alpaca-rs, source: open, url: "https://github.com/RReverser/ascom-alpaca-rs" }
+- { name: apsis, source: open, url: "https://github.com/GabrielEstefanski/apsis" }
+- { name: gadget-ng, source: open, url: "https://github.com/cavazquez/gadget-ng" }
+- { name: cosmo-sim, source: open, url: "https://github.com/tellewsen/cosmo-sim" }
+- { name: hydrax, source: open, url: "https://github.com/isaac-cf-wong/hydrax" }
+- { name: skyshot-solver, source: open, url: "https://github.com/ashtree74/skyshot-solver" }
+- { name: Fayde, source: open, url: "https://github.com/shaneryall/Fayde" }
+- { name: solunatus, source: open, url: "https://github.com/FunKite/solunatus" }
+- { name: rustafits, source: open, url: "https://github.com/eg013ra1n/rustafits" }
+- { name: solvemyastro, source: open, url: "https://github.com/eg013ra1n/solvemyastro" }
+- { name: fits-header, source: open, url: "https://github.com/nightwatch-astro/fits-header" }
+- { name: astroframe-rs, source: open, url: "https://github.com/macourteau/astroframe-rs" }
+- { name: isene-astro, source: open, url: "https://github.com/isene/astro" }
+
 # --- closed source (listed, never scored) ---
 - { name: PixInsight, source: closed, url: "https://pixinsight.com" }
 - { name: MaxIm DL, source: closed, url: "https://diffractionlimited.com/product/maxim-dl/" }

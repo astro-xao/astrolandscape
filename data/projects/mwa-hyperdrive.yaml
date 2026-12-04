@@ -1,0 +1,14 @@
+name: mwa_hyperdrive
+category: reduction
+subcategory: interferometry
+source: open
+repo: https://github.com/MWATelescope/mwa_hyperdrive
+homepage: https://MWATelescope.github.io/mwa_hyperdrive
+license: MPL-2.0
+languages: [Rust]
+tags:
+  audience: [research, observatory]
+  wavelength: [radio]
+description:
+  en: Calibrates and processes Murchison Widefield Array visibilities for radio interferometric imaging pipelines.
+  zh: 校准并处理 Murchison 宽视场阵列（MWA）干涉可见度，用于射电干涉成像管线。

@@ -1,0 +1,14 @@
+name: skyshot-solver
+category: ephemeris
+subcategory: plate-solving
+source: open
+repo: https://github.com/ashtree74/skyshot-solver
+homepage: https://skyshot.app
+license: Apache-2.0
+languages: [Rust]
+tags:
+  audience: [amateur, research]
+  wavelength: [optical]
+description:
+  en: Rust blind plate-solving library and CLI using learned star-quad keys for fast wide-field astrometry.
+  zh: 使用学习型星四点特征的 Rust 盲 plate solving 库与 CLI，面向大视场快速天体测量。

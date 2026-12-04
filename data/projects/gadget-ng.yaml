@@ -1,0 +1,12 @@
+name: gadget-ng
+category: simulation
+subcategory: n-body-cosmology
+source: open
+repo: https://github.com/cavazquez/gadget-ng
+license: GPL-3.0-or-later
+languages: [Rust]
+tags:
+  audience: [research]
+description:
+  en: N-body cosmological simulator with leapfrog KDK, Barnes–Hut and MPI snapshots, architecturally inspired by GADGET-4.
+  zh: 宇宙学 N 体模拟器，含 leapfrog KDK、Barnes–Hut 与 MPI 快照输出，架构借鉴 GADGET-4。

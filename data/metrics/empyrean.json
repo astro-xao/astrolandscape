@@ -1,0 +1,21 @@
+{
+  "slug": "empyrean",
+  "repo": "empyrean-dynamics/empyrean",
+  "fetchedAt": "2026-12-04T04:25:20.618Z",
+  "stars": 6,
+  "forks": 0,
+  "archived": false,
+  "pushedAt": "2026-12-03T06:00:37Z",
+  "createdAt": "2026-06-23T13:02:58Z",
+  "ownerType": "Organization",
+  "commits90": 15,
+  "commits365": 65,
+  "lastReleaseAt": "2026-12-03T05:58:05Z",
+  "issuesSampled": 0,
+  "issueResponseDays": null,
+  "prsSampled": 30,
+  "prMergeRate": 0.967,
+  "prMedianMergeDays": 0.32,
+  "contributors": 2,
+  "topContributorShare": 0.785
+}

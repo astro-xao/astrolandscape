@@ -1,0 +1,13 @@
+name: hydrax
+category: simulation
+subcategory: hydro-mhd
+source: open
+repo: https://github.com/isaac-cf-wong/hydrax
+license: BSD-3-Clause
+languages: [Rust]
+tags:
+  audience: [research]
+  wavelength: [gw]
+description:
+  en: Verified Rust framework for simulating gravitational-wave emission from core-collapse supernovae.
+  zh: 用于核心坍缩超新星引力波模拟的可验证 Rust 框架。

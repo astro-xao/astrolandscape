@@ -1,0 +1,14 @@
+name: fitsrs
+category: core
+subcategory: fits-io
+source: open
+repo: https://github.com/cds-astro/fitsrs
+license: Apache-2.0
+languages: [Rust]
+standards: [FITS]
+tags:
+  audience: [research, observatory]
+  wavelength: [multi]
+description:
+  en: Pure-Rust FITS reader and writer from CDS Strasbourg for pipelines and language bindings.
+  zh: 斯特拉斯堡 CDS 的纯 Rust FITS 读写库，供管线与各语言绑定使用。

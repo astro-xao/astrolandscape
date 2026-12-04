@@ -1,0 +1,13 @@
+name: zodiacal
+category: ephemeris
+subcategory: plate-solving
+source: open
+repo: https://github.com/OrbitalCommons/zodiacal
+license: Apache-2.0
+languages: [Rust]
+tags:
+  audience: [research, amateur]
+  wavelength: [optical]
+description:
+  en: Blind astrometry library in Rust that matches star fields to catalogs without an initial pointing guess.
+  zh: 纯 Rust 实现的盲天体测量库，在无初始指向估计时通过星表匹配解算天区。

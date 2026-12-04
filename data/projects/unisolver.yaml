@@ -1,0 +1,13 @@
+name: unisolver
+category: ephemeris
+subcategory: plate-solving
+source: open
+repo: https://github.com/UMa-Technology/unisolver
+license: Apache-2.0
+languages: [Rust]
+tags:
+  audience: [amateur, education]
+  wavelength: [optical]
+description:
+  en: Offline plate solver with a Rust core, C ABI and Flutter bindings built on tetra3rs for mobile and desktop.
+  zh: 基于 tetra3rs 的离线 plate solver，Rust 核心并提供 C ABI 与 Flutter 绑定，面向移动端与桌面。

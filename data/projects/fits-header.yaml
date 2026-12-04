@@ -1,0 +1,14 @@
+name: fits-header
+category: core
+subcategory: fits-io
+source: open
+repo: https://github.com/nightwatch-astro/fits-header
+license: MPL-2.0
+languages: [Rust]
+standards: [FITS]
+tags:
+  audience: [research, amateur]
+  wavelength: [multi]
+description:
+  en: Dependency-free std-only Rust crate to parse, edit and serialize FITS headers without touching pixel arrays.
+  zh: 零依赖、仅 std 的 Rust crate，解析、编辑并序列化 FITS 头，不读写像素数据。

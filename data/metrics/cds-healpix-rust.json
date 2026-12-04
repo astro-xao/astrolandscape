@@ -1,0 +1,21 @@
+{
+  "slug": "cds-healpix-rust",
+  "repo": "cds-astro/cds-healpix-rust",
+  "fetchedAt": "2026-12-04T04:25:20.618Z",
+  "stars": 33,
+  "forks": 15,
+  "archived": false,
+  "pushedAt": "2026-12-01T15:05:16Z",
+  "createdAt": "2019-01-17T14:00:08Z",
+  "ownerType": "Organization",
+  "commits90": 19,
+  "commits365": 48,
+  "lastReleaseAt": "2026-11-17T13:12:23Z",
+  "issuesSampled": 18,
+  "issueResponseDays": 4.81,
+  "prsSampled": 14,
+  "prMergeRate": 0.786,
+  "prMedianMergeDays": 13.51,
+  "contributors": 10,
+  "topContributorShare": 0.888
+}

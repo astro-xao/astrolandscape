@@ -1,0 +1,13 @@
+name: lightcurve-fitting
+category: inference
+subcategory: time-series
+source: open
+repo: https://github.com/boom-astro/lightcurve-fitting
+license: MIT
+languages: [Rust]
+tags:
+  audience: [research]
+  wavelength: [optical]
+description:
+  en: Parametric and nonparametric light-curve fitting in Rust for variable and transient alert follow-up.
+  zh: Rust 实现的参数化与非参数化光变曲线拟合，服务于变星与暂现源告警后随。

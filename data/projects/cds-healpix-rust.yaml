@@ -1,0 +1,13 @@
+name: cds-healpix-rust
+category: core
+subcategory: wcs
+source: open
+repo: https://github.com/cds-astro/cds-healpix-rust
+license: Apache-2.0
+languages: [Rust]
+tags:
+  audience: [research, observatory]
+  wavelength: [multi]
+description:
+  en: CDS HEALPix pixelization library in Rust with Python, WebAssembly and other bindings.
+  zh: CDS 的 HEALPix 像素化 Rust 库，并提供 Python、WebAssembly 等绑定。

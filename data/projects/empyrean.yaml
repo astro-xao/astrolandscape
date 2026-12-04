@@ -1,0 +1,13 @@
+name: empyrean
+category: ephemeris
+subcategory: orbit-determination
+source: open
+repo: https://github.com/Empyrean-Dynamics/empyrean
+homepage: https://www.empyrean-dynamics.com
+license: BSD-3-Clause
+languages: [Rust, Python]
+tags:
+  audience: [research]
+description:
+  en: Uncertainty-aware orbit propagation, ephemeris generation and event detection for asteroids and comets via automatic differentiation.
+  zh: 基于自动微分的小行星与彗星轨道传播、历元生成与事件检测，强调不确定性量化。

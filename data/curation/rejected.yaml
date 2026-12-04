@@ -399,3 +399,11 @@
   reason: not-astronomy
   note: general missing-data imputation (R)
   date: 2026-12-04
+- key: github:cds-astro/cds-moc-rust
+  reason: duplicate
+  note: Rust core of MOCPy; landscape lists mocpy
+  date: 2026-12-04
+- key: github:shaneryall/fayde
+  reason: other
+  note: revisit when plate solver matures beyond single-author alpha
+  date: 2026-12-04

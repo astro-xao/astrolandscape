@@ -1,0 +1,14 @@
+name: cds-fitstable-rust
+category: core
+subcategory: fits-io
+source: open
+repo: https://github.com/cds-astro/cds-fitstable-rust
+license: LGPL-3.0-or-later
+languages: [Rust]
+standards: [FITS]
+tags:
+  audience: [research]
+  wavelength: [multi]
+description:
+  en: Native Rust library to read tabular extensions in FITS files from CDS.
+  zh: CDS 出品的原生 Rust 库，用于读取 FITS 文件中的表格扩展。

@@ -1,0 +1,21 @@
+{
+  "slug": "apsis",
+  "repo": "gabrielestefanski/apsis",
+  "fetchedAt": "2026-12-04T04:25:20.618Z",
+  "stars": 4,
+  "forks": 0,
+  "archived": false,
+  "pushedAt": "2026-07-04T21:08:27Z",
+  "createdAt": "2026-04-02T17:04:39Z",
+  "ownerType": "User",
+  "commits90": 0,
+  "commits365": 813,
+  "lastReleaseAt": "2026-07-04T20:17:45Z",
+  "issuesSampled": 0,
+  "issueResponseDays": null,
+  "prsSampled": 30,
+  "prMergeRate": 1,
+  "prMedianMergeDays": 0.03,
+  "contributors": 1,
+  "topContributorShare": 1
+}

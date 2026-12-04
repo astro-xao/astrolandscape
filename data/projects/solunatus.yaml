@@ -1,0 +1,13 @@
+name: solunatus
+category: observatory
+subcategory: planning
+source: open
+repo: https://github.com/FunKite/solunatus
+license: MIT
+languages: [Rust]
+tags:
+  audience: [amateur]
+  wavelength: [optical]
+description:
+  en: Terminal and library for golden-hour, Moon-free and planetary observing windows with an offline astronomy dashboard.
+  zh: 终端与库：离线计算黄金时刻、无月夜与行星观测窗口，并提供天文观测面板。

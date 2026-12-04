@@ -1,0 +1,12 @@
+name: apsis
+category: simulation
+subcategory: orbital-dynamics
+source: open
+repo: https://github.com/GabrielEstefanski/apsis
+license: Apache-2.0
+languages: [Rust]
+tags:
+  audience: [research]
+description:
+  en: Composable N-body integrator where perturbations ship as independent Rust crates with CI validation against REBOUND.
+  zh: 可组合的 N 体积分器，摄动以独立 Rust crate 提供，并经 CI 对照 REBOUND 验证。

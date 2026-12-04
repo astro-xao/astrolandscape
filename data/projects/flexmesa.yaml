@@ -1,0 +1,12 @@
+name: FlexMESA
+category: simulation
+subcategory: stellar-evolution
+source: open
+repo: https://github.com/joshspeagle/FlexMESA
+license: GPL-3.0-or-later
+languages: [Rust]
+tags:
+  audience: [research]
+description:
+  en: Experimental Rust rearchitecture of MESA stellar-evolution physics aimed at a more modular, extensible codebase.
+  zh: 以模块化、可扩展为目标的 MESA 恒星演化物理 Rust 重构实验项目。

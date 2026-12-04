@@ -1,0 +1,14 @@
+name: cds-mapproj-rust
+category: core
+subcategory: wcs
+source: open
+repo: https://github.com/cds-astro/cds-mapproj-rust
+license: Apache-2.0
+languages: [Rust]
+standards: [WCS, FITS]
+tags:
+  audience: [research]
+  wavelength: [multi]
+description:
+  en: Rust implementation of FITS/WCS celestial map projections used in CDS sky-region tools.
+  zh: CDS 天区工具所用的 FITS/WCS 天球地图投影 Rust 实现。

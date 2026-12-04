@@ -1,0 +1,21 @@
+{
+  "slug": "ascom-alpaca-rs",
+  "repo": "rreverser/ascom-alpaca-rs",
+  "fetchedAt": "2026-12-04T04:25:20.618Z",
+  "stars": 25,
+  "forks": 3,
+  "archived": false,
+  "pushedAt": "2026-10-19T11:51:58Z",
+  "createdAt": "2023-03-18T21:47:25Z",
+  "ownerType": "User",
+  "commits90": 1,
+  "commits365": 54,
+  "lastReleaseAt": "2026-01-13T15:26:44Z",
+  "issuesSampled": 5,
+  "issueResponseDays": 0.4,
+  "prsSampled": 19,
+  "prMergeRate": 0.579,
+  "prMedianMergeDays": 12.36,
+  "contributors": 2,
+  "topContributorShare": 0.981
+}

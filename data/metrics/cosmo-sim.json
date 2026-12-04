@@ -1,0 +1,21 @@
+{
+  "slug": "cosmo-sim",
+  "repo": "tellewsen/cosmo-sim",
+  "fetchedAt": "2026-12-04T04:25:20.618Z",
+  "stars": 0,
+  "forks": 0,
+  "archived": false,
+  "pushedAt": "2026-11-22T09:45:39Z",
+  "createdAt": "2026-03-12T19:15:50Z",
+  "ownerType": "User",
+  "commits90": 4,
+  "commits365": 140,
+  "lastReleaseAt": "2026-04-23T17:58:28Z",
+  "issuesSampled": 0,
+  "issueResponseDays": null,
+  "prsSampled": 2,
+  "prMergeRate": 1,
+  "prMedianMergeDays": 1.43,
+  "contributors": 2,
+  "topContributorShare": 0.864
+}

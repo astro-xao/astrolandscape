@@ -1,0 +1,12 @@
+name: exodata
+category: data-access
+subcategory: catalogs-crossmatch
+source: open
+repo: https://github.com/oiwn/exodata
+license: AGPL-3.0-or-later
+languages: [Rust]
+tags:
+  audience: [research]
+description:
+  en: Maintains a modern exoplanet catalog API and data layer for exploration, cross-matching and downstream apps.
+  zh: 维护现代系外行星目录 API 与数据层，供检索、交叉证认与下游应用使用。

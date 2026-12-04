@@ -1,0 +1,14 @@
+name: athenaeum
+category: reduction
+subcategory: calibration-stacking
+source: open
+repo: https://github.com/eg013ra1n/athenaeum
+license: Apache-2.0
+languages: [Rust]
+platforms: [linux, macos, windows]
+tags:
+  audience: [amateur]
+  wavelength: [optical]
+description:
+  en: Catalog manager for astrophotography FITS and XISF frames—metadata, calibration matching, masters and export.
+  zh: 天文摄影 FITS/XISF 帧目录管理：元数据、校准帧匹配、主帧生成与导出。

@@ -1,0 +1,14 @@
+name: ascom-alpaca-rs
+category: observatory
+subcategory: device-protocols
+source: open
+repo: https://github.com/RReverser/ascom-alpaca-rs
+license: Apache-2.0
+languages: [Rust]
+tags:
+  audience: [amateur, observatory]
+  wavelength: [optical]
+standards: [Alpaca, ASCOM]
+description:
+  en: Cross-platform Rust library for the ASCOM Alpaca REST API to control mounts, cameras and other observatory devices.
+  zh: 跨平台 Rust 库，实现 ASCOM Alpaca REST API，用于控制赤道仪、相机等观测设备。

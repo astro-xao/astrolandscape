@@ -1,0 +1,12 @@
+name: spacerocks
+category: ephemeris
+subcategory: ephemerides
+source: open
+repo: https://github.com/kjnapier/spacerocks
+license: GPL-3.0-or-later
+languages: [Rust, Python]
+tags:
+  audience: [research]
+description:
+  en: Tools for solar-system dynamics, ephemerides and linking survey observations to small-body orbits.
+  zh: 太阳系动力学与星历工具，用于将巡天观测与小天体轨道关联。

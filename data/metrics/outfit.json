@@ -1,0 +1,21 @@
+{
+  "slug": "outfit",
+  "repo": "fusroman/outfit",
+  "fetchedAt": "2026-12-04T04:25:20.618Z",
+  "stars": 6,
+  "forks": 1,
+  "archived": false,
+  "pushedAt": "2026-11-04T14:54:53Z",
+  "createdAt": "2025-02-12T16:58:55Z",
+  "ownerType": "User",
+  "commits90": 27,
+  "commits365": 99,
+  "lastReleaseAt": "2026-11-04T14:54:54Z",
+  "issuesSampled": 0,
+  "issueResponseDays": null,
+  "prsSampled": 30,
+  "prMergeRate": 0.933,
+  "prMedianMergeDays": 0.8,
+  "contributors": 1,
+  "topContributorShare": 1
+}

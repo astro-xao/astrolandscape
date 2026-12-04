@@ -1,0 +1,13 @@
+name: solvemyastro
+category: ephemeris
+subcategory: plate-solving
+source: open
+repo: https://github.com/eg013ra1n/solvemyastro
+license: Apache-2.0
+languages: [Rust]
+tags:
+  audience: [amateur]
+  wavelength: [optical]
+description:
+  en: Plate solver for astrophotography with gnomonic projection, quad matching and SIP or affine WCS fitting.
+  zh: 面向天文摄影的 plate solver，含 gnomonic 投影、四点匹配与 SIP/仿射 WCS 拟合。

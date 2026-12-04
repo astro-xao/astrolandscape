@@ -1,0 +1,21 @@
+{
+  "slug": "zodiacal",
+  "repo": "orbitalcommons/zodiacal",
+  "fetchedAt": "2026-12-04T04:25:20.618Z",
+  "stars": 3,
+  "forks": 1,
+  "archived": false,
+  "pushedAt": "2026-11-06T23:48:38Z",
+  "createdAt": "2026-02-06T22:15:32Z",
+  "ownerType": "Organization",
+  "commits90": 20,
+  "commits365": 120,
+  "lastReleaseAt": "2026-04-29T19:03:33Z",
+  "issuesSampled": 30,
+  "issueResponseDays": 0.66,
+  "prsSampled": 30,
+  "prMergeRate": 0.9,
+  "prMedianMergeDays": 0,
+  "contributors": 1,
+  "topContributorShare": 1
+}

@@ -1,0 +1,21 @@
+{
+  "slug": "starfield",
+  "repo": "orbitalcommons/starfield",
+  "fetchedAt": "2026-12-04T04:25:20.618Z",
+  "stars": 10,
+  "forks": 1,
+  "archived": false,
+  "pushedAt": "2026-10-05T17:34:18Z",
+  "createdAt": "2025-04-07T22:01:49Z",
+  "ownerType": "Organization",
+  "commits90": 45,
+  "commits365": 129,
+  "lastReleaseAt": "2026-10-04T17:16:56Z",
+  "issuesSampled": 0,
+  "issueResponseDays": null,
+  "prsSampled": 30,
+  "prMergeRate": 0.967,
+  "prMedianMergeDays": 0.01,
+  "contributors": 1,
+  "topContributorShare": 1
+}

@@ -1,0 +1,12 @@
+name: starfield
+category: data-access
+subcategory: archive-clients
+source: open
+repo: https://github.com/OrbitalCommons/starfield
+license: MIT
+languages: [Rust]
+tags:
+  audience: [research, amateur]
+description:
+  en: Rust client ecosystem for fetching and caching public astronomical catalogs and ephemeris products locally.
+  zh: Rust 天文数据客户端生态，在本地拉取并缓存公开星表与历表产品。

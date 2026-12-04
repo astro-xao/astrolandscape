@@ -1,0 +1,21 @@
+{
+  "slug": "cedar-server",
+  "repo": "smroid/cedar-server",
+  "fetchedAt": "2026-12-04T04:25:20.618Z",
+  "stars": 25,
+  "forks": 7,
+  "archived": false,
+  "pushedAt": "2026-11-21T22:09:45Z",
+  "createdAt": "2023-07-26T04:37:11Z",
+  "ownerType": "User",
+  "commits90": 68,
+  "commits365": 358,
+  "lastReleaseAt": null,
+  "issuesSampled": 5,
+  "issueResponseDays": 0.64,
+  "prsSampled": 30,
+  "prMergeRate": 0.7,
+  "prMedianMergeDays": 0.31,
+  "contributors": 3,
+  "topContributorShare": 0.923
+}

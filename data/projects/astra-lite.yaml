@@ -1,0 +1,14 @@
+name: AstraLite
+category: observatory
+subcategory: acquisition-suites
+source: open
+repo: https://github.com/art-den/astra_lite
+license: MIT
+languages: [Rust]
+platforms: [linux]
+tags:
+  audience: [amateur]
+  wavelength: [optical]
+description:
+  en: Deep-sky astrophotography capture and live stacking for low-power Linux PCs such as Raspberry Pi boards.
+  zh: 面向树莓派等低功耗 Linux 设备的深空天文摄影采集与实时叠加软件。
