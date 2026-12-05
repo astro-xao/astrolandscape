@@ -1,13 +1,14 @@
 /**
  * Logo candidate finder (curation aid, not part of the build).
  *
- * For each project it scans the homepage HTML and the GitHub README for images that look like
+ * For each project it scans the homepage HTML, the GitHub README, and GitHub repo metadata
+ * (Organization avatar and custom OpenGraph social preview) for images that look like
  * a logo (file name / alt / class mentions "logo", apple-touch-icon, large icons, og:image),
  * downloads them to scripts/out/logos/<slug>/, and writes a contact sheet
  * scripts/out/logos/index.html for a curator to pick from. Picks go into data/logos.yaml,
- * then `npm run logos` downloads them into src/assets/logos/.
+ * then `npm run logos` downloads them into public/logos/.
  *
- *   npx tsx scripts/logos/candidates.ts [slug…]
+ *   npx tsx scripts/logos/candidates.ts [--missing] [slug…]
  */
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -16,7 +17,7 @@ import { githubToken } from '../seed/lib.ts';
 
 const OUT = 'scripts/out/logos';
 const UA = { 'User-Agent': 'astrolandscape-logo-finder (+https://landscape.huxulm.dev)' };
-const MAX_PER_PROJECT = 8;
+const MAX_PER_PROJECT = 10;
 
 type Candidate = { url: string; why: string };
 
@@ -76,6 +77,38 @@ async function readme(repo: string, token: string) {
   return r ? { text: r.text, url: `https://github.com/${gh}/blob/HEAD/` } : null;
 }
 
+/** GitHub Organization avatar (never personal User avatars) and custom repo social preview. */
+async function githubMeta(repo: string, token: string): Promise<Candidate[]> {
+  const m = /github\.com\/([^/]+)\/([^/#?]+)/.exec(repo);
+  if (!m) return [];
+  const owner = m[1];
+  const name = m[2].replace(/\.git$/, '');
+  try {
+    const r = await fetch('https://api.github.com/graphql', {
+      method: 'POST',
+      headers: { ...UA, Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        query: `query($owner:String!,$name:String!){repository(owner:$owner,name:$name){usesCustomOpenGraphImage openGraphImageUrl owner{__typename avatarUrl(size:256)}}}`,
+        variables: { owner, name },
+      }),
+      signal: AbortSignal.timeout(15000),
+    });
+    if (!r.ok) return [];
+    const repoData = ((await r.json()) as any)?.data?.repository;
+    if (!repoData) return [];
+    const out: Candidate[] = [];
+    if (repoData.owner?.__typename === 'Organization' && repoData.owner.avatarUrl) {
+      out.push({ url: repoData.owner.avatarUrl, why: 'github org-avatar' });
+    }
+    if (repoData.usesCustomOpenGraphImage && repoData.openGraphImageUrl) {
+      out.push({ url: repoData.openGraphImageUrl, why: 'github og:image' });
+    }
+    return out;
+  } catch {
+    return [];
+  }
+}
+
 const EXT: Record<string, string> = {
   'image/svg+xml': 'svg',
   'image/png': 'png',
@@ -105,14 +138,17 @@ async function download(url: string, dir: string, i: number) {
   }
 }
 
-const only = process.argv.slice(2);
+const args = process.argv.slice(2);
+const missingOnly = args.includes('--missing');
+const only = args.filter((a) => a !== '--missing');
+const existingLogos: Record<string, string> = missingOnly ? (parse(readFileSync('data/logos.yaml', 'utf8')) ?? {}) : {};
 const token = githubToken();
 const projects = readdirSync('data/projects')
   .filter((f) => f.endsWith('.yaml'))
   .map((f) => ({ slug: f.replace(/\.yaml$/, ''), ...parse(readFileSync(join('data/projects', f), 'utf8')) }))
-  .filter((p) => !only.length || only.includes(p.slug));
+  .filter((p) => (!only.length || only.includes(p.slug)) && (!missingOnly || !existingLogos[p.slug]));
 
-if (!only.length) rmSync(OUT, { recursive: true, force: true });
+if (!only.length && !missingOnly) rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 
 const sheet: string[] = [];
@@ -124,10 +160,17 @@ await Promise.all(
       const dir = join(OUT, p.slug);
       rmSync(dir, { recursive: true, force: true });
       mkdirSync(dir, { recursive: true });
-      const pages = await Promise.all([p.homepage ? getText(p.homepage) : null, p.repo ? readme(p.repo, token) : null]);
+      const [ghCands, homePg, readmePg] = await Promise.all([
+        p.repo ? githubMeta(p.repo, token) : Promise.resolve([]),
+        p.homepage ? getText(p.homepage) : null,
+        p.repo ? readme(p.repo, token) : null,
+      ]);
+      const pages = [homePg, readmePg];
       const seen = new Set<string>();
-      const cands = pages
-        .flatMap((pg, j) => (pg ? fromHtml(pg.text, pg.url).map((c) => ({ ...c, why: `${j ? 'readme' : 'site'} ${c.why}` })) : []))
+      const cands = [
+        ...ghCands,
+        ...pages.flatMap((pg, j) => (pg ? fromHtml(pg.text, pg.url).map((c) => ({ ...c, why: `${j ? 'readme' : 'site'} ${c.why}` })) : [])),
+      ]
         .filter((c) => !seen.has(c.url) && seen.add(c.url))
         .slice(0, MAX_PER_PROJECT);
       const got: string[] = [];
