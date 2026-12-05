@@ -12,6 +12,8 @@ npx astrolandscape-search 导星 --lang zh
 npx astrolandscape-search "" --category simulation --min-health 70   # filter only, sorted by health
 npx astrolandscape-search get astropy                                # full record with health breakdown
 npx astrolandscape-search categories                                 # ids for --category
+npx astrolandscape-search alternatives sofa --rust-only              # modern/Rust replacements for a project
+npx astrolandscape-search gaps --priority p0                         # prioritized Rust modernization gaps
 ```
 
 Options: `--category <id|id/sub>`, `--language <name>`, `--min-health <0-100>`, `--source open|available|closed`, `--limit <n>`, `--json`, `--lang en|zh`, `--offline`.
@@ -32,7 +34,7 @@ Add to your MCP client configuration (Claude Desktop, Claude Code, Cursor…):
 
 For Claude Code: `claude mcp add astrolandscape -- npx -y astrolandscape-search mcp`.
 
-Tools: `search_projects` (query plus filters), `get_project` (by slug), and `list_categories`.
+Tools: `search_projects` (query plus filters), `get_project` (by slug), `list_categories`, `find_alternatives` (modern/Rust replacements for a slug), and `rust_gaps` (prioritized Rust modernization gaps).
 
 ## Agent skill
 

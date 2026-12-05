@@ -26,6 +26,9 @@ export interface Project {
   wavelength: string[];
   description: Localized;
   archived: boolean;
+  replaces?: string[];
+  bindings?: string[];
+  maturity?: 'prototype' | 'beta' | 'production' | null;
   health: number | null;
   dimensions: Partial<Record<'activity' | 'community' | 'adoption' | 'sustainability' | 'academic', number>>;
   flags: Array<'stale' | 'archived'>;
@@ -203,4 +206,47 @@ export function searchProjects(projects: Project[], categories: Category[], quer
       return { project, score: score + (project.health ?? 0) / 1000 };
     })
     .sort((a, b) => b.score - a.score);
+}
+
+export interface AlternativesResult {
+  target: Project;
+  directReplacements: Project[];
+  sameSubcategory: Project[];
+}
+
+/**
+ * Find modern or same-domain alternatives to a project by slug:
+ * 1. Direct replacements: projects whose `replaces` list includes `slug` (sorted by health).
+ * 2. Same-subcategory peers: other projects in the same category/subcategory (sorted by health).
+ */
+export function findAlternatives(
+  projects: Project[],
+  slug: string,
+  opts: { rustOnly?: boolean; limit?: number } = {},
+): AlternativesResult | null {
+  const needle = slug.toLowerCase();
+  const target = projects.find((p) => p.slug === needle);
+  if (!target) return null;
+
+  const isRust = (p: Project) => p.languages.some((l) => l.toLowerCase() === 'rust');
+  const keep = (p: Project) => !opts.rustOnly || isRust(p);
+
+  const directReplacements = projects
+    .filter((p) => p.slug !== target.slug && p.replaces?.includes(target.slug) && keep(p))
+    .sort(byHealth);
+
+  const directSlugs = new Set(directReplacements.map((p) => p.slug));
+  const sameSubcategory = projects
+    .filter(
+      (p) =>
+        p.slug !== target.slug &&
+        !directSlugs.has(p.slug) &&
+        p.category === target.category &&
+        p.subcategory === target.subcategory &&
+        keep(p),
+    )
+    .sort(byHealth)
+    .slice(0, opts.limit ?? 10);
+
+  return { target, directReplacements, sameSubcategory };
 }

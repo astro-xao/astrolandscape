@@ -5,6 +5,7 @@ source: open
 repo: https://github.com/cavazquez/gadget-ng
 license: GPL-3.0-or-later
 languages: [Rust]
+maturity: prototype
 tags:
   audience: [research]
 description:

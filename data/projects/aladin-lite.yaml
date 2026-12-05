@@ -6,6 +6,8 @@ repo: https://github.com/cds-astro/aladin-lite
 homepage: https://aladin.cds.unistra.fr/AladinLite/
 license: LGPL-3.0-or-later
 languages: [JavaScript, Rust]
+bindings: [WASM, JavaScript]
+maturity: production
 platforms: [web]
 standards: [HiPS, FITS, WCS]
 tags:

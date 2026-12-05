@@ -5,6 +5,9 @@ source: open
 repo: https://github.com/cds-astro/cds-healpix-rust
 license: Apache-2.0
 languages: [Rust]
+bindings: [Python, WASM, C]
+replaces: [healpy]
+maturity: production
 tags:
   audience: [research, observatory]
   wavelength: [multi]

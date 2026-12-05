@@ -5,6 +5,7 @@ source: available
 repo: https://github.com/smroid/cedar-server
 license: LicenseRef-FSL-1.1-MIT
 languages: [Rust]
+maturity: beta
 platforms: [linux]
 tags:
   audience: [amateur, observatory]

@@ -1,20 +1,22 @@
 /**
  * MCP server over stdio: lets an AI assistant search the astronomy software landscape.
- * Tools: search_projects, get_project, list_categories.
+ * Tools: search_projects, get_project, list_categories, find_alternatives, rust_gaps.
  */
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { z } from 'zod';
-import { loadLandscape, type Landscape } from './data.ts';
-import { detail, summarize } from './format.ts';
-import { searchProjects, type Lang } from './rank.ts';
+import { loadLandscape, loadRadar, type Landscape, type Radar } from './data.ts';
+import { detail, formatAlternatives, formatGaps, summarize } from './format.ts';
+import { findAlternatives, searchProjects, type Lang } from './rank.ts';
 
 const lang = z.enum(['en', 'zh']).default('en').describe('Language of names and descriptions in the result.');
 
 export async function runMcp(version: string, opts: { site?: string; offline?: boolean }) {
   let cache: Promise<Landscape> | null = null;
+  let radarCache: Promise<Radar> | null = null;
   // Load lazily and once per session; a failed load is retried on the next call.
   const data = () => (cache ??= loadLandscape(opts).catch((e) => ((cache = null), Promise.reject(e))));
+  const radarData = () => (radarCache ??= loadRadar(opts).catch((e) => ((radarCache = null), Promise.reject(e))));
   const json = (value: unknown) => ({ content: [{ type: 'text' as const, text: JSON.stringify(value, null, 1) }] });
 
   const server = new McpServer({ name: 'astrolandscape', version });
@@ -87,6 +89,51 @@ export async function runMcp(version: string, opts: { site?: string; offline?: b
           })),
         })),
       );
+    },
+  );
+
+  server.registerTool(
+    'find_alternatives',
+    {
+      title: 'Find modern or Rust alternatives to an astronomy project',
+      description:
+        'Given a project slug (e.g. "sofa", "spice-toolkit", "cfitsio", "astrometry-net"), returns explicit modern replacements ' +
+        '(projects whose `replaces` list names this slug) plus high-health alternatives in the same subcategory. ' +
+        'Set rust_only=true to restrict results to Rust implementations.',
+      inputSchema: {
+        slug: z.string().describe('Project slug to find alternatives for, e.g. "sofa" or "cfitsio".'),
+        rust_only: z.boolean().default(false).describe('Only return Rust projects.'),
+        limit: z.number().int().min(1).max(50).default(10).describe('Maximum number of same-subcategory alternatives.'),
+        lang,
+      },
+      annotations: { readOnlyHint: true, openWorldHint: true },
+    },
+    async ({ slug, rust_only, limit, lang }) => {
+      const ls = await data();
+      const res = findAlternatives(ls.projects, slug, { rustOnly: rust_only, limit });
+      if (!res) {
+        return { isError: true, content: [{ type: 'text' as const, text: `No project with slug "${slug}". Use search_projects to find the slug.` }] };
+      }
+      return json(formatAlternatives(res, ls, lang as Lang, rust_only));
+    },
+  );
+
+  server.registerTool(
+    'rust_gaps',
+    {
+      title: 'List prioritized Rust modernization gaps',
+      description:
+        'Returns prioritized Rust modernization gaps (p0/p1/p2) from the AstroLandscape Rust Evolution Radar (/api/radar.json), ' +
+        'including target incumbents, required standards, and existing Rust projects.',
+      inputSchema: {
+        priority: z.enum(['p0', 'p1', 'p2']).optional().describe('Filter gaps by priority tier (p0, p1, or p2). Omit for all.'),
+        lang,
+      },
+      annotations: { readOnlyHint: true, openWorldHint: true },
+    },
+    async ({ priority, lang }) => {
+      const radar = await radarData();
+      return json(formatGaps(radar, lang as Lang, priority));
     },
   );
 

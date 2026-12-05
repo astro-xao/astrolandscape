@@ -5,6 +5,7 @@ source: open
 repo: https://github.com/sidereal-io/sidereal
 license: MIT
 languages: [Rust]
+maturity: beta
 platforms: [linux, macos, windows]
 tags:
   audience: [amateur]

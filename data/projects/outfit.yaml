@@ -5,6 +5,8 @@ source: available
 repo: https://github.com/FusRoman/Outfit
 license: CECILL-C
 languages: [Rust]
+replaces: [find-orb]
+maturity: beta
 tags:
   audience: [research]
 description:

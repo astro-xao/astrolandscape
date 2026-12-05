@@ -5,6 +5,8 @@ source: open
 repo: https://github.com/kjnapier/spacerocks
 license: GPL-3.0-or-later
 languages: [Rust, Python]
+bindings: [Python]
+maturity: beta
 tags:
   audience: [research]
 description:

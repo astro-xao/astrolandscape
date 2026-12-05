@@ -5,6 +5,7 @@ source: open
 repo: https://github.com/nightwatch-astro/fits-header
 license: MPL-2.0
 languages: [Rust]
+maturity: beta
 standards: [FITS]
 tags:
   audience: [research, amateur]

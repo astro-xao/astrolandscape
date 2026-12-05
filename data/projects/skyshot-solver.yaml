@@ -6,6 +6,8 @@ repo: https://github.com/ashtree74/skyshot-solver
 homepage: https://skyshot.app
 license: Apache-2.0
 languages: [Rust]
+replaces: [astrometry-net]
+maturity: prototype
 tags:
   audience: [amateur, research]
   wavelength: [optical]

@@ -5,6 +5,8 @@ source: open
 repo: https://github.com/GabrielEstefanski/apsis
 license: Apache-2.0
 languages: [Rust]
+replaces: [rebound]
+maturity: prototype
 tags:
   audience: [research]
 description:

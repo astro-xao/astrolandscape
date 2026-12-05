@@ -31,7 +31,7 @@ const strings = {
     close: 'Close',
     openPage: 'Open project page',
     cardHint: 'Click to open the project page',
-    nav: { map: 'Landscape', search: 'Search', methodology: 'Scoring', about: 'About' },
+    nav: { map: 'Landscape', radar: 'Radar', search: 'Search', methodology: 'Scoring', about: 'About' },
     menu: 'Menu',
     languageMenu: 'Language',
     theme: {
@@ -174,6 +174,62 @@ const strings = {
       contributeTitle: 'Suggest a project or a correction',
       contribute: 'Open an issue or a pull request on GitHub. Each project is one bilingual YAML file in data/projects/.',
     },
+    radarPage: {
+      title: 'Rust Modernization Radar',
+      metaDescription:
+        'Rust modernization radar for astronomy software: coverage heatmap across 9 stack categories, legacy-to-Rust replacement map, and prioritized P0/P1/P2 ecosystem gaps.',
+      lede: 'Tracking how modern, memory-safe Rust implementations are modernizing the astronomy software stack — where flagship crates already exist, where legacy C/Fortran/closed tools are being replaced, and where the highest-leverage gaps remain.',
+      kpi: {
+        totalProjects: 'Total projects',
+        rustProjects: 'Rust projects',
+        rustShare: (pct: string) => `${pct}% of stack`,
+        p0Gaps: 'P0 priority gaps',
+        coveredSubs: 'Covered subcategories',
+        coveredOf: (covered: number, total: number) => `${covered} / ${total} subcategories`,
+      },
+      sections: {
+        heatmap: 'Stack coverage heatmap',
+        heatmapDesc: (cats: number, subs: number) =>
+          `Rust adoption across all ${cats} astronomy software categories and ${subs} subcategories. Click any category or project to inspect its full details.`,
+        replacements: 'Legacy → Modern Rust replacements',
+        replacementsDesc: 'Active Rust projects that directly modernize or replace established C, Fortran, or non-OSI astronomy software, with health scores, license transitions, and FFI bindings.',
+        gaps: 'Prioritized Rust modernization gaps',
+        gapsDesc: 'High-value capabilities where clear standards and reference test suites exist, ranked by strategic leverage for community or AI-assisted implementation.',
+      },
+      status: {
+        covered: 'Covered',
+        emerging: 'Emerging',
+        legacy: 'Legacy dominated',
+        gap: 'Priority gap',
+      },
+      priority: {
+        p0: 'P0 · Critical gap',
+        p1: 'P1 · High value',
+        p2: 'P2 · Opportunistic',
+        covered: 'Covered',
+      },
+      maturity: {
+        production: 'Production',
+        beta: 'Beta',
+        prototype: 'Prototype',
+      },
+      table: {
+        legacy: 'Legacy / incumbent',
+        modern: 'Modern Rust',
+        health: 'Health',
+        license: 'License shift',
+        bindings: 'Bindings',
+        maturity: 'Maturity',
+      },
+      card: {
+        incumbents: 'Target incumbents',
+        standards: 'Standards',
+        existingRust: 'Existing Rust',
+        noneYet: 'None yet',
+        rustCount: (r: number, t: number) => `${r}/${t} Rust`,
+      },
+      apiNote: 'Machine-readable radar data is also exported as',
+    },
   },
   zh: {
     siteTitle: 'AstroLandscape',
@@ -192,7 +248,7 @@ const strings = {
     close: '关闭',
     openPage: '打开项目页',
     cardHint: '点击查看项目详情页',
-    nav: { map: '全景图', search: '搜索', methodology: '评分方法', about: '关于' },
+    nav: { map: '全景图', radar: '演进雷达', search: '搜索', methodology: '评分方法', about: '关于' },
     menu: '菜单',
     languageMenu: '语言',
     theme: {
@@ -334,6 +390,62 @@ const strings = {
       skill: '智能体 Skill',
       contributeTitle: '推荐项目或纠错',
       contribute: '在 GitHub 上提 issue 或 PR 即可。每个项目对应 data/projects/ 下的一个双语 YAML 文件。',
+    },
+    radarPage: {
+      title: 'Rust 演进雷达',
+      metaDescription:
+        '天文软件 Rust 现代化演进雷达：覆盖 9 大技术栈分类热力图、传统软件到 Rust 的代际替代对照表，以及 P0/P1/P2 优先级生态缺口。',
+      lede: '持续追踪内存安全、高性能的现代 Rust 实现如何演进天文软件生态栈：哪些领域已出现旗舰级替代、哪些传统 C/Fortran/非开源软件正在被现代重构，以及最具价值的高优先级缺口所在。',
+      kpi: {
+        totalProjects: '收录项目总数',
+        rustProjects: 'Rust 项目',
+        rustShare: (pct: string) => `占全栈 ${pct}%`,
+        p0Gaps: 'P0 关键缺口',
+        coveredSubs: '已覆盖子分类',
+        coveredOf: (covered: number, total: number) => `${covered} / ${total} 个子分类`,
+      },
+      sections: {
+        heatmap: '技术栈覆盖热力图',
+        heatmapDesc: (cats: number, subs: number) =>
+          `${cats} 大天文软件分类与 ${subs} 个子分类的 Rust 覆盖现状。点击任意分类或项目可查看完整详情。`,
+        replacements: '代际替代对照（传统软件 → 现代 Rust）',
+        replacementsDesc: '直接替代或对标传统 C、Fortran 及非 OSI 许可天文软件的活跃 Rust 项目，标注健康分、协议迁移与多语言绑定。',
+        gaps: '高价值 Rust 演进缺口（按优先级）',
+        gapsDesc: '标准契约清晰、具备参考验证基准的空白与薄弱环节，按社区与 AI 辅助重构的生态杠杆排序。',
+      },
+      status: {
+        covered: '已有旗舰',
+        emerging: '起步竞争',
+        legacy: '旧栈主导',
+        gap: '高价值缺口',
+      },
+      priority: {
+        p0: 'P0 · 核心缺口',
+        p1: 'P1 · 高价值',
+        p2: 'P2 · 机会缺口',
+        covered: '已覆盖',
+      },
+      maturity: {
+        production: '生产就绪',
+        beta: '测试版',
+        prototype: '早期原型',
+      },
+      table: {
+        legacy: '传统主力 / 对标软件',
+        modern: '现代 Rust 项目',
+        health: '健康分',
+        license: '协议迁移',
+        bindings: '绑定支持',
+        maturity: '成熟度',
+      },
+      card: {
+        incumbents: '对标旧软件',
+        standards: '涉及标准',
+        existingRust: '已有 Rust 项目',
+        noneYet: '暂无',
+        rustCount: (r: number, t: number) => `${r}/${t} Rust`,
+      },
+      apiNote: '面向 AI Agent 与脚本的结构化雷达数据同步导出为',
     },
   },
 };

@@ -1,0 +1,879 @@
+---
+import Layout from '../Layout.astro';
+import { loadRadar, type GapPriority, type RadarStatus } from '../../lib/radar';
+import { prefix, t } from '../../i18n';
+import type { Lang } from '../../lib/data';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const s = t(lang);
+const r = s.radarPage;
+const base = prefix(lang);
+const radar = await loadRadar();
+const { totals, categories, replacements, gaps } = radar;
+
+const totalSubs = categories.reduce((n, c) => n + c.subcategories.length, 0);
+const rustPct = totals.projects > 0 ? ((totals.rust / totals.projects) * 100).toFixed(1) : '0.0';
+const statuses: RadarStatus[] = ['covered', 'emerging', 'legacy', 'gap'];
+
+function priorityClass(p: GapPriority): string {
+  return `prio-${p}`;
+}
+
+function sourceShift(replaces: { source: 'open' | 'available' | 'closed' }[], modernSource: 'open' | 'available' | 'closed'): string | null {
+  const legacySources = [...new Set(replaces.map((x) => x.source))];
+  const changed = legacySources.filter((src) => src !== modernSource);
+  if (changed.length === 0) return null;
+  return `${changed.map((src) => s.sourceLabel[src]).join(' / ')} → ${s.sourceLabel[modernSource]}`;
+}
+---
+<Layout lang={lang} title={r.title} description={r.metaDescription} wide>
+  <div class="wrap radar-page">
+    <header class="radar-head">
+      <div class="head-copy">
+        <h1>{r.title}</h1>
+        <p class="lede">{r.lede}</p>
+      </div>
+      <nav class="jump ui" aria-label={r.title}>
+        <a href="#heatmap">{r.sections.heatmap}</a>
+        <a href="#replacements">{r.sections.replacements}</a>
+        <a href="#gaps">{r.sections.gaps}</a>
+      </nav>
+    </header>
+
+    <section class="kpis ui" aria-label={r.title}>
+      <div class="kpi">
+        <span class="kpi-label">{r.kpi.totalProjects}</span>
+        <strong class="kpi-val">{totals.projects}</strong>
+      </div>
+      <div class="kpi kpi-rust">
+        <span class="kpi-label">{r.kpi.rustProjects}</span>
+        <strong class="kpi-val">{totals.rust}</strong>
+        <span class="kpi-sub">{r.kpi.rustShare(rustPct)}</span>
+      </div>
+      <div class="kpi kpi-gap">
+        <span class="kpi-label">{r.kpi.p0Gaps}</span>
+        <strong class="kpi-val">{totals.p0Gaps}</strong>
+        <span class="kpi-sub">P1: {totals.p1Gaps} · P2: {totals.p2Gaps}</span>
+      </div>
+      <div class="kpi kpi-covered">
+        <span class="kpi-label">{r.kpi.coveredSubs}</span>
+        <strong class="kpi-val">{totals.covered}</strong>
+        <span class="kpi-sub">{r.kpi.coveredOf(totals.covered, totalSubs)}</span>
+      </div>
+    </section>
+
+    <section id="heatmap" class="radar-section">
+      <div class="sec-head">
+        <h2>{r.sections.heatmap}</h2>
+        <p class="sec-desc">{r.sections.heatmapDesc(categories.length, totalSubs)}</p>
+        <ul class="legend ui" role="list">
+          {statuses.map((st) => (
+            <li>
+              <span class={`dot status-${st}`} aria-hidden="true"></span>
+              {r.status[st]}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="bands">
+        {categories.map((cat) => {
+          const catPct = cat.total > 0 ? Math.round((cat.rustCount / cat.total) * 100) : 0;
+          return (
+            <section class="band" aria-labelledby={`cat-${cat.id}`}>
+              <header class="band-head ui">
+                <h3 id={`cat-${cat.id}`}>
+                  <a href={`${base}/c/${cat.id}/`}>{cat.name[lang]}</a>
+                </h3>
+                <div class="band-meter">
+                  <span class="meter-track" aria-hidden="true">
+                    <span class="meter-fill" style={`width:${catPct}%`}></span>
+                  </span>
+                  <span class="meter-num">{cat.rustCount}/{cat.total} ({catPct}%)</span>
+                </div>
+              </header>
+              <div class="sub-grid">
+                {cat.subcategories.map((sub) => (
+                  <article class={`sub-cell status-${sub.status}`}>
+                    <div class="sub-top">
+                      <a class="sub-name" href={`${base}/c/${cat.id}/#${sub.id}`}>{sub.name[lang]}</a>
+                      <span class={`badge ui status-${sub.status}`}>{r.status[sub.status]}</span>
+                    </div>
+                    <div class="sub-meta ui">
+                      <span>{r.card.rustCount(sub.rustCount, sub.total)}</span>
+                      {sub.rustGap && sub.rustGap.priority !== 'covered' && (
+                        <span class={`prio-tag ${priorityClass(sub.rustGap.priority)}`}>
+                          {sub.rustGap.priority.toUpperCase()}
+                        </span>
+                      )}
+                    </div>
+                    {sub.rustProjects.length > 0 ? (
+                      <ul class="proj-chips ui" role="list">
+                        {sub.rustProjects.slice(0, 5).map((p) => (
+                          <li>
+                            <a href={`${base}/p/${p.slug}/`} class:list={{ dashed: p.source !== 'open' }}>
+                              {p.name}
+                              {p.health !== null && <span class="h-num">{p.health}</span>}
+                            </a>
+                          </li>
+                        ))}
+                        {sub.rustProjects.length > 5 && (
+                          <li class="more">+{sub.rustProjects.length - 5}</li>
+                        )}
+                      </ul>
+                    ) : sub.incumbents.length > 0 ? (
+                      <ul class="proj-chips incumbents ui" role="list">
+                        {sub.incumbents.slice(0, 3).map((p) => (
+                          <li>
+                            <a href={`${base}/p/${p.slug}/`} class:list={{ dashed: p.source !== 'open' }}>
+                              {p.name}
+                            </a>
+                          </li>
+                        ))}
+                        {sub.incumbents.length > 3 && (
+                          <li class="more">+{sub.incumbents.length - 3}</li>
+                        )}
+                      </ul>
+                    ) : (
+                      <p class="none-yet ui">{r.card.noneYet}</p>
+                    )}
+                  </article>
+                ))}
+              </div>
+            </section>
+          );
+        })}
+      </div>
+    </section>
+
+    <section id="replacements" class="radar-section">
+      <div class="sec-head">
+        <h2>{r.sections.replacements}</h2>
+        <p class="sec-desc">{r.sections.replacementsDesc}</p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="rep-table ui">
+          <thead>
+            <tr>
+              <th>{r.table.legacy}</th>
+              <th>{r.table.modern}</th>
+              <th class="num">{r.table.health}</th>
+              <th>{r.table.license}</th>
+              <th>{r.table.bindings}</th>
+              <th>{r.table.maturity}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {replacements.map((row) => {
+              const shift = sourceShift(row.replaces, row.modern.source);
+              return (
+                <tr>
+                  <td>
+                    <div class="legacy-list">
+                      {row.replaces.map((inc) => (
+                        <a href={`${base}/p/${inc.slug}/`} class:list={['rep-link', { dashed: inc.source !== 'open' }]}>
+                          {inc.name}
+                          {inc.source !== 'open' && <span class="src-note">({s.sourceLabel[inc.source]})</span>}
+                        </a>
+                      ))}
+                    </div>
+                  </td>
+                  <td>
+                    <a class="modern-link" href={`${base}/p/${row.modern.slug}/`}>{row.modern.name}</a>
+                  </td>
+                  <td class="num">
+                    {row.modern.health !== null ? (
+                      <span class="health-pill">{row.modern.health}</span>
+                    ) : (
+                      <span class="muted">—</span>
+                    )}
+                  </td>
+                  <td>
+                    {shift ? (
+                      <span class="shift-badge">{shift}</span>
+                    ) : (
+                      <span class="muted">{row.modern.license}</span>
+                    )}
+                    {shift && <span class="lic-sub">{row.modern.license}</span>}
+                  </td>
+                  <td>
+                    {row.modern.bindings.length > 0 ? (
+                      <ul class="tags" role="list">
+                        {row.modern.bindings.map((b) => <li>{b}</li>)}
+                      </ul>
+                    ) : (
+                      <span class="muted">—</span>
+                    )}
+                  </td>
+                  <td>
+                    {row.modern.maturity ? (
+                      <span class={`mat-badge mat-${row.modern.maturity}`}>
+                        {r.maturity[row.modern.maturity]}
+                      </span>
+                    ) : (
+                      <span class="muted">—</span>
+                    )}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="gaps" class="radar-section">
+      <div class="sec-head">
+        <h2>{r.sections.gaps}</h2>
+        <p class="sec-desc">{r.sections.gapsDesc}</p>
+      </div>
+
+      <div class="gap-grid">
+        {gaps.map((gap) => (
+          <article class={`gap-card ${priorityClass(gap.priority)}`}>
+            <header class="gap-head">
+              <span class={`prio-pill ui ${priorityClass(gap.priority)}`}>
+                {r.priority[gap.priority]}
+              </span>
+              <a class="gap-cat ui" href={`${base}/c/${gap.categoryId}/`}>
+                {gap.categoryName[lang]}
+              </a>
+            </header>
+            <h3 class="gap-title">
+              <a href={`${base}/c/${gap.categoryId}/#${gap.subcategoryId}`}>
+                {gap.subcategoryName[lang]}
+              </a>
+            </h3>
+            <p class="gap-summary">{gap.summary[lang]}</p>
+
+            <dl class="gap-details ui">
+              <div class="gap-row">
+                <dt>{r.card.incumbents}</dt>
+                <dd>
+                  {gap.incumbents.length > 0 ? (
+                    <ul class="proj-chips incumbents" role="list">
+                      {gap.incumbents.slice(0, 6).map((p) => (
+                        <li>
+                          <a href={`${base}/p/${p.slug}/`} class:list={{ dashed: p.source !== 'open' }}>
+                            {p.name}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <span class="muted">{r.card.noneYet}</span>
+                  )}
+                </dd>
+              </div>
+
+              {gap.standards.length > 0 && (
+                <div class="gap-row">
+                  <dt>{r.card.standards}</dt>
+                  <dd>
+                    <ul class="tags" role="list">
+                      {gap.standards.map((st) => <li>{st}</li>)}
+                    </ul>
+                  </dd>
+                </div>
+              )}
+
+              {gap.rustProjects.length > 0 && (
+                <div class="gap-row">
+                  <dt>{r.card.existingRust}</dt>
+                  <dd>
+                    <ul class="proj-chips" role="list">
+                      {gap.rustProjects.map((p) => (
+                        <li>
+                          <a href={`${base}/p/${p.slug}/`} class:list={{ dashed: p.source !== 'open' }}>
+                            {p.name}
+                            {p.health !== null && <span class="h-num">{p.health}</span>}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </dd>
+                </div>
+              )}
+            </dl>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <p class="api-note ui">
+      {r.apiNote} <a href="/api/radar.json">/api/radar.json</a>.
+    </p>
+  </div>
+</Layout>
+
+<style>
+  .radar-page {
+    padding-top: clamp(1.5rem, 3.5vw, 2.5rem);
+  }
+  .radar-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.25rem 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--grid);
+  }
+  .head-copy {
+    max-width: 52rem;
+  }
+  h1 {
+    font-size: clamp(1.9rem, 4vw, var(--step-3));
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+  .lede {
+    font-size: var(--step-1);
+    color: var(--ink-2);
+    margin: 0.7rem 0 0;
+  }
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    font-size: var(--step--1);
+  }
+  .jump a {
+    padding: 0.3rem 0.65rem;
+    border: 1px solid var(--grid);
+    border-radius: 4px;
+    text-decoration: none;
+    color: var(--ink);
+    background: var(--paper-2);
+  }
+  .jump a:hover {
+    border-color: var(--ink-2);
+  }
+
+  /* KPI strip */
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.9rem;
+    margin: 1.5rem 0 2.75rem;
+  }
+  .kpi {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 1rem 1.15rem;
+    background: var(--paper-2);
+    border: 1px solid var(--grid);
+    border-radius: 6px;
+    border-top: 3px solid var(--grid);
+  }
+  .kpi-rust {
+    border-top-color: var(--link);
+  }
+  .kpi-gap {
+    border-top-color: var(--status-gap);
+  }
+  .kpi-covered {
+    border-top-color: var(--status-covered);
+  }
+  .kpi-label {
+    font-size: var(--step--1);
+    color: var(--ink-2);
+  }
+  .kpi-val {
+    font-size: clamp(1.65rem, 3vw, 2.25rem);
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+  .kpi-sub {
+    font-size: var(--step--1);
+    color: var(--ink-2);
+  }
+
+  /* Sections */
+  .radar-section {
+    margin-top: 3rem;
+    scroll-margin-top: 4.5rem;
+  }
+  .sec-head {
+    margin-bottom: 1.25rem;
+  }
+  .sec-head h2 {
+    font-size: var(--step-2);
+    font-weight: 400;
+  }
+  .sec-desc {
+    color: var(--ink-2);
+    margin: 0.4rem 0 0;
+    max-width: 56rem;
+  }
+
+  /* Legend */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    list-style: none;
+    margin: 0.9rem 0 0;
+    padding: 0;
+    font-size: var(--step--1);
+    color: var(--ink-2);
+  }
+  .legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .dot {
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .dot.status-covered {
+    background: var(--status-covered);
+  }
+  .dot.status-emerging {
+    background: var(--status-emerging);
+  }
+  .dot.status-legacy {
+    background: var(--status-legacy);
+  }
+  .dot.status-gap {
+    background: var(--status-gap);
+  }
+
+  /* Heatmap bands */
+  .bands {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  .band {
+    border: 1px solid var(--grid);
+    border-radius: 6px;
+    background: var(--paper-2);
+    overflow: hidden;
+  }
+  .band-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid var(--grid);
+  }
+  .band-head h3 {
+    font-family: var(--serif);
+    font-size: var(--step-1);
+    font-weight: 600;
+  }
+  .band-head h3 a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .band-head h3 a:hover {
+    color: var(--link);
+    text-decoration: underline;
+  }
+  .band-meter {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: var(--step--1);
+    color: var(--ink-2);
+  }
+  .meter-track {
+    width: 7.5rem;
+    height: 5px;
+    background: color-mix(in srgb, var(--grid) 55%, var(--paper));
+    border-radius: 3px;
+    overflow: hidden;
+    display: inline-block;
+  }
+  .meter-fill {
+    display: block;
+    height: 100%;
+    background: var(--status-covered);
+  }
+
+  .sub-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(17.5rem, 1fr));
+    gap: 0.75rem;
+    padding: 0.85rem;
+    background: var(--paper);
+  }
+  .sub-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding: 0.7rem 0.8rem;
+    border: 1px solid var(--grid);
+    border-left: 3px solid var(--grid);
+    border-radius: 4px;
+    background: var(--paper);
+  }
+  .sub-cell.status-covered {
+    border-left-color: var(--status-covered);
+    background: color-mix(in srgb, var(--status-covered) 6%, var(--paper));
+  }
+  .sub-cell.status-emerging {
+    border-left-color: var(--status-emerging);
+    background: color-mix(in srgb, var(--status-emerging) 6%, var(--paper));
+  }
+  .sub-cell.status-legacy {
+    border-left-color: var(--status-legacy);
+  }
+  .sub-cell.status-gap {
+    border-left-color: var(--status-gap);
+    background: color-mix(in srgb, var(--status-gap) 7%, var(--paper));
+  }
+
+  .sub-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .sub-name {
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration: none;
+    line-height: 1.25;
+  }
+  .sub-name:hover {
+    color: var(--link);
+    text-decoration: underline;
+  }
+
+  .badge {
+    flex: none;
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 0.08rem 0.42rem;
+    border-radius: 3px;
+    border: 1px solid currentColor;
+    line-height: 1.4;
+  }
+  .badge.status-covered {
+    color: var(--status-covered);
+    background: color-mix(in srgb, var(--status-covered) 12%, var(--paper));
+  }
+  .badge.status-emerging {
+    color: var(--status-emerging);
+    background: color-mix(in srgb, var(--status-emerging) 12%, var(--paper));
+  }
+  .badge.status-legacy {
+    color: var(--status-legacy);
+    background: color-mix(in srgb, var(--status-legacy) 10%, var(--paper));
+  }
+  .badge.status-gap {
+    color: var(--status-gap);
+    background: color-mix(in srgb, var(--status-gap) 12%, var(--paper));
+  }
+
+  .sub-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: var(--step--1);
+    color: var(--ink-2);
+  }
+  .prio-tag {
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 0 0.35rem;
+    border-radius: 3px;
+    border: 1px solid currentColor;
+  }
+  .prio-tag.prio-p0 {
+    color: var(--status-gap);
+  }
+  .prio-tag.prio-p1 {
+    color: var(--status-emerging);
+  }
+  .prio-tag.prio-p2 {
+    color: var(--status-legacy);
+  }
+
+  .proj-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    list-style: none;
+    margin: 0.15rem 0 0;
+    padding: 0;
+    font-size: var(--step--1);
+  }
+  .proj-chips a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.05rem 0.42rem;
+    border: 1px solid var(--grid);
+    border-radius: 3px;
+    background: var(--paper);
+    color: var(--link);
+    text-decoration: none;
+    line-height: 1.5;
+  }
+  .proj-chips a:hover {
+    border-color: var(--ink-2);
+    text-decoration: underline;
+  }
+  .proj-chips.incumbents a {
+    color: var(--ink-2);
+  }
+  .proj-chips a.dashed,
+  .rep-link.dashed {
+    border-style: dashed;
+  }
+  .h-num {
+    font-size: 0.78em;
+    color: var(--ink-2);
+  }
+  .more {
+    color: var(--ink-2);
+    padding: 0.05rem 0.25rem;
+  }
+  .none-yet {
+    margin: 0.15rem 0 0;
+    font-size: var(--step--1);
+    color: var(--ink-2);
+    font-style: italic;
+  }
+
+  /* Replacement table */
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--grid);
+    border-radius: 6px;
+    background: var(--paper);
+  }
+  .rep-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--step--1);
+    min-width: 44rem;
+  }
+  .rep-table th,
+  .rep-table td {
+    text-align: left;
+    padding: 0.65rem 0.85rem;
+    border-bottom: 1px solid var(--grid);
+    vertical-align: top;
+  }
+  .rep-table thead th {
+    background: var(--paper-2);
+    color: var(--ink-2);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .rep-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+  .rep-table tbody tr:hover {
+    background: color-mix(in srgb, var(--paper-2) 65%, var(--paper));
+  }
+  .rep-table .num {
+    text-align: right;
+    white-space: nowrap;
+  }
+  .legacy-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+  .rep-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.05rem 0.45rem;
+    border: 1px solid var(--grid);
+    border-radius: 3px;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .rep-link:hover {
+    border-color: var(--ink-2);
+    text-decoration: underline;
+  }
+  .src-note {
+    color: var(--ink-2);
+    font-size: 0.88em;
+  }
+  .modern-link {
+    font-weight: 600;
+    font-size: var(--step-0);
+  }
+  .health-pill {
+    display: inline-block;
+    min-width: 2rem;
+    text-align: center;
+    padding: 0.05rem 0.35rem;
+    border-radius: 3px;
+    border: 1px solid var(--grid);
+    background: var(--paper-2);
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .shift-badge {
+    display: inline-block;
+    padding: 0.05rem 0.4rem;
+    border-radius: 3px;
+    border: 1px solid var(--status-covered);
+    color: var(--status-covered);
+    background: color-mix(in srgb, var(--status-covered) 12%, var(--paper));
+    font-weight: 600;
+    margin-right: 0.4rem;
+  }
+  .lic-sub {
+    color: var(--ink-2);
+  }
+  .mat-badge {
+    display: inline-block;
+    padding: 0.05rem 0.42rem;
+    border-radius: 3px;
+    border: 1px solid var(--grid);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .mat-production {
+    color: var(--status-covered);
+    border-color: var(--status-covered);
+  }
+  .mat-beta {
+    color: var(--status-emerging);
+    border-color: var(--status-emerging);
+  }
+  .mat-prototype {
+    color: var(--status-legacy);
+    border-color: var(--grid);
+  }
+  .muted {
+    color: var(--ink-2);
+  }
+
+  /* Gap cards */
+  .gap-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr));
+    gap: 1rem;
+  }
+  .gap-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    padding: 1rem 1.15rem;
+    border: 1px solid var(--grid);
+    border-top: 3px solid var(--grid);
+    border-radius: 6px;
+    background: var(--paper);
+  }
+  .gap-card.prio-p0 {
+    border-top-color: var(--status-gap);
+  }
+  .gap-card.prio-p1 {
+    border-top-color: var(--status-emerging);
+  }
+  .gap-card.prio-p2 {
+    border-top-color: var(--status-legacy);
+  }
+  .gap-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: var(--step--1);
+  }
+  .prio-pill {
+    font-weight: 600;
+    padding: 0.08rem 0.45rem;
+    border-radius: 3px;
+    border: 1px solid currentColor;
+  }
+  .prio-pill.prio-p0 {
+    color: var(--status-gap);
+    background: color-mix(in srgb, var(--status-gap) 12%, var(--paper));
+  }
+  .prio-pill.prio-p1 {
+    color: var(--status-emerging);
+    background: color-mix(in srgb, var(--status-emerging) 12%, var(--paper));
+  }
+  .prio-pill.prio-p2 {
+    color: var(--status-legacy);
+    background: color-mix(in srgb, var(--status-legacy) 10%, var(--paper));
+  }
+  .gap-cat {
+    color: var(--ink-2);
+    text-decoration: none;
+  }
+  .gap-cat:hover {
+    color: var(--link);
+    text-decoration: underline;
+  }
+  .gap-title {
+    font-size: var(--step-1);
+    font-weight: 600;
+  }
+  .gap-title a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .gap-title a:hover {
+    color: var(--link);
+    text-decoration: underline;
+  }
+  .gap-summary {
+    margin: 0;
+    color: var(--ink-2);
+  }
+  .gap-details {
+    margin: 0.25rem 0 0;
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--grid);
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    font-size: var(--step--1);
+  }
+  .gap-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .gap-row dt {
+    color: var(--ink-2);
+    font-weight: 500;
+  }
+  .gap-row dd {
+    margin: 0;
+  }
+
+  .api-note {
+    margin-top: 2.5rem;
+    font-size: var(--step--1);
+    color: var(--ink-2);
+  }
+
+  @media (max-width: 56rem) {
+    .kpis {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 34rem) {
+    .kpis {
+      grid-template-columns: 1fr;
+    }
+    .gap-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

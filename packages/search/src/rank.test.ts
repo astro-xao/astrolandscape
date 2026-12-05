@@ -34,7 +34,9 @@ test('matches: category/subcategory, language (case-insensitive), min health', (
 test('catalogue: common needs find the obvious project', { skip: !data && 'run npm run check first' }, () => {
   assert.equal(names('autoguiding')[0], 'phd2');
   assert.equal(names('导星')[0], 'phd2');
-  assert.ok(names('plate solving').slice(0, 3).includes('astrometry-net'));
+  const plateHits = searchProjects(data!.p, data!.c, 'plate solving');
+  assert.ok(plateHits.slice(0, 3).every((h) => h.project.subcategory === 'plate-solving'));
+  assert.ok(plateHits.slice(0, 10).some((h) => h.project.slug === 'astrometry-net'));
   assert.ok(names('fits library', { language: 'Python' }).slice(0, 5).includes('fitsio'));
   assert.ok(names('n-body').length > 0);
 });

@@ -9,9 +9,64 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join, resolve } from 'node:path';
-import type { Category, Project } from './rank.ts';
+import type { Category, Localized, Project } from './rank.ts';
 
 export const DEFAULT_SITE = 'https://landscape.huxulm.dev';
+
+export type GapPriority = 'p0' | 'p1' | 'p2';
+
+export interface RadarProjectSummary {
+  slug: string;
+  name: string;
+  source: Project['source'];
+  license: string;
+  languages: string[];
+  health: number | null;
+  flags?: Array<'stale' | 'archived'>;
+  bindings?: string[];
+  maturity?: 'prototype' | 'beta' | 'production' | null;
+  replaces?: string[];
+  repo?: string | null;
+  homepage?: string | null;
+}
+
+export interface RadarGap {
+  categoryId: string;
+  subcategoryId: string;
+  categoryName: Localized;
+  subcategoryName: Localized;
+  priority: GapPriority;
+  summary: Localized;
+  standards: string[];
+  incumbents: RadarProjectSummary[];
+  rustProjects: RadarProjectSummary[];
+}
+
+export interface RadarTotals {
+  projects: number;
+  rust: number;
+  closed: number;
+  available: number;
+  fortranCCpp: number;
+  p0Gaps: number;
+  p1Gaps: number;
+  p2Gaps: number;
+  covered: number;
+}
+
+export interface RadarData {
+  generatedAt?: string;
+  totals: RadarTotals;
+  gaps: RadarGap[];
+}
+
+export interface Radar {
+  site: string;
+  generatedAt: string | null;
+  totals: RadarTotals;
+  gaps: RadarGap[];
+  origin: Landscape['origin'];
+}
 
 export interface Landscape {
   site: string;
@@ -79,5 +134,17 @@ export async function loadLandscape(opts: { site?: string; offline?: boolean } =
     projects: p.data.projects,
     categories: c.data.categories,
     origin: p.origin,
+  };
+}
+
+export async function loadRadar(opts: { site?: string; offline?: boolean } = {}): Promise<Radar> {
+  const site = (opts.site ?? process.env.ASTROLANDSCAPE_URL ?? DEFAULT_SITE).replace(/\/+$/, '') + '/';
+  const r = await getJson<RadarData>(site, 'api/radar.json', opts);
+  return {
+    site: isUrl(site) ? site.replace(/\/$/, '') : DEFAULT_SITE,
+    generatedAt: r.data.generatedAt ?? null,
+    totals: r.data.totals,
+    gaps: r.data.gaps,
+    origin: r.origin,
   };
 }

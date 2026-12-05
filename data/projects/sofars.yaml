@@ -6,6 +6,8 @@ repo: https://github.com/astro-xao/sofars
 homepage: https://docs.rs/sofars
 license: MIT AND LicenseRef-SOFA
 languages: [Rust]
+replaces: [sofa, erfa]
+maturity: beta
 tags:
   audience: [research, observatory]
 description:

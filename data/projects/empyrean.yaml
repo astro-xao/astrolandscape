@@ -6,6 +6,9 @@ repo: https://github.com/Empyrean-Dynamics/empyrean
 homepage: https://www.empyrean-dynamics.com
 license: BSD-3-Clause
 languages: [Rust, Python]
+bindings: [Python]
+replaces: [find-orb]
+maturity: beta
 tags:
   audience: [research]
 description:

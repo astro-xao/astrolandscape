@@ -5,6 +5,9 @@ source: open
 repo: https://github.com/cds-astro/fitsrs
 license: Apache-2.0
 languages: [Rust]
+bindings: [WASM]
+replaces: [cfitsio]
+maturity: beta
 standards: [FITS]
 tags:
   audience: [research, observatory]

@@ -26,6 +26,7 @@ const alt = otherLang(lang);
 const home = `${prefix(lang)}/`;
 const nav = [
   { href: home, label: s.nav.map },
+  { href: `${prefix(lang)}/radar/`, label: s.nav.radar },
   { href: `${prefix(lang)}/methodology/`, label: s.nav.methodology },
   { href: `${prefix(lang)}/about/`, label: s.nav.about },
 ];
@@ -145,12 +146,13 @@ const themes = ['auto', 'day', 'night'] as const;
     </main>
     <footer class="site-footer">
       <div class="wrap ui">
-        <p>{s.footer} <a href={`${prefix(lang)}/methodology/`}>{s.nav.methodology}</a> <a href={`${prefix(lang)}/about/`}>{s.nav.about}</a></p>
+        <p>{s.footer} <a href={`${prefix(lang)}/radar/`}>{s.nav.radar}</a> <a href={`${prefix(lang)}/methodology/`}>{s.nav.methodology}</a> <a href={`${prefix(lang)}/about/`}>{s.nav.about}</a></p>
         <p>
           {s.dataLinks}
           <a href="/api/projects.json">projects.json</a>
           <a href="/api/projects.csv">projects.csv</a>
           <a href="/api/categories.json">categories.json</a>
+          <a href="/api/radar.json">radar.json</a>
         </p>
       </div>
     </footer>

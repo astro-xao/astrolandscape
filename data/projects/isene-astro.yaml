@@ -6,6 +6,7 @@ repo: https://github.com/isene/astro
 homepage: https://isene.github.io/fe2o3/
 license: Unlicense
 languages: [Rust]
+maturity: beta
 platforms: [linux, macos, windows]
 tags:
   audience: [amateur, education]

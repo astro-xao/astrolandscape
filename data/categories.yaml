@@ -8,11 +8,29 @@
     en: "Foundational libraries: FITS and other data formats, WCS, units, and general or discipline-level frameworks (Astropy, SunPy, sbpy)."
     zh: "基础库：FITS 等数据格式、WCS、单位与常量，以及通用与学科级框架（Astropy、SunPy、sbpy）。"
   subcategories:
-    - { id: fits-io, name: { en: "FITS & Data Formats", zh: "FITS 与数据格式" } }
-    - { id: wcs, name: { en: "WCS & Sky Geometry", zh: "WCS 与天球几何" } }
-    - { id: units-constants, name: { en: "Units & Constants", zh: "单位与常量" } }
+    - id: fits-io
+      name: { en: "FITS & Data Formats", zh: "FITS 与数据格式" }
+      standards: [FITS, WCS]
+    - id: wcs
+      name: { en: "WCS & Sky Geometry", zh: "WCS 与天球几何" }
+      standards: [FITS, WCS, IVOA, MOC, HEALPix]
+      rustGap:
+        priority: p0
+        summary:
+          en: "Missing a complete pure-Rust FITS WCS engine (SIP/TPV/spectral axes) to replace WCSLIB."
+          zh: "缺少完整的纯 Rust FITS WCS 引擎（SIP/TPV/光谱轴）以替代 WCSLIB。"
+    - id: units-constants
+      name: { en: "Units & Constants", zh: "单位与常量" }
+      standards: [IAU]
+      rustGap:
+        priority: p1
+        summary:
+          en: "No dedicated Rust crate for compile-time astronomical units and IAU physical constants to anchor ecosystem interoperability."
+          zh: "缺少独立的编译期天文单位与 IAU 物理常量 Rust 库，难以统一生态互操作基座。"
     # Cross-domain (Astropy) and discipline core frameworks (sunpy, sbpy) alike.
-    - { id: frameworks, name: { en: "General & Domain Frameworks", zh: "通用与学科框架" } }
+    - id: frameworks
+      name: { en: "General & Domain Frameworks", zh: "通用与学科框架" }
+      standards: [FITS, IVOA, WCS]
 - id: ephemeris
   name: { en: "Ephemeris & Astrometry", zh: "星历与天体测量" }
   short: { en: "Ephemeris", zh: "星历" }
@@ -20,9 +38,25 @@
     en: "Ephemerides, time scales and reference frames, plate solving, and orbit determination."
     zh: "星历、时间尺度与参考架、星图解析与定轨。"
   subcategories:
-    - { id: ephemerides, name: { en: "Ephemerides", zh: "星历" } }
-    - { id: reference-systems, name: { en: "Time & Reference Systems", zh: "时间与参考系统" } }
-    - { id: plate-solving, name: { en: "Plate Solving", zh: "星图解析" } }
+    - id: ephemerides
+      name: { en: "Ephemerides", zh: "星历" }
+      standards: [SPICE]
+      rustGap:
+        priority: covered
+        summary:
+          en: "Production-grade pure-Rust flagship ANISE replaces NASA SPICE kernels with thread safety and Python bindings."
+          zh: "已有生产级纯 Rust 旗舰 ANISE，线程安全地替代 NASA SPICE 星历内核并提供 Python 绑定。"
+    - id: reference-systems
+      name: { en: "Time & Reference Systems", zh: "时间与参考系统" }
+      standards: [IAU SOFA]
+    - id: plate-solving
+      name: { en: "Plate Solving", zh: "星图解析" }
+      standards: [FITS, WCS]
+      rustGap:
+        priority: covered
+        summary:
+          en: "Active Rust ecosystem with six blind and hinted plate solvers (seiza, tetra3rs, unisolver, zodiacal, solvemyastro, skyshot-solver)."
+          zh: "已有 6 个活跃的 Rust 盲解与提示星图解析器（seiza、tetra3rs、unisolver 等），生态竞争充分。"
     - { id: orbit-determination, name: { en: "Orbit Determination", zh: "定轨" } }
 - id: observatory
   name: { en: "Observatory & Instrument Control", zh: "观测控制与仪器" }
@@ -31,12 +65,34 @@
     en: "Device protocols, drivers, acquisition suites, guiding, observation planning, and observatory scheduling and automation."
     zh: "设备协议、驱动、采集软件、导星、观测规划，以及台站调度与自动化。"
   subcategories:
-    - { id: device-protocols, name: { en: "Device Protocols", zh: "设备协议" } }
+    - id: device-protocols
+      name: { en: "Device Protocols", zh: "设备协议" }
+      standards: [INDI, ASCOM, Alpaca]
+      rustGap:
+        priority: p0
+        summary:
+          en: "No mature unified Rust protocol stack for INDI and ASCOM Alpaca telescope and instrument control."
+          zh: "缺少成熟的纯 Rust INDI 与 ASCOM Alpaca 统一望远镜及仪器控制协议栈。"
     - { id: drivers, name: { en: "Device Drivers", zh: "设备驱动" } }
-    - { id: acquisition-suites, name: { en: "Acquisition Suites", zh: "采集软件" } }
-    - { id: guiding, name: { en: "Guiding", zh: "导星" } }
+    - id: acquisition-suites
+      name: { en: "Acquisition Suites", zh: "采集软件" }
+      standards: [INDI, ASCOM]
+    - id: guiding
+      name: { en: "Guiding", zh: "导星" }
+      rustGap:
+        priority: p1
+        summary:
+          en: "Missing an OSI-licensed Rust autoguiding core (centroiding, multi-star PID) as an open alternative to PHD2 and non-OSI cedar-server."
+          zh: "缺少 OSI 开源协议的纯 Rust 导星内核（质心检测、多星 PID），以替代 PHD2 与非 OSI 的 cedar-server。"
     - { id: planning, name: { en: "Observation Planning", zh: "观测规划" } }
-    - { id: scheduling-automation, name: { en: "Scheduling & Automation", zh: "调度与自动化" } }
+    - id: scheduling-automation
+      name: { en: "Scheduling & Automation", zh: "调度与自动化" }
+      standards: [ASCOM, INDI]
+      rustGap:
+        priority: p1
+        summary:
+          en: "No Rust unattended observatory scheduler combining visibility constraints and async state machines (vs. closed-source Voyager and Python POCS)."
+          zh: "缺少结合观测约束与异步状态机的 Rust 无人值守台站调度器（对标闭源 Voyager 与 Python POCS）。"
 - id: reduction
   name: { en: "Data Reduction & Pipelines", zh: "数据处理与管线" }
   short: { en: "Reduction", zh: "数据处理" }
@@ -45,12 +101,26 @@
     zh: "校准与叠加、测光、光谱、干涉成像、X/γ 射线与引力波数据分析，以及巡天管线。"
   subcategories:
     - { id: calibration-stacking, name: { en: "Calibration & Stacking", zh: "校准与叠加" } }
-    - { id: photometry, name: { en: "Photometry & Source Extraction", zh: "测光与源提取" } }
+    - id: photometry
+      name: { en: "Photometry & Source Extraction", zh: "测光与源提取" }
+      standards: [FITS, WCS]
+      rustGap:
+        priority: p0
+        summary:
+          en: "Zero Rust implementations for background estimation, source extraction and aperture/PSF photometry (SExtractor, SEP, photutils)."
+          zh: "背景估计、源提取与孔径/PSF 测光（对标 SExtractor、SEP、photutils）尚无纯 Rust 实现。"
     - { id: spectroscopy, name: { en: "Spectroscopy", zh: "光谱" } }
     - { id: interferometry, name: { en: "Interferometry & Radio Imaging", zh: "干涉与射电成像" } }
     - { id: high-energy, name: { en: "X-ray & Gamma-ray Analysis", zh: "X 射线与 γ 射线分析" } }
     - { id: gravitational-waves, name: { en: "Gravitational-wave Analysis", zh: "引力波数据分析" } }
-    - { id: pulsars, name: { en: "Pulsar Searching & Timing", zh: "脉冲星搜寻与计时" } }
+    - id: pulsars
+      name: { en: "Pulsar Searching & Timing", zh: "脉冲星搜寻与计时" }
+      standards: [FITS]
+      rustGap:
+        priority: p2
+        summary:
+          en: "High-throughput pulsar dedispersion, folding and precision timing still rely on legacy C/C++ stacks (PRESTO, TEMPO2) with zero Rust coverage."
+          zh: "高吞吐脉冲星消色散、折叠与高精度计时仍依赖老旧 C/C++ 栈（PRESTO、TEMPO2），尚无 Rust 实现。"
     - { id: survey-pipelines, name: { en: "Survey & Instrument Pipelines", zh: "巡天与仪器管线" } }
 - id: inference
   name: { en: "Statistics & Inference", zh: "统计与推断" }
@@ -59,9 +129,22 @@
     en: "Bayesian sampling, model fitting, and time-series analysis."
     zh: "贝叶斯采样、模型拟合与时间序列分析。"
   subcategories:
-    - { id: sampling, name: { en: "Sampling (MCMC / Nested)", zh: "采样（MCMC / 嵌套采样）" } }
+    - id: sampling
+      name: { en: "Sampling (MCMC / Nested)", zh: "采样（MCMC / 嵌套采样）" }
+      rustGap:
+        priority: p2
+        summary:
+          en: "No general-purpose Rust MCMC or nested sampling engine (with PyO3 callbacks) to accelerate Bayesian inference beyond Python and non-OSI samplers."
+          zh: "缺少通用 Rust MCMC 与嵌套采样引擎（支持 PyO3 回调），以突破 Python 与非 OSI 采样器的性能瓶颈。"
     - { id: fitting, name: { en: "Model Fitting", zh: "模型拟合" } }
-    - { id: time-series, name: { en: "Time Series", zh: "时间序列" } }
+    - id: time-series
+      name: { en: "Time Series", zh: "时间序列" }
+      standards: [FITS]
+      rustGap:
+        priority: covered
+        summary:
+          en: "light-curve provides a mature Rust+PyO3 core for fast time-series feature extraction alongside lightcurve-fitting."
+          zh: "light-curve 树立了 Rust+PyO3 高速时序特征提取标杆，并有 lightcurve-fitting 等配套项目。"
 - id: simulation
   name: { en: "Simulation & Modeling", zh: "模拟与建模" }
   short: { en: "Simulation", zh: "模拟" }
@@ -75,7 +158,13 @@
     - { id: radiative-transfer, name: { en: "Radiative Transfer", zh: "辐射转移" } }
     - { id: stellar-evolution, name: { en: "Stellar Evolution", zh: "恒星演化" } }
     # id kept for data stability; the scope now includes galactic dynamics.
-    - { id: orbital-dynamics, name: { en: "Orbital & Galactic Dynamics", zh: "轨道与星系动力学" } }
+    - id: orbital-dynamics
+      name: { en: "Orbital & Galactic Dynamics", zh: "轨道与星系动力学" }
+      rustGap:
+        priority: p1
+        summary:
+          en: "Small-body tooling exists (adam-core), but a general symplectic N-body integrator (WHFast/IAS15) matching REBOUND is still missing."
+          zh: "小天体工具已有突破（adam-core），但仍缺少对标 REBOUND 的通用辛积分 N 体引擎（WHFast/IAS15）。"
     - { id: relativity, name: { en: "Relativity & Ray Tracing", zh: "相对论与光线追踪" } }
     - { id: image-simulation, name: { en: "Synthetic Images & Instrument Simulation", zh: "合成图像与仪器模拟" } }
     - { id: microphysics, name: { en: "Microphysics & Atomic Data", zh: "微观物理与原子数据" } }
@@ -87,8 +176,22 @@
     zh: "数据档案客户端、IVOA 协议、星表与交叉证认。"
   subcategories:
     - { id: archive-clients, name: { en: "Archive Clients", zh: "档案客户端" } }
-    - { id: vo-protocols, name: { en: "VO Protocols", zh: "VO 协议" } }
-    - { id: catalogs-crossmatch, name: { en: "Catalogs & Cross-match", zh: "星表与交叉证认" } }
+    - id: vo-protocols
+      name: { en: "VO Protocols", zh: "VO 协议" }
+      standards: [IVOA, VOTable, TAP, ADQL, SAMP]
+      rustGap:
+        priority: p0
+        summary:
+          en: "Zero Rust clients for IVOA Virtual Observatory protocols (TAP, ADQL, VOTable, SAMP) to complement PyVO and TOPCAT."
+          zh: "IVOA 虚拟天文台协议（TAP、ADQL、VOTable、SAMP）尚无 Rust 客户端，需补齐 PyVO/TOPCAT 生态位。"
+    - id: catalogs-crossmatch
+      name: { en: "Catalogs & Cross-match", zh: "星表与交叉证认" }
+      standards: [FITS, VOTable, IVOA, SAMP]
+      rustGap:
+        priority: p2
+        summary:
+          en: "Missing a high-speed Rust spatial cross-matching engine for large sky catalogs comparable to TOPCAT and Q3C."
+          zh: "缺少可与 TOPCAT 和 Q3C 媲美的 Rust 大星表高速空间交叉证认引擎。"
 - id: visualization
   name: { en: "Visualization & Planetarium", zh: "可视化与天象仪" }
   short: { en: "Visualization", zh: "可视化" }

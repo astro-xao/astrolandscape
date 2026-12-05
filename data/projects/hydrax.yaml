@@ -5,6 +5,7 @@ source: open
 repo: https://github.com/isaac-cf-wong/hydrax
 license: BSD-3-Clause
 languages: [Rust]
+maturity: prototype
 tags:
   audience: [research]
   wavelength: [gw]

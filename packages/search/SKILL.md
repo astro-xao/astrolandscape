@@ -13,15 +13,17 @@ Run the CLI with `--json`. It needs Node 22+ and caches the catalogue locally af
 
 ```sh
 npx -y astrolandscape-search "<need in a few words>" --json [--language Python] [--category <id>] [--min-health 60] [--limit 10]
-npx -y astrolandscape-search get <slug> --json        # full record with the health breakdown
-npx -y astrolandscape-search categories --json        # category ids for --category
+npx -y astrolandscape-search get <slug> --json                    # full record with the health breakdown
+npx -y astrolandscape-search categories --json                    # category ids for --category
+npx -y astrolandscape-search alternatives <slug> [--rust-only] --json  # modern/Rust replacements & same-subcategory peers
+npx -y astrolandscape-search gaps [--priority p0|p1|p2] --json    # prioritized Rust modernization gaps from /api/radar.json
 ```
 
 - Query with the user's need, not their whole sentence: `"plate solving"`, `"fits rust"`, `"autoguiding"`, `"n-body gpu"`. Chinese queries work too (`导星`, `测光`).
 - Add `--lang zh` when answering in Chinese, so descriptions and category names come back in Chinese.
 - If a query returns nothing, broaden it or drop filters before concluding that no tool exists.
 
-If the `astrolandscape` MCP server is configured (`npx -y astrolandscape-search mcp`), call its `search_projects`, `get_project` and `list_categories` tools instead.
+If the `astrolandscape` MCP server is configured (`npx -y astrolandscape-search mcp`), call its `search_projects`, `get_project`, `list_categories`, `find_alternatives`, and `rust_gaps` tools instead.
 
 ## How to answer
 

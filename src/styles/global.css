@@ -10,6 +10,11 @@
   --link: #245e9e; /* deep-sky-object blue */
   --mark: #b0153e; /* H-alpha crimson: focus, active filters */
   --plate: #fbfcfd; /* backing for logos */
+  /* Radar status tokens (day chart) */
+  --status-covered: #1f6a4c;
+  --status-emerging: #8a6112;
+  --status-legacy: #4a5b73;
+  --status-gap: #b0153e;
   /* Generated tiles (no logo): hue comes from the name, these set saturation/lightness. */
   --tile-sat: 36%;
   --tile-bg-l: 87%;
@@ -41,6 +46,11 @@
   --link: #ff6a4a;
   --mark: #ff8a5c;
   --plate: #9c2f1c; /* logos are multiplied onto this, giving red monochrome */
+  /* Radar status tokens (night vision: red spectrum only) */
+  --status-covered: #e0553b;
+  --status-emerging: #c44028;
+  --status-legacy: #8f2818;
+  --status-gap: #ff8a5c;
   --tile-hue: 8; /* every generated tile goes red */
   --tile-sat: 80%;
   --tile-bg-l: 8%;

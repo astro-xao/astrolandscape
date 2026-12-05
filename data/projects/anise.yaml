@@ -6,6 +6,9 @@ repo: https://github.com/nyx-space/anise
 homepage: https://nyxspace.com/anise
 license: MPL-2.0
 languages: [Rust, Python]
+bindings: [Python]
+replaces: [spice-toolkit]
+maturity: production
 standards: [SPICE]
 tags:
   audience: [research]

@@ -5,6 +5,7 @@ source: open
 repo: https://github.com/nuclear-multimessenger-astronomy/survey-sim
 license: GPL-3.0-or-later
 languages: [Rust]
+maturity: prototype
 tags:
   audience: [research]
   wavelength: [multi]

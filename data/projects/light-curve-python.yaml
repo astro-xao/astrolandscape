@@ -6,6 +6,8 @@ repo: https://github.com/light-curve/light-curve-python
 homepage: https://light-curve.snad.space
 license: GPL-3.0-or-later
 languages: [Python, Rust]
+bindings: [Python]
+maturity: production
 ascl: "2312.019"
 tags:
   audience: [research]

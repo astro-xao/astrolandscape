@@ -5,6 +5,9 @@ source: open
 repo: https://github.com/UMa-Technology/unisolver
 license: Apache-2.0
 languages: [Rust]
+bindings: [C, Dart]
+replaces: [astrometry-net]
+maturity: beta
 tags:
   audience: [amateur, education]
   wavelength: [optical]

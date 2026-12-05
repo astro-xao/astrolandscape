@@ -5,6 +5,7 @@ source: open
 repo: https://github.com/FunKite/solunatus
 license: MIT
 languages: [Rust]
+maturity: beta
 tags:
   audience: [amateur]
   wavelength: [optical]

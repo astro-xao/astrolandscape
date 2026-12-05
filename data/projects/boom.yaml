@@ -6,6 +6,7 @@ repo: https://github.com/boom-astro/boom
 homepage: https://babamul.caltech.edu
 license: MIT
 languages: [Rust]
+maturity: production
 tags:
   audience: [research, observatory]
   wavelength: [multi]

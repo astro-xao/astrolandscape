@@ -8,23 +8,27 @@ import { homedir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
-import { loadLandscape } from './data.ts';
-import { detail, renderHits, summarize } from './format.ts';
-import { searchProjects, type Lang, type Project } from './rank.ts';
+import { loadLandscape, loadRadar, type GapPriority } from './data.ts';
+import { detail, formatAlternatives, formatGaps, renderAlternatives, renderGaps, renderHits, summarize } from './format.ts';
+import { findAlternatives, searchProjects, type Lang, type Project } from './rank.ts';
 
 const PKG_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const VERSION: string = JSON.parse(readFileSync(join(PKG_ROOT, 'package.json'), 'utf8')).version;
-const COMMANDS = ['search', 'get', 'categories', 'mcp', 'install'] as const;
+const COMMANDS = ['search', 'get', 'categories', 'alternatives', 'gaps', 'mcp', 'install'] as const;
 
 const HELP = `astrolandscape-search ${VERSION}
 Search the AstroLandscape catalogue of astronomy software (https://landscape.huxulm.dev).
 
 Usage
-  astrolandscape-search [search] <query…> [options]   find projects (English or Chinese query)
-  astrolandscape-search get <slug> [--json]           one project in full, with its health breakdown
-  astrolandscape-search categories [--json]           the taxonomy, with ids for --category
-  astrolandscape-search mcp                           run an MCP server over stdio
-  astrolandscape-search install [--dir <path>]        install the agent skill (default ~/.claude/skills/astrolandscape)
+  astrolandscape-search [search] <query…> [options]      find projects (English or Chinese query)
+  astrolandscape-search get <slug> [--json]              one project in full, with its health breakdown
+  astrolandscape-search categories [--json]              the taxonomy, with ids for --category
+  astrolandscape-search alternatives <slug> [--rust-only] [--json]
+                                                         modern/Rust replacements & same-subcategory alternatives
+  astrolandscape-search gaps [--priority p0|p1|p2] [--json]
+                                                         prioritized Rust modernization gaps
+  astrolandscape-search mcp                              run an MCP server over stdio
+  astrolandscape-search install [--dir <path>]           install the agent skill (default ~/.claude/skills/astrolandscape)
 
 Search options
   -c, --category <id>       category or category/subcategory, e.g. observatory/guiding
@@ -32,6 +36,10 @@ Search options
       --min-health <0-100>  only projects with at least this health score
       --source <kind>       open | available | closed (repeatable)
   -n, --limit <n>           number of results (default 10)
+
+Radar options
+      --rust-only           (alternatives) only show Rust projects
+      --priority <p0|p1|p2> (gaps) filter gaps by priority tier
 
 Common options
       --json                machine-readable output
@@ -44,7 +52,9 @@ Health is 0–100 from public GitHub activity; "not scored" means closed source 
 Examples
   astrolandscape-search "plate solving" --language Python
   astrolandscape-search 导星 --lang zh
-  astrolandscape-search "" --category simulation --min-health 70`;
+  astrolandscape-search "" --category simulation --min-health 70
+  astrolandscape-search alternatives sofa --rust-only
+  astrolandscape-search gaps --priority p0`;
 
 function fail(msg: string): never {
   process.stderr.write(`astrolandscape-search: ${msg}\n`);
@@ -62,6 +72,8 @@ async function main() {
         'min-health': { type: 'string' },
         source: { type: 'string', multiple: true },
         limit: { type: 'string', short: 'n', default: '10' },
+        'rust-only': { type: 'boolean', default: false },
+        priority: { type: 'string' },
         json: { type: 'boolean', default: false },
         lang: { type: 'string', default: 'en' },
         offline: { type: 'boolean', default: false },
@@ -120,6 +132,28 @@ async function main() {
       return console.log(
         rows.map((c) => `${c.name}  [${c.id}]\n${c.subcategories.map((s) => `  ${s.name.padEnd(36)} ${s.id}  (${s.projects})`).join('\n')}`).join('\n\n'),
       );
+    }
+
+    case 'alternatives': {
+      const slug = positionals[0]?.toLowerCase();
+      if (!slug) fail('alternatives needs a project slug, e.g. `alternatives sofa`');
+      const limit = Number(o.limit);
+      if (!(limit > 0)) fail('--limit must be a positive number');
+      const ls = await loadLandscape(dataOpts);
+      const res = findAlternatives(ls.projects, slug, { rustOnly: o['rust-only'], limit });
+      if (!res) fail(`no project with slug "${slug}". Search first to find it.`);
+      if (o.json) return console.log(JSON.stringify(formatAlternatives(res, ls, lang, o['rust-only']), null, 2));
+      return console.log(renderAlternatives(res, ls, lang, o['rust-only']));
+    }
+
+    case 'gaps': {
+      const priority = o.priority?.toLowerCase() as GapPriority | undefined;
+      if (priority !== undefined && !['p0', 'p1', 'p2'].includes(priority)) {
+        fail(`--priority must be p0, p1 or p2 (got "${o.priority}")`);
+      }
+      const radar = await loadRadar(dataOpts);
+      if (o.json) return console.log(JSON.stringify(formatGaps(radar, lang, priority), null, 2));
+      return console.log(renderGaps(radar, lang, priority));
     }
 
     case 'get': {
