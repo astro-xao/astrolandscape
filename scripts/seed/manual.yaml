@@ -24,7 +24,7 @@
 - { name: STPSF, source: open, url: "https://github.com/spacetelescope/stpsf" }  # WebbPSF's successor
 - { name: PINT, source: open, url: "https://github.com/nanograv/PINT" }
 - { name: TEMPO2, source: open, url: "https://bitbucket.org/psrsoft/tempo2" }
-- { name: sofars, source: available, url: "https://github.com/astro-xao/sofars" }  # crates.io
+- { name: sofars, source: available, url: "https://github.com/meridian-astro/sofars" }  # crates.io
 - { name: seiza, source: open, url: "https://github.com/theatrus/seiza" }  # crates.io, young (2026-07) but released and used
 - { name: fitsio-pure, source: open, url: "https://github.com/OrbitalCommons/fitsio-pure" }  # pure-Rust FITS, requested 2026-12-03
 

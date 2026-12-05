@@ -2,7 +2,7 @@ name: sofars
 category: ephemeris
 subcategory: reference-systems
 source: available
-repo: https://github.com/astro-xao/sofars
+repo: https://github.com/meridian-astro/sofars
 homepage: https://docs.rs/sofars
 license: MIT AND LicenseRef-SOFA
 languages: [Rust]
