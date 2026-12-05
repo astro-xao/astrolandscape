@@ -1,8 +1,7 @@
-# Official project logos: slug → source URL on the project's own website, docs or repository.
+# Project logos: slug → source URL on the project's own website, docs, repository, or GitHub org avatar.
 # `npm run logos` downloads each into public/logos/<slug>.(svg|webp). Projects without an entry get
-# a text tile. Only add a project's own logo: no institution/company logos (NASA, STScI, IRAM,
-# Software Bisque…), no shared theme icons (the Astropy spiral on affiliated packages' docs),
-# no personal GitHub avatars, nothing smaller than ~64px.
+# a text tile. Prefer a project's own logo when available, falling back to its GitHub organization
+# avatar; no personal GitHub avatars, no default GitHub identicons, nothing smaller than ~64px.
 agnpy: https://agnpy.readthedocs.io/en/latest/_images/logo.png
 aladin-lite: https://raw.githubusercontent.com/cds-astro/aladin-lite/HEAD/aladin-logo.png
 allsky: https://allskyteam.github.io/allsky/assets/images/logo.png
@@ -135,3 +134,53 @@ siderust: https://avatars.githubusercontent.com/u/206272520?s=256&v=4
 skypy: https://avatars.githubusercontent.com/u/57487530?s=256&v=4
 supernnova: https://avatars.githubusercontent.com/u/49273114?s=256&v=4
 tls: https://repository-images.githubusercontent.com/148359214/33b49a00-639d-11e9-917d-30bcc4bd2882
+adam-core: https://avatars.githubusercontent.com/u/32551062?s=256&v=4
+agama: https://avatars.githubusercontent.com/u/9365694?s=256&v=4
+astroclip: https://avatars.githubusercontent.com/u/137177858?s=256&v=4
+astroplan: https://avatars.githubusercontent.com/u/847984?s=256&v=4
+astropy-healpix: https://avatars.githubusercontent.com/u/847984?s=256&v=4
+astroscrappy: https://avatars.githubusercontent.com/u/847984?s=256&v=4
+bifrost: https://avatars.githubusercontent.com/u/42657190?s=256&v=4
+ccl: https://avatars.githubusercontent.com/u/2731443?s=256&v=4
+cds-fitstable-rust: https://avatars.githubusercontent.com/u/26145382?s=256&v=4
+cds-healpix-rust: https://avatars.githubusercontent.com/u/26145382?s=256&v=4
+cds-mapproj-rust: https://avatars.githubusercontent.com/u/26145382?s=256&v=4
+cfitsio: https://avatars.githubusercontent.com/u/25304322?s=256&v=4
+effort-jl: https://avatars.githubusercontent.com/u/103340039?s=256&v=4
+fasttemplateperiodogram: https://avatars.githubusercontent.com/u/1919273?s=256&v=4
+fitsio-pure: https://avatars.githubusercontent.com/u/251665331?s=256&v=4
+fitsrs: https://avatars.githubusercontent.com/u/26145382?s=256&v=4
+galsim: https://avatars.githubusercontent.com/u/1462196?s=256&v=4
+gamer: https://avatars.githubusercontent.com/u/34042201?s=256&v=4
+grchombo: https://avatars.githubusercontent.com/u/11063947?s=256&v=4
+gwcs: https://avatars.githubusercontent.com/u/2751928?s=256&v=4
+halotools: https://avatars.githubusercontent.com/u/847984?s=256&v=4
+harmonic: https://avatars.githubusercontent.com/u/10872187?s=256&v=4
+jaxpm: https://avatars.githubusercontent.com/u/57510041?s=256&v=4
+jwst: https://avatars.githubusercontent.com/u/2751928?s=256&v=4
+lightcurve-fitting: https://avatars.githubusercontent.com/u/180737903?s=256&v=4
+marvin: https://avatars.githubusercontent.com/u/22940388?s=256&v=4
+montage: https://avatars.githubusercontent.com/u/9708378?s=256&v=4
+nbodykit: https://avatars.githubusercontent.com/u/11237396?s=256&v=4
+nyx: https://avatars.githubusercontent.com/u/28324385?s=256&v=4
+pixell: https://avatars.githubusercontent.com/u/22817890?s=256&v=4
+poppy: https://avatars.githubusercontent.com/u/2751928?s=256&v=4
+pyraf: https://avatars.githubusercontent.com/u/39551906?s=256&v=4
+pyuvdata: https://avatars.githubusercontent.com/u/41453363?s=256&v=4
+pyvo: https://avatars.githubusercontent.com/u/847984?s=256&v=4
+reproject: https://avatars.githubusercontent.com/u/847984?s=256&v=4
+sextractor: https://avatars.githubusercontent.com/u/6471016?s=256&v=4
+sofars: https://avatars.githubusercontent.com/u/158150691?s=256&v=4
+sourcextractorplusplus: https://avatars.githubusercontent.com/u/48352705?s=256&v=4
+specreduce: https://avatars.githubusercontent.com/u/847984?s=256&v=4
+spectral-cube: https://avatars.githubusercontent.com/u/7228695?s=256&v=4
+spherical-geometry: https://avatars.githubusercontent.com/u/2751928?s=256&v=4
+spicekit: https://avatars.githubusercontent.com/u/32551062?s=256&v=4
+starfield: https://avatars.githubusercontent.com/u/251665331?s=256&v=4
+stpsf: https://avatars.githubusercontent.com/u/2751928?s=256&v=4
+survey-sim: https://avatars.githubusercontent.com/u/98920591?s=256&v=4
+sxwnl: https://avatars.githubusercontent.com/u/93500191?s=256&v=4
+synphot: https://avatars.githubusercontent.com/u/2751928?s=256&v=4
+topcat: https://avatars.githubusercontent.com/u/2018671?s=256&v=4
+unisolver: https://avatars.githubusercontent.com/u/266618770?s=256&v=4
+zodiacal: https://avatars.githubusercontent.com/u/251665331?s=256&v=4
