@@ -7,7 +7,6 @@ license: Apache-2.0
 languages: [Rust]
 bindings: [Python, WASM, C]
 replaces: [healpy]
-maturity: production
 tags:
   audience: [research, observatory]
   wavelength: [multi]

@@ -121,19 +121,20 @@ export async function runMcp(version: string, opts: { site?: string; offline?: b
   server.registerTool(
     'rust_gaps',
     {
-      title: 'List prioritized Rust modernization gaps',
+      title: 'List auto-ranked Rust modernization gaps',
       description:
-        'Returns prioritized Rust modernization gaps (p0/p1/p2) from the AstroLandscape Rust Evolution Radar (/api/radar.json), ' +
-        'including target incumbents, required standards, and existing Rust projects.',
+        'Returns auto-computed Rust modernization gaps from /api/radar.json: subcategories without an active open-source ' +
+        'Rust project (health >= 70) that rely on C/C++/Fortran, source-available, or closed-source incumbents, ranked by gapScore.',
       inputSchema: {
-        priority: z.enum(['p0', 'p1', 'p2']).optional().describe('Filter gaps by priority tier (p0, p1, or p2). Omit for all.'),
+        category: z.string().optional().describe('Optional category id or "category/subcategory" filter.'),
+        limit: z.number().int().min(1).max(50).default(10).describe('Maximum number of gaps to return.'),
         lang,
       },
       annotations: { readOnlyHint: true, openWorldHint: true },
     },
-    async ({ priority, lang }) => {
+    async ({ category, limit, lang }) => {
       const radar = await radarData();
-      return json(formatGaps(radar, lang as Lang, priority));
+      return json(formatGaps(radar, lang as Lang, { category, limit }));
     },
   );
 

@@ -5,7 +5,6 @@ source: open
 repo: https://github.com/eg013ra1n/rustafits
 license: Apache-2.0
 languages: [Rust]
-maturity: beta
 platforms: [linux, macos, windows]
 tags:
   audience: [amateur]

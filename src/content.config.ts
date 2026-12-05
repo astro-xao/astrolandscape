@@ -40,13 +40,6 @@ const slugId = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/);
 export const AUDIENCES = ['research', 'observatory', 'amateur', 'education'] as const;
 export const WAVELENGTHS = ['optical', 'infrared', 'radio', 'high-energy', 'gw', 'multi'] as const;
 export const PLATFORMS = ['linux', 'macos', 'windows', 'web', 'android', 'ios'] as const;
-export const MATURITIES = ['prototype', 'beta', 'production'] as const;
-export const GAP_PRIORITIES = ['p0', 'p1', 'p2', 'covered'] as const;
-
-const rustGapSchema = z.object({
-  priority: z.enum(GAP_PRIORITIES),
-  summary: localized,
-});
 
 const categories = defineCollection({
   loader: file('data/categories.yaml'),
@@ -60,7 +53,6 @@ const categories = defineCollection({
           id: slugId,
           name: localized,
           standards: z.array(z.string()).optional(),
-          rustGap: rustGapSchema.optional(),
         }),
       )
       .min(1),
@@ -85,7 +77,6 @@ const projects = defineCollection({
       standards: z.array(z.string()).default([]),
       replaces: z.array(slugId).default([]),
       bindings: z.array(z.string()).default([]),
-      maturity: z.enum(MATURITIES).optional(),
       ascl: z.string().regex(/^\d{4}\.\d{3}$/).optional(),
       tags: z
         .object({

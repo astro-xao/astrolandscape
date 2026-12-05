@@ -13,8 +13,6 @@ import type { Category, Localized, Project } from './rank.ts';
 
 export const DEFAULT_SITE = 'https://landscape.huxulm.dev';
 
-export type GapPriority = 'p0' | 'p1' | 'p2';
-
 export interface RadarProjectSummary {
   slug: string;
   name: string;
@@ -24,7 +22,6 @@ export interface RadarProjectSummary {
   health: number | null;
   flags?: Array<'stale' | 'archived'>;
   bindings?: string[];
-  maturity?: 'prototype' | 'beta' | 'production' | null;
   replaces?: string[];
   repo?: string | null;
   homepage?: string | null;
@@ -35,8 +32,11 @@ export interface RadarGap {
   subcategoryId: string;
   categoryName: Localized;
   subcategoryName: Localized;
-  priority: GapPriority;
-  summary: Localized;
+  gapScore: number;
+  total: number;
+  closedCount: number;
+  availableCount: number;
+  fortranCCppCount: number;
   standards: string[];
   incumbents: RadarProjectSummary[];
   rustProjects: RadarProjectSummary[];
@@ -48,10 +48,9 @@ export interface RadarTotals {
   closed: number;
   available: number;
   fortranCCpp: number;
-  p0Gaps: number;
-  p1Gaps: number;
-  p2Gaps: number;
+  gaps: number;
   covered: number;
+  emerging: number;
 }
 
 export interface RadarData {

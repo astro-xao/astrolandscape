@@ -6,7 +6,6 @@ repo: https://github.com/joshspeagle/FlexMESA
 license: GPL-3.0-or-later
 languages: [Rust]
 replaces: [mesa]
-maturity: prototype
 tags:
   audience: [research]
 description:

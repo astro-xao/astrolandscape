@@ -28,7 +28,6 @@ export interface Project {
   archived: boolean;
   replaces?: string[];
   bindings?: string[];
-  maturity?: 'prototype' | 'beta' | 'production' | null;
   health: number | null;
   dimensions: Partial<Record<'activity' | 'community' | 'adoption' | 'sustainability' | 'academic', number>>;
   flags: Array<'stale' | 'archived'>;

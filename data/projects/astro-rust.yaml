@@ -7,7 +7,6 @@ homepage: https://sauravsc.github.io/astro-rust/
 license: MIT
 languages: [Rust]
 replaces: [pyephem]
-maturity: beta
 tags:
   audience: [amateur, research]
 description:

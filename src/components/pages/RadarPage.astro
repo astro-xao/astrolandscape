@@ -1,6 +1,6 @@
 ---
 import Layout from '../Layout.astro';
-import { loadRadar, type GapPriority, type RadarStatus } from '../../lib/radar';
+import { loadRadar, type RadarStatus } from '../../lib/radar';
 import { prefix, t } from '../../i18n';
 import type { Lang } from '../../lib/data';
 
@@ -16,11 +16,7 @@ const { totals, categories, replacements, gaps } = radar;
 
 const totalSubs = categories.reduce((n, c) => n + c.subcategories.length, 0);
 const rustPct = totals.projects > 0 ? ((totals.rust / totals.projects) * 100).toFixed(1) : '0.0';
-const statuses: RadarStatus[] = ['covered', 'emerging', 'legacy', 'gap'];
-
-function priorityClass(p: GapPriority): string {
-  return `prio-${p}`;
-}
+const statuses: RadarStatus[] = ['covered', 'emerging', 'gap', 'legacy'];
 
 function sourceShift(replaces: { source: 'open' | 'available' | 'closed' }[], modernSource: 'open' | 'available' | 'closed'): string | null {
   const legacySources = [...new Set(replaces.map((x) => x.source))];
@@ -54,14 +50,14 @@ function sourceShift(replaces: { source: 'open' | 'available' | 'closed' }[], mo
         <span class="kpi-sub">{r.kpi.rustShare(rustPct)}</span>
       </div>
       <div class="kpi kpi-gap">
-        <span class="kpi-label">{r.kpi.p0Gaps}</span>
-        <strong class="kpi-val">{totals.p0Gaps}</strong>
-        <span class="kpi-sub">P1: {totals.p1Gaps} · P2: {totals.p2Gaps}</span>
+        <span class="kpi-label">{r.kpi.legacyGaps}</span>
+        <strong class="kpi-val">{totals.gaps}</strong>
+        <span class="kpi-sub">{r.kpi.legacySub(totals.fortranCCpp, totals.closed + totals.available)}</span>
       </div>
       <div class="kpi kpi-covered">
         <span class="kpi-label">{r.kpi.coveredSubs}</span>
         <strong class="kpi-val">{totals.covered}</strong>
-        <span class="kpi-sub">{r.kpi.coveredOf(totals.covered, totalSubs)}</span>
+        <span class="kpi-sub">{r.kpi.coveredOf(totals.covered, totals.emerging, totalSubs)}</span>
       </div>
     </section>
 
@@ -104,9 +100,9 @@ function sourceShift(replaces: { source: 'open' | 'available' | 'closed' }[], mo
                     </div>
                     <div class="sub-meta ui">
                       <span>{r.card.rustCount(sub.rustCount, sub.total)}</span>
-                      {sub.rustGap && sub.rustGap.priority !== 'covered' && (
-                        <span class={`prio-tag ${priorityClass(sub.rustGap.priority)}`}>
-                          {sub.rustGap.priority.toUpperCase()}
+                      {sub.closedCount + sub.availableCount > 0 && (
+                        <span class="prio-tag prio-p0">
+                          {sub.closedCount > 0 ? r.card.closedTag(sub.closedCount) : r.card.availableTag(sub.availableCount)}
                         </span>
                       )}
                     </div>
@@ -164,7 +160,6 @@ function sourceShift(replaces: { source: 'open' | 'available' | 'closed' }[], mo
               <th class="num">{r.table.health}</th>
               <th>{r.table.license}</th>
               <th>{r.table.bindings}</th>
-              <th>{r.table.maturity}</th>
             </tr>
           </thead>
           <tbody>
@@ -209,15 +204,6 @@ function sourceShift(replaces: { source: 'open' | 'available' | 'closed' }[], mo
                       <span class="muted">—</span>
                     )}
                   </td>
-                  <td>
-                    {row.modern.maturity ? (
-                      <span class={`mat-badge mat-${row.modern.maturity}`}>
-                        {r.maturity[row.modern.maturity]}
-                      </span>
-                    ) : (
-                      <span class="muted">—</span>
-                    )}
-                  </td>
                 </tr>
               );
             })}
@@ -234,10 +220,10 @@ function sourceShift(replaces: { source: 'open' | 'available' | 'closed' }[], mo
 
       <div class="gap-grid">
         {gaps.map((gap) => (
-          <article class={`gap-card ${priorityClass(gap.priority)}`}>
+          <article class={`gap-card ${gap.rustProjects.length === 0 ? 'prio-p0' : 'prio-p1'}`}>
             <header class="gap-head">
-              <span class={`prio-pill ui ${priorityClass(gap.priority)}`}>
-                {r.priority[gap.priority]}
+              <span class={`prio-pill ui ${gap.rustProjects.length === 0 ? 'prio-p0' : 'prio-p1'}`}>
+                {r.card.gapScore(gap.gapScore)}
               </span>
               <a class="gap-cat ui" href={`${base}/c/${gap.categoryId}/`}>
                 {gap.categoryName[lang]}
@@ -248,7 +234,11 @@ function sourceShift(replaces: { source: 'open' | 'available' | 'closed' }[], mo
                 {gap.subcategoryName[lang]}
               </a>
             </h3>
-            <p class="gap-summary">{gap.summary[lang]}</p>
+            <ul class="tags ui" role="list" style="margin-bottom:0.85rem">
+              {gap.closedCount > 0 && <li>{r.card.closedTag(gap.closedCount)}</li>}
+              {gap.availableCount > 0 && <li>{r.card.availableTag(gap.availableCount)}</li>}
+              {gap.fortranCCppCount > 0 && <li>{r.card.fortranCCppTag(gap.fortranCCppCount)}</li>}
+            </ul>
 
             <dl class="gap-details ui">
               <div class="gap-row">

@@ -6,7 +6,6 @@ repo: https://github.com/OrbitalCommons/zodiacal
 license: Apache-2.0
 languages: [Rust]
 replaces: [astrometry-net]
-maturity: beta
 tags:
   audience: [research, amateur]
   wavelength: [optical]

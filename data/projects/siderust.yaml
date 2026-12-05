@@ -6,7 +6,6 @@ repo: https://github.com/Siderust/siderust
 license: AGPL-3.0-or-later
 languages: [Rust]
 replaces: [sofa, erfa]
-maturity: beta
 tags:
   audience: [research, observatory]
 description:

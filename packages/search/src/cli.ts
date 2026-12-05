@@ -8,7 +8,7 @@ import { homedir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
-import { loadLandscape, loadRadar, type GapPriority } from './data.ts';
+import { loadLandscape, loadRadar } from './data.ts';
 import { detail, formatAlternatives, formatGaps, renderAlternatives, renderGaps, renderHits, summarize } from './format.ts';
 import { findAlternatives, searchProjects, type Lang, type Project } from './rank.ts';
 
@@ -25,8 +25,8 @@ Usage
   astrolandscape-search categories [--json]              the taxonomy, with ids for --category
   astrolandscape-search alternatives <slug> [--rust-only] [--json]
                                                          modern/Rust replacements & same-subcategory alternatives
-  astrolandscape-search gaps [--priority p0|p1|p2] [--json]
-                                                         prioritized Rust modernization gaps
+  astrolandscape-search gaps [--category <id>] [--limit <n>] [--json]
+                                                         auto-ranked legacy & non-OSI Rust gaps
   astrolandscape-search mcp                              run an MCP server over stdio
   astrolandscape-search install [--dir <path>]           install the agent skill (default ~/.claude/skills/astrolandscape)
 
@@ -39,7 +39,6 @@ Search options
 
 Radar options
       --rust-only           (alternatives) only show Rust projects
-      --priority <p0|p1|p2> (gaps) filter gaps by priority tier
 
 Common options
       --json                machine-readable output
@@ -54,7 +53,7 @@ Examples
   astrolandscape-search 导星 --lang zh
   astrolandscape-search "" --category simulation --min-health 70
   astrolandscape-search alternatives sofa --rust-only
-  astrolandscape-search gaps --priority p0`;
+  astrolandscape-search gaps --limit 5`;
 
 function fail(msg: string): never {
   process.stderr.write(`astrolandscape-search: ${msg}\n`);
@@ -73,7 +72,6 @@ async function main() {
         source: { type: 'string', multiple: true },
         limit: { type: 'string', short: 'n', default: '10' },
         'rust-only': { type: 'boolean', default: false },
-        priority: { type: 'string' },
         json: { type: 'boolean', default: false },
         lang: { type: 'string', default: 'en' },
         offline: { type: 'boolean', default: false },
@@ -147,13 +145,12 @@ async function main() {
     }
 
     case 'gaps': {
-      const priority = o.priority?.toLowerCase() as GapPriority | undefined;
-      if (priority !== undefined && !['p0', 'p1', 'p2'].includes(priority)) {
-        fail(`--priority must be p0, p1 or p2 (got "${o.priority}")`);
-      }
+      const limit = Number(o.limit);
+      if (!(limit > 0)) fail('--limit must be a positive number');
       const radar = await loadRadar(dataOpts);
-      if (o.json) return console.log(JSON.stringify(formatGaps(radar, lang, priority), null, 2));
-      return console.log(renderGaps(radar, lang, priority));
+      const gapOpts = { category: o.category, limit };
+      if (o.json) return console.log(JSON.stringify(formatGaps(radar, lang, gapOpts), null, 2));
+      return console.log(renderGaps(radar, lang, gapOpts));
     }
 
     case 'get': {

@@ -6,7 +6,6 @@ repo: https://github.com/B612-Asteroid-Institute/spicekit
 license: MIT
 languages: [Rust]
 replaces: [spice-toolkit]
-maturity: beta
 standards: [SPICE]
 tags:
   audience: [research, observatory]

@@ -6,7 +6,6 @@ repo: https://github.com/MWATelescope/mwa_hyperdrive
 homepage: https://MWATelescope.github.io/mwa_hyperdrive
 license: MPL-2.0
 languages: [Rust]
-maturity: production
 tags:
   audience: [research, observatory]
   wavelength: [radio]

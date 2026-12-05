@@ -1,14 +1,6 @@
-import {
-  loadLandscape,
-  type Localized,
-  type Maturity,
-  type ProjectView,
-  type RustGap,
-  type RustGapPriority,
-} from './data';
+import { loadLandscape, type Localized, type ProjectView } from './data';
 
 export type RadarStatus = 'covered' | 'emerging' | 'legacy' | 'gap';
-export type GapPriority = Exclude<RustGapPriority, 'covered'>;
 
 export interface ProjectSummary {
   slug: string;
@@ -19,7 +11,6 @@ export interface ProjectSummary {
   license: string;
   languages: string[];
   bindings: string[];
-  maturity: Maturity | null;
   health: number | null;
   archived: boolean;
   repo: string | null;
@@ -33,11 +24,13 @@ export interface RadarSubcategory {
   name: Localized;
   total: number;
   rustCount: number;
+  closedCount: number;
+  availableCount: number;
+  fortranCCppCount: number;
   status: RadarStatus;
   rustProjects: ProjectSummary[];
   incumbents: ProjectSummary[];
   standards: string[];
-  rustGap: RustGap | null;
 }
 
 export interface RadarCategory {
@@ -58,8 +51,11 @@ export interface RadarGapItem {
   subcategoryId: string;
   categoryName: Localized;
   subcategoryName: Localized;
-  priority: GapPriority;
-  summary: Localized;
+  gapScore: number;
+  total: number;
+  closedCount: number;
+  availableCount: number;
+  fortranCCppCount: number;
   standards: string[];
   incumbents: ProjectSummary[];
   rustProjects: ProjectSummary[];
@@ -71,10 +67,9 @@ export interface RadarTotals {
   closed: number;
   available: number;
   fortranCCpp: number;
-  p0Gaps: number;
-  p1Gaps: number;
-  p2Gaps: number;
+  gaps: number;
   covered: number;
+  emerging: number;
 }
 
 export interface RadarView {
@@ -85,13 +80,16 @@ export interface RadarView {
 }
 
 const LEGACY_LANGS = new Set(['c', 'c++', 'fortran']);
-const PRIORITY_ORDER: Record<GapPriority, number> = { p0: 0, p1: 1, p2: 2 };
+const HEALTHY_RUST_THRESHOLD = 70;
 
 export const isRustProject = (p: Pick<ProjectView, 'languages'>) =>
   p.languages.some((l) => l.toLowerCase() === 'rust');
 
 const isFortranCCpp = (p: Pick<ProjectView, 'languages'>) =>
   p.languages.some((l) => LEGACY_LANGS.has(l.toLowerCase()));
+
+const isHealthyOpenRust = (p: Pick<ProjectSummary, 'source' | 'archived' | 'health'>) =>
+  p.source === 'open' && !p.archived && p.health !== null && p.health >= HEALTHY_RUST_THRESHOLD;
 
 function toSummary(p: ProjectView): ProjectSummary {
   return {
@@ -103,7 +101,6 @@ function toSummary(p: ProjectView): ProjectSummary {
     license: p.license,
     languages: p.languages,
     bindings: p.bindings,
-    maturity: p.maturity,
     health: p.health,
     archived: p.archived,
     repo: p.repo,
@@ -112,17 +109,31 @@ function toSummary(p: ProjectView): ProjectSummary {
   };
 }
 
-function classifyStatus(rustProjects: ProjectSummary[], rustGap: RustGap | null): RadarStatus {
-  if (rustGap?.priority === 'covered') return 'covered';
-  if (rustGap?.priority === 'p0') return 'gap';
-  const hasOpenRust = rustProjects.some((p) => p.source === 'open');
-  if (rustGap && (rustGap.priority === 'p1' || rustGap.priority === 'p2') && !hasOpenRust) return 'gap';
-  if (rustProjects.length > 0) {
-    const hasHealthyOpen = rustProjects.some((p) => p.source === 'open' && p.health !== null && p.health >= 70);
-    if (hasHealthyOpen && !rustGap) return 'covered';
-    return 'emerging';
-  }
+function classifyStatus(
+  rustProjects: ProjectSummary[],
+  fortranCCppCount: number,
+  nonOpenCount: number,
+): RadarStatus {
+  if (rustProjects.some(isHealthyOpenRust)) return 'covered';
+  if (rustProjects.length > 0) return 'emerging';
+  if (fortranCCppCount > 0 || nonOpenCount > 0) return 'gap';
   return 'legacy';
+}
+
+function computeGapScore(
+  total: number,
+  closedCount: number,
+  availableCount: number,
+  fortranCCppCount: number,
+  rustCount: number,
+): number {
+  const raw =
+    closedCount * 4 +
+    availableCount * 3 +
+    fortranCCppCount * 2 +
+    total * 0.5 +
+    (rustCount === 0 ? 3 : 0);
+  return Math.round(raw * 10) / 10;
 }
 
 function mergeStandards(declared: string[] | undefined, projects: ProjectView[]): string[] {
@@ -145,7 +156,7 @@ function mergeStandards(declared: string[] | undefined, projects: ProjectView[])
   return out;
 }
 
-/** Build the Rust modernization radar view from the validated landscape. */
+/** Build the 100% auto-computed Rust modernization radar view from validated landscape data. */
 export async function loadRadar(): Promise<RadarView> {
   const { categories, projects } = await loadLandscape();
   const bySlug = new Map(projects.map((p) => [p.slug, p]));
@@ -161,9 +172,7 @@ export async function loadRadar(): Promise<RadarView> {
   }
 
   let covered = 0;
-  let p0Gaps = 0;
-  let p1Gaps = 0;
-  let p2Gaps = 0;
+  let emerging = 0;
   const gaps: RadarGapItem[] = [];
 
   const radarCategories: RadarCategory[] = categories.map((cat) => {
@@ -173,25 +182,35 @@ export async function loadRadar(): Promise<RadarView> {
       const subProjects = bySub.get(`${cat.id}/${sub.id}`) ?? [];
       const rustProjects = subProjects.filter(isRustProject).map(toSummary);
       const incumbents = subProjects.filter((p) => !isRustProject(p)).map(toSummary);
-      const rustGap = sub.rustGap ?? null;
-      const status = classifyStatus(rustProjects, rustGap);
+      const closedCount = incumbents.filter((p) => p.source === 'closed').length;
+      const availableCount = incumbents.filter((p) => p.source === 'available').length;
+      const fortranCCppCount = incumbents.filter(isFortranCCpp).length;
+      const status = classifyStatus(rustProjects, fortranCCppCount, closedCount + availableCount);
       const standards = mergeStandards(sub.standards, subProjects);
 
       catTotal += subProjects.length;
       catRust += rustProjects.length;
       if (status === 'covered') covered += 1;
+      else if (status === 'emerging') emerging += 1;
 
-      if (rustGap && rustGap.priority !== 'covered') {
-        if (rustGap.priority === 'p0') p0Gaps += 1;
-        else if (rustGap.priority === 'p1') p1Gaps += 1;
-        else if (rustGap.priority === 'p2') p2Gaps += 1;
+      const hasLegacyOrNonOpen = closedCount > 0 || availableCount > 0 || fortranCCppCount > 0;
+      if (status !== 'covered' && hasLegacyOrNonOpen) {
         gaps.push({
           categoryId: cat.id,
           subcategoryId: sub.id,
           categoryName: cat.name,
           subcategoryName: sub.name,
-          priority: rustGap.priority,
-          summary: rustGap.summary,
+          gapScore: computeGapScore(
+            subProjects.length,
+            closedCount,
+            availableCount,
+            fortranCCppCount,
+            rustProjects.length,
+          ),
+          total: subProjects.length,
+          closedCount,
+          availableCount,
+          fortranCCppCount,
           standards,
           incumbents,
           rustProjects,
@@ -204,11 +223,13 @@ export async function loadRadar(): Promise<RadarView> {
         name: sub.name,
         total: subProjects.length,
         rustCount: rustProjects.length,
+        closedCount,
+        availableCount,
+        fortranCCppCount,
         status,
         rustProjects,
         incumbents,
         standards,
-        rustGap,
       };
     });
 
@@ -221,7 +242,7 @@ export async function loadRadar(): Promise<RadarView> {
     };
   });
 
-  gaps.sort((a, b) => PRIORITY_ORDER[a.priority] - PRIORITY_ORDER[b.priority]);
+  gaps.sort((a, b) => b.gapScore - a.gapScore || b.total - a.total);
 
   const replacements: RadarReplacement[] = projects
     .filter((p) => p.replaces.length > 0)
@@ -236,10 +257,9 @@ export async function loadRadar(): Promise<RadarView> {
     closed: projects.filter((p) => p.source === 'closed').length,
     available: projects.filter((p) => p.source === 'available').length,
     fortranCCpp: projects.filter(isFortranCCpp).length,
-    p0Gaps,
-    p1Gaps,
-    p2Gaps,
+    gaps: gaps.length,
     covered,
+    emerging,
   };
 
   return { totals, categories: radarCategories, replacements, gaps };

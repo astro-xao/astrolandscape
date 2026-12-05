@@ -6,7 +6,6 @@ repo: https://github.com/cds-astro/cds-mapproj-rust
 license: Apache-2.0
 languages: [Rust]
 replaces: [wcslib]
-maturity: beta
 standards: [WCS, FITS]
 tags:
   audience: [research]

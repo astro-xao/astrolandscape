@@ -6,7 +6,6 @@ repo: https://github.com/RReverser/ascom-alpaca-rs
 license: Apache-2.0
 languages: [Rust]
 replaces: [ascom-platform]
-maturity: beta
 tags:
   audience: [amateur, observatory]
   wavelength: [optical]

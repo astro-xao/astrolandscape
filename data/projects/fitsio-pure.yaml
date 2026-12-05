@@ -8,7 +8,6 @@ license: Apache-2.0
 languages: [Rust]
 bindings: [WASM]
 replaces: [cfitsio]
-maturity: beta
 standards: [FITS, WCS]
 tags:
   audience: [research]

@@ -5,7 +5,6 @@ source: open
 repo: https://github.com/oiwn/exodata
 license: AGPL-3.0-or-later
 languages: [Rust]
-maturity: prototype
 tags:
   audience: [research]
 description:

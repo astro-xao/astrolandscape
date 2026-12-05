@@ -16,7 +16,7 @@ npx -y astrolandscape-search "<need in a few words>" --json [--language Python] 
 npx -y astrolandscape-search get <slug> --json                    # full record with the health breakdown
 npx -y astrolandscape-search categories --json                    # category ids for --category
 npx -y astrolandscape-search alternatives <slug> [--rust-only] --json  # modern/Rust replacements & same-subcategory peers
-npx -y astrolandscape-search gaps [--priority p0|p1|p2] --json    # prioritized Rust modernization gaps from /api/radar.json
+npx -y astrolandscape-search gaps [--category <id>] [--limit 10] --json  # auto-ranked legacy & non-OSI Rust gaps from /api/radar.json
 ```
 
 - Query with the user's need, not their whole sentence: `"plate solving"`, `"fits rust"`, `"autoguiding"`, `"n-body gpu"`. Chinese queries work too (`导星`, `测光`).

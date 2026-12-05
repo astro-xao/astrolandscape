@@ -7,7 +7,6 @@ homepage: https://github.com/B612-Asteroid-Institute/adam_core
 license: MIT
 languages: [Rust, Python]
 bindings: [Python]
-maturity: production
 tags:
   audience: [research]
 description:

@@ -6,7 +6,6 @@ repo: https://github.com/cds-astro/cds-fitstable-rust
 license: LGPL-3.0-or-later
 languages: [Rust]
 replaces: [cfitsio]
-maturity: beta
 standards: [FITS]
 tags:
   audience: [research]

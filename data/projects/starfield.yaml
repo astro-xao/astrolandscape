@@ -6,7 +6,6 @@ repo: https://github.com/OrbitalCommons/starfield
 license: MIT
 languages: [Rust]
 replaces: [astroquery]
-maturity: beta
 tags:
   audience: [research, amateur]
 description:

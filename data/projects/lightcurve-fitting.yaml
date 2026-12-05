@@ -5,7 +5,6 @@ source: open
 repo: https://github.com/boom-astro/lightcurve-fitting
 license: MIT
 languages: [Rust]
-maturity: beta
 tags:
   audience: [research]
   wavelength: [optical]

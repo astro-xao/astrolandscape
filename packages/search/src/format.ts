@@ -1,4 +1,4 @@
-import type { GapPriority, Landscape, Radar, RadarGap } from './data.ts';
+import type { Landscape, Radar, RadarGap } from './data.ts';
 import type { AlternativesResult, Hit, Lang, Project } from './rank.ts';
 
 /** Compact, self-explanatory record for agents and `--json` output. */
@@ -25,7 +25,6 @@ export function summarize(p: Project, ls: Landscape, lang: Lang) {
     lastPush: p.metrics?.pushedAt.slice(0, 10) ?? null,
     ...(p.replaces?.length ? { replaces: p.replaces } : {}),
     ...(p.bindings?.length ? { bindings: p.bindings } : {}),
-    ...(p.maturity ? { maturity: p.maturity } : {}),
   };
 }
 
@@ -82,7 +81,6 @@ export function renderAlternatives(res: AlternativesResult, ls: Landscape, lang:
           healthLabel(p, lang),
           p.languages.join(', '),
           p.bindings?.length ? `bindings: ${p.bindings.join(', ')}` : '',
-          p.maturity ? `maturity: ${p.maturity}` : '',
           `${p.license} (${p.source})`,
         ]
           .filter(Boolean)
@@ -111,23 +109,26 @@ export function renderAlternatives(res: AlternativesResult, ls: Landscape, lang:
   return sections.join('\n\n');
 }
 
-export function filterGaps(gaps: RadarGap[], priority?: GapPriority): RadarGap[] {
-  return priority ? gaps.filter((g) => g.priority === priority) : gaps;
+export function filterGaps(gaps: RadarGap[], opts: { category?: string; limit?: number } = {}): RadarGap[] {
+  const filtered = opts.category ? gaps.filter((g) => g.categoryId === opts.category || `${g.categoryId}/${g.subcategoryId}` === opts.category) : gaps;
+  return opts.limit ? filtered.slice(0, opts.limit) : filtered;
 }
 
-export function formatGaps(radar: Radar, lang: Lang, priority?: GapPriority) {
-  const gaps = filterGaps(radar.gaps, priority);
+export function formatGaps(radar: Radar, lang: Lang, opts: { category?: string; limit?: number } = {}) {
+  const gaps = filterGaps(radar.gaps, opts);
   const prefix = `${radar.site}${lang === 'zh' ? '/zh' : ''}`;
   return {
-    priority: priority ?? 'all',
     total: gaps.length,
     totals: radar.totals,
     gaps: gaps.map((g) => ({
       id: `${g.categoryId}/${g.subcategoryId}`,
       category: g.categoryName[lang],
       subcategory: g.subcategoryName[lang],
-      priority: g.priority,
-      summary: g.summary[lang],
+      gapScore: g.gapScore,
+      total: g.total,
+      closedCount: g.closedCount,
+      availableCount: g.availableCount,
+      fortranCCppCount: g.fortranCCppCount,
       standards: g.standards,
       incumbents: g.incumbents.map((p) => ({
         slug: p.slug,
@@ -144,7 +145,6 @@ export function formatGaps(radar: Radar, lang: Lang, priority?: GapPriority) {
         source: p.source,
         license: p.license,
         health: p.health,
-        maturity: p.maturity ?? null,
         bindings: p.bindings ?? [],
         url: `${prefix}/p/${p.slug}/`,
       })),
@@ -153,22 +153,29 @@ export function formatGaps(radar: Radar, lang: Lang, priority?: GapPriority) {
   };
 }
 
-export function renderGaps(radar: Radar, lang: Lang, priority?: GapPriority): string {
-  const gaps = filterGaps(radar.gaps, priority);
+export function renderGaps(radar: Radar, lang: Lang, opts: { category?: string; limit?: number } = {}): string {
+  const gaps = filterGaps(radar.gaps, opts);
   if (!gaps.length) {
     return lang === 'zh' ? '没有匹配的 Rust 演进缺口。' : 'No matching Rust modernization gaps.';
   }
   return gaps
     .map((g) => {
-      const title = `[${g.priority.toUpperCase()}] ${g.categoryName[lang]} / ${g.subcategoryName[lang]}  (${g.categoryId}/${g.subcategoryId})`;
+      const title = `[${g.gapScore}] ${g.categoryName[lang]} / ${g.subcategoryName[lang]}  (${g.categoryId}/${g.subcategoryId})`;
+      const signals = [
+        g.closedCount ? (lang === 'zh' ? `${g.closedCount} 闭源` : `${g.closedCount} closed`) : '',
+        g.availableCount ? (lang === 'zh' ? `${g.availableCount} 非 OSI` : `${g.availableCount} non-OSI`) : '',
+        g.fortranCCppCount ? `${g.fortranCCppCount} C/C++/Fortran` : '',
+      ]
+        .filter(Boolean)
+        .join(' · ');
       const stds = g.standards.length ? `${lang === 'zh' ? '标准' : 'Standards'}: ${g.standards.join(', ')}` : '';
       const incs = g.incumbents.length
-        ? `${lang === 'zh' ? '对标旧栈' : 'Incumbents'}: ${g.incumbents.map((p) => `${p.name} (${p.languages.join('/') || p.source})`).join(', ')}`
+        ? `${lang === 'zh' ? '对标旧栈' : 'Incumbents'}: ${g.incumbents.slice(0, 6).map((p) => `${p.name} (${p.languages.join('/') || p.source})`).join(', ')}`
         : '';
       const rust = g.rustProjects.length
-        ? `${lang === 'zh' ? '现有 Rust' : 'Existing Rust'}: ${g.rustProjects.map((p) => `${p.name}${p.health !== null ? ` (${p.health})` : ''}`).join(', ')}`
+        ? `${lang === 'zh' ? '早期 Rust' : 'Early Rust'}: ${g.rustProjects.map((p) => `${p.name}${p.health !== null ? ` (${p.health})` : ''}`).join(', ')}`
         : '';
-      return [title, `    ${g.summary[lang]}`, stds && `    ${stds}`, incs && `    ${incs}`, rust && `    ${rust}`]
+      return [title, signals && `    ${signals}`, stds && `    ${stds}`, incs && `    ${incs}`, rust && `    ${rust}`]
         .filter(Boolean)
         .join('\n');
     })

@@ -4,12 +4,6 @@ import { scoreProject, type Dimension, type Score } from './score';
 
 export type Lang = 'en' | 'zh';
 export type Localized = { en: string; zh: string };
-export type Maturity = 'prototype' | 'beta' | 'production';
-export type RustGapPriority = 'p0' | 'p1' | 'p2' | 'covered';
-export interface RustGap {
-  priority: RustGapPriority;
-  summary: Localized;
-}
 
 const normalizeRepo = (url: string) => url.toLowerCase().replace(/\.git$/, '').replace(/\/+$/, '');
 
@@ -85,7 +79,6 @@ export interface ProjectView {
   standards: string[];
   replaces: string[];
   bindings: string[];
-  maturity: Maturity | null;
   ascl: string | null;
   audience: string[];
   wavelength: string[];
@@ -112,7 +105,6 @@ export interface SubcategoryView {
   id: string;
   name: Localized;
   standards?: string[];
-  rustGap?: RustGap;
 }
 
 export interface CategoryView {
@@ -141,7 +133,6 @@ function toView(p: CollectionEntry<'projects'>, m: CollectionEntry<'metrics'>['d
     standards: d.standards,
     replaces: d.replaces,
     bindings: d.bindings,
-    maturity: d.maturity ?? null,
     ascl: d.ascl ?? null,
     audience: d.tags.audience,
     wavelength: d.tags.wavelength,
